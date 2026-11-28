@@ -320,3 +320,17 @@ Primary bibliography verification: [Pappalardo publisher PDF](https://www.nature
 - [systems](https://drive.google.com/file/d/1B_kP1JBe8uObxfx9hFDxKJm5xIYJpKhl/view): 44880751 bytes; SHA-256 `55b0990f0fe0866edb9123ef2e35074325814b69797667af48b85c6908d0d4a8`, hosted bytes verified November 28, 2026.
 
 Exact source patch, immutable before snapshots, compiler/BibTeX logs, page renders, PDF comparison, hosted-byte checks and fresh source-manifest receipts are under local `paper-source-reconciliation-2026-11-28/`. The new PDF SHA-256 is `ce162428a1d823c383a63e324a6965f496b361348c7e12458b08edaae1e98980`; the previous canonical PDF remains d3c633de2c671bc56c59ddc522ab1360c87f2e35e82c3d9e56ae262b53ecc033. Source base is pushed paper commit0684a0b993cb88ad4a687cdaf76f60a96d63bd62 plus these uncommitted edits. No source/experiment/audit data was regenerated.
+
+## O1 / Ingestion/coverage owner review ? November 28, 2026
+
+**Owner-review evidence:** Ebtesam Aloubid (`ealoubid`) supplied these confirmations in her [PR #29 review comment](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7245191948), posted November 28, 2026. This task read the posted comment and verified its attribution; it did not rerun ingestion/extraction or independently replay the source checks. These are owner-reported confirmations, supplementing the existing D1/M2/M3 artifact evidence rather than changing its verification scope.
+
+- All 1,632 selected matches processed without ingestion or extraction failures; competition counts and 16,565 corners reconcile with Table 1.
+- Both primary runs use the 15-second outcome window and 15-unit short-corner threshold.
+- Ligue 1 contains all 377 fixtures listed at the pinned source revision; the three-fixture gap is in that listing.
+- Tournament exact-event matching coverage is 592/1,083 corners. This confirms matching coverage, not setup eligibility or random availability.
+- League 360 downloads were not requested. This is a download-policy statement, not a measured provider availability rate.
+
+The comment concerns the existing primary tournament and league runs, recorded in D1/M2/M3 and their manifests at pinned source revision `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`. It supplies no new execution or code revision; retain the original run receipts for those details. Original ingestion implementation credit remains Ebtesam's; Diego's extraction and integration credit is unchanged. Utkarsh's setup/spatial methods approval is separate.
+
+**Status:** ingestion/coverage owner review is complete. Ebtesam's focused schema-documentation PR remains pending: update `docs/data-contract.md` to describe provider events and `corner_summary_batch_v1` and explain differences from the proposed kloppy/lab schema. This review does not establish schema equivalence or accept a proposal deviation. The team's scope decision, including bounded-corpus acceptance, remains pending. Other owner approvals and unfinished validation remain open as recorded in the [completion checklist](paper-completion-checklist.md).

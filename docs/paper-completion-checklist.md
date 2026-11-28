@@ -6,8 +6,8 @@ Sources: original local `C:/Users/diego/Downloads/p6a_proposal.tex`, SHA-256 `36
 
 | Promise | Available evidence | Missing / decision required | Responsible teammate | Work type / status |
 | --- | --- | --- | --- | --- |
-| Pinned, deduplicated corpus, coverage, Parquet | D1/M2/M3; 1,632 manifest matches, 16,565 corners, original receipts and schema | Below stated tens-of-thousands target; Ligue 1 only 377 listed fixtures. Approve bounded-corpus scope or separately expand | Ebtesam; Diego integration | Evidence available; scope deviation pending acceptance |
-| kloppy/lab canonical schema compatibility | Provider-format ingestion and working batch-summary contract | No verified kloppy/S0.1 integration; old data-contract differs from actual schema. Do not equate them | Ebtesam | Compatibility evidence or documented scope deviation |
+| Pinned, deduplicated corpus, coverage, Parquet | D1/M2/M3; 1,632 manifest matches, 16,565 corners, original receipts; Ebtesam's [November 28 owner review](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7245191948) confirms ingestion/coverage and primary 15/15 settings | Below stated tens-of-thousands target; Ligue 1 has all 377 fixtures in the pinned listing. Team acceptance of bounded-corpus/proposal deviation remains pending | Ebtesam; Diego integration | Ingestion/coverage owner review complete; schema documentation and team scope decision pending |
+| kloppy/lab canonical schema compatibility | Provider-format ingestion and working batch-summary contract | Ebtesam's focused PR must update docs/data-contract.md for provider events and corner_summary_batch_v1 and document differences from the proposed kloppy/lab schema. No verified kloppy/S0.1 integration; team acceptance remains pending | Ebtesam; team scope decision | Schema documentation and proposal-deviation acceptance pending |
 | Auditable chains, direct shots, raw IDs, xG | M3/A1; finalized 100-corner enriched audit | Explicit duration and shot-location table promised in proposal not demonstrated by summary alone; IDs allow source lookup, not equivalent export | Diego | Core implemented; export scope decision |
 | 15-unit short definition plus 10/20-unit checks | S2: both corpora, fixed window15, 109 receipts; refitted league predictions, alpha50/beta200, same splits/eligibility and invariant shot results; Table 7 | Completed under current rules; no preferred-threshold or ground-truth claim. Reader/spatial tasks are separate | Diego integration with Asaad evaluation review | Completed saved robustness evidence; owner review pending |
 | Train/validation/test, pooled/unsmoothed/shrunk, uncertainty | P1/P2, Tables 2–3; 80 teams, train-only eligibility, validation grid | Floor robustness not evaluated; intervals conditional; no extra tuning against test | Asaad | Core completed; limitations retained |
@@ -29,7 +29,7 @@ Decisions must be recorded before claiming completion, rather than silently rewr
 
 ## Questions for owner sign-off
 
-- Ebtesam: Is there verified kloppy/lab-schema integration evidence, and is the 377-fixture Ligue 1 catalog and bounded corpus scope accepted?
+- Ebtesam: Ingestion/coverage owner review is complete per her November 28 PR #29 comment. Her focused schema-documentation PR remains pending: describe provider events and corner_summary_batch_v1 and their differences from the proposed kloppy/lab schema. Acceptance of that deviation and bounded-corpus scope remains a separate team decision.
 - Utkarsh: Confirm retrospective-only spatial use and document why 50% primary visibility and fixed pooled k=4 replace the proposal's 80%/90% and validation-selection plan. Is any visible-player-count control already available?
 - Asaad: Confirm the prediction/uncertainty prose and probability-floor caveat; confirm the S2 short-threshold interpretation and whether rolling dossier scoring is planned or explicitly scoped out. Confirm independent reader participation.
 - Mohamed: Are there unshared adequately supported dossier teams? Confirm whether five team views or five separately rendered dossiers are required, and review the selection extension, target-zone-map gap and blank reader form.
@@ -55,3 +55,7 @@ Reconciled November 28, 2026: the supplied balance package/command, ragged-botto
 - [systems](https://drive.google.com/file/d/1B_kP1JBe8uObxfx9hFDxKJm5xIYJpKhl/view): 44880751 bytes; SHA-256 `55b0990f0fe0866edb9123ef2e35074325814b69797667af48b85c6908d0d4a8`, hosted bytes verified November 28, 2026.
 
 No experiment rerun, archive overwrite, upload, commit, push or merge. PR29 remains draft; source changes are still uncommitted.
+
+## Ingestion/coverage owner review ? November 28, 2026
+
+Ebtesam's [PR #29 review comment](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7245191948) completes ingestion/coverage owner review. Her confirmations are recorded in [evidence entry O1](paper-evidence-index.md#o1--ingestioncoverage-owner-review--november-28-2026); this task verified the comment's attribution, not the underlying runs anew. Schema documentation, acceptance of proposal deviations and other owners' section approvals remain pending.
