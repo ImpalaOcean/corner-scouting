@@ -389,7 +389,7 @@ does not silently substitute the newer representation.
 One untimed warmup precedes five measured extraction pairs per corpus. Execution
 order alternates, and each pair is compared outside timing. The shipped fresh-
 process workflows include startup, loading, hashing, extraction and CSV/Parquet
-export; download, comparison and downstream analysis are excluded. Tournament means are 4.414 seconds for Python and 23.480 seconds for SQL. League
+export; download, ingestion, comparison and downstream analysis are excluded. Tournament means are 4.414 seconds for Python and 23.480 seconds for SQL. League
 means are 71.487 seconds for Python and 326.720 seconds for SQL. SQL is slower in this operational workflow, not a universal comparison
 of database engines or isolated query execution.
 
@@ -401,8 +401,11 @@ timings with warm-cache intent, not real-time latency guarantees.
 
 For the existing dossier fixture, five measured repetitions after warmup yield
 means of 0.615 seconds for selection and 0.452 seconds for build. Build includes
-loading and hashing, past-only filtering, eligibility, validation selection and
-refitting, intervals, rendering and export. It excludes downloading, ingestion
+fresh CLI startup, plan/code/source verification, full input loading and hashing,
+past-only filtering, eligibility, validation selection and refitting,
+1,000 bootstrap draws with seed 5118, intervals, rendering and export.
+Full-file identity hashes do not imply that future rows enter calculations.
+Rendering-only time was not measured separately. It excludes downloading, ingestion
 and extraction. Repeated
 builds of one fixture measure generation, not additional team coverage, predictive
 accuracy or reader usefulness. Source receipts and absolute paths identify the
