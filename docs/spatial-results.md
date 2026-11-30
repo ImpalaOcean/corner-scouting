@@ -47,6 +47,8 @@ All rows use the same corner table; commands are listed below. Raw reports are i
 | k=4, box coverage 0.5 (primary) | 591 | 228/163/115/85 | 0.864 |
 | k=4, box coverage 0.3 | 591 | 228/163/115/85 | 0.864 |
 | k=4, box coverage 0.7 | 587 | 233/162/108/84 | 0.8589 |
+| k=4, box coverage 0.8 (proposal threshold) | 581 | 233/158/106/84 | 0.907 |
+| k=4, box coverage 0.9 (proposal stricter check) | 473 | 181/141/93/58 | 0.6981 |
 | k=3, box coverage 0.5 | 591 | 246/201/144 | 0.841 |
 | k=5, box coverage 0.5 | 591 | 184/156/105/98/48 | 0.7267 |
 | k=6, box coverage 0.5 | 591 | 167/163/79/79/55/48 | 0.7074 |
@@ -57,6 +59,28 @@ k = 3 to 6, k=4 has the highest stability; k=5 and k=6 are less stable and creat
 48-corner cluster. All runs are above the implementation's 0.6 stability threshold, which is
 a technical flag, not evidence that the clusters are real setups. k=4 was fixed in advance
 and not tuned.
+
+## Proposal thresholds (80% / 90%) and visible-player check
+The proposal clusters only snapshots covering at least 80% of the penalty box and compares
+a stricter 90% threshold; our primary analysis used 0.5, a provisional default. With k=4
+fixed:
+- 0.8: 581 usable corners (53.6% of all, 98.1% of matched), 11 matched frames excluded;
+  clusters 233/158/106/84, ARI 0.907.
+- 0.9: 473 usable (43.7% of all, 79.9% of matched), 119 matched frames excluded;
+  clusters 181/141/93/58, ARI 0.6981.
+ARI values are computed on different sets of frames and are not comparable across rows.
+Short corners: at 0.8 all matched short corners stay usable (World Cup 19/19, Euro 20/20).
+At 0.9, usable matched short corners fall to 11/19 (World Cup) and 17/20 (Euro), against
+214/283 and 231/270 for non-short corners (`short_comparison_cov0.8.csv`,
+`short_comparison_cov0.9.csv`).
+
+Visible-player check (descriptive; `cluster-visibility.txt`): at 0.5 the cluster means of
+visible players are 19.30, 18.88, 18.58 and 19.55, and cluster membership explains 4.4% of
+their variance (eta-squared 0.044; 0.041 at 0.8 and 0.047 at 0.9). This refits nothing and
+does not rule out other camera effects, such as which zones the visible area covers.
+No frame was excluded for too few visible players in any run.
+
+The proposal's train/validation selection of k = 2 to 8 was not run. The primary k stays 4.
 
 ## Corner table comparison with the reference file
 My `corner_summary.csv` (SHA-256 `9d6229d8...`) differs from the reference (`343938466196...`).
@@ -90,9 +114,16 @@ python -m src.setups --corners <C> --three-sixty-dir <F> --output outputs/utkars
 python -m src.setups --corners <C> --three-sixty-dir <F> --output outputs/utkarsh-setups-k3 --k 3
 python -m src.setups --corners <C> --three-sixty-dir <F> --output outputs/utkarsh-setups-k5 --k 5
 python -m src.setups --corners <C> --three-sixty-dir <F> --output outputs/utkarsh-setups-k6 --k 6
+python -m src.setups --corners <C> --three-sixty-dir <F> --output outputs/utkarsh-setups-k4-cov80 --k 4 --min-box-coverage 0.8
+python -m src.setups --corners <C> --three-sixty-dir <F> --output outputs/utkarsh-setups-k4-cov90 --k 4 --min-box-coverage 0.9
+python -m src.profile_tournament_360 --corners <C> --coverage-manifest data/ingested/wc2022-euro2024/coverage_manifest.json --frames-dir <F> --output outputs/utkarsh-360-coverage-80 --min-box-coverage 0.8
+python -m src.profile_tournament_360 --corners <C> --coverage-manifest data/ingested/wc2022-euro2024/coverage_manifest.json --frames-dir <F> --output outputs/utkarsh-360-coverage-90 --min-box-coverage 0.9
+python -m src.setups.cluster_visibility outputs/utkarsh-setups-k4/setup_summary.csv
+python -m src.setups.cluster_visibility outputs/utkarsh-setups-k4-cov80/setup_summary.csv
+python -m src.setups.cluster_visibility outputs/utkarsh-setups-k4-cov90/setup_summary.csv
 # Table and figures (needs matplotlib)
 python -m pip install -r src/setups/requirements-figures.txt
-python -m src.setups.spatial_artifacts --out docs/spatial-results --primary outputs/utkarsh-setups-k4 --teams outputs/utkarsh-shared-clusters --run "Primary_k4_cov0.5=outputs/utkarsh-setups-k4" --run "k4_cov0.3=outputs/utkarsh-setups-k4-cov30" --run "k4_cov0.7=outputs/utkarsh-setups-k4-cov70" --run "k3_cov0.5=outputs/utkarsh-setups-k3" --run "k5_cov0.5=outputs/utkarsh-setups-k5" --run "k6_cov0.5=outputs/utkarsh-setups-k6"
+python -m src.setups.spatial_artifacts --out docs/spatial-results --primary outputs/utkarsh-setups-k4 --teams outputs/utkarsh-shared-clusters --run "Primary_k4_cov0.5=outputs/utkarsh-setups-k4" --run "k4_cov0.3=outputs/utkarsh-setups-k4-cov30" --run "k4_cov0.7=outputs/utkarsh-setups-k4-cov70" --run "k4_cov0.8=outputs/utkarsh-setups-k4-cov80" --run "k4_cov0.9=outputs/utkarsh-setups-k4-cov90" --run "k3_cov0.5=outputs/utkarsh-setups-k3" --run "k5_cov0.5=outputs/utkarsh-setups-k5" --run "k6_cov0.5=outputs/utkarsh-setups-k6"
 ```
 
 Replace `<C>` with `outputs/utkarsh-corners/corner_summary.csv` and `<F>` with
