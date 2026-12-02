@@ -1,0 +1,5 @@
+﻿competition_id,competition_name,season_id,season,comparison_group,corners,corners_in_loaded_matches,matched,usable,unavailable_file_corners,unmatched_loaded_corners,excluded_matched_corners,matching_pct_all,usable_pct_all,matching_pct_loaded,usable_pct_matched
+43,FIFA World Cup,106,2022,short,65,65,19,19,0,46,0,29.23076923076923,29.23076923076923,29.23076923076923,100.0
+43,FIFA World Cup,106,2022,non_short,506,506,283,277,0,223,6,55.92885375494071,54.74308300395257,55.92885375494071,97.87985865724382
+55,UEFA Euro,282,2024,short,62,62,20,20,0,42,0,32.25806451612903,32.25806451612903,32.25806451612903,100.0
+55,UEFA Euro,282,2024,non_short,450,450,270,265,0,180,5,60.0,58.888888888888886,60.0,98.14814814814815
