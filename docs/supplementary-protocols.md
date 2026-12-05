@@ -1,4 +1,4 @@
-# Supplementary spatial protocols (version 2, for final check; not run)
+# Supplementary spatial protocols (version 4, final wording; not run)
 
 Status: **neither protocol below has been run.** Execution waits for a final check of this text. The
 primary result (k=4, box coverage 0.5) and all primary outputs are unchanged and are not
@@ -15,11 +15,16 @@ and retrospective. Nothing here is held-out predictive validation.
   (either team) are excluded from these counts, as in `features.py`; keepers are reported separately.
   Players outside the nine box zones are not counted. This protocol adds no exclusion of its own.
 - **Clustering:** the existing deterministic k-means (`cluster.py::kmeans`, farthest-point
-  initialisation, at most 100 iterations), ordinary Euclidean distance. A point equidistant from two
-  centres goes to the lower cluster index.
+  initialisation, at most 100 iterations), ordinary Euclidean distance. `kmeans` caps k at the number of distinct vectors and
+  drops empty clusters, and clusters are numbered by size (largest first). A point equidistant from
+  two centres goes to the lower cluster index in that numbering.
 - **Stability:** the existing `cluster.py::stability` (10 runs, 80% subsamples, `seed=0`, run i uses
-  `random.Random(i)`); requires n >= 10k.
-- **Collapsed fit:** a fit with fewer than k non-empty clusters. It is reported as "collapsed" with
+  `random.Random(i)`); returns no value when k < 2, only one cluster is found, or n < 10k.
+  The returned value is rounded to 4 decimals and the 0.6 threshold is applied to that value.
+- **Inputs:** the 18 counts are read from the columns `att_z1..att_z9, def_z1..def_z9` of
+  `setup_summary.csv` (the columns the pipeline writes), and corner metadata from `corner_summary.csv`.
+  Corners are ordered by `(match_id, corner_event_id)` exactly as the pipeline orders them.
+- **Collapsed fit:** a fit that returns fewer than k clusters (identical vectors or empty clusters). It is reported as "collapsed" with
   the cluster sizes, and its stability and silhouette are "unavailable".
 - **Numerical ties:** all scores are computed in double precision with points processed in key order
   and compared after rounding to 6 decimals. Equal rounded scores are a tie.
@@ -48,14 +53,22 @@ the camera view or where.
 7. **Reported:** n, cluster sizes and stability for both fits; the adjusted Rand index between the two
    label sets on the identical keys (invariant to label naming, so no label matching).
 8. **Visible-player terciles.** The tercile variable is `visible_players` from `setup_summary.csv`
-   (the quantity used in the descriptive check); the same table is also given for `T`. Sort the
+   (the quantity used in the descriptive check). It counts **every player in the frame, including the
+   taker and keepers**, so it differs from `T`; the same table is also given for `T`. Sort the
    values; with n keys, `q1` is the value at 1-based position `ceil(n/3)` and `q2` at `ceil(2n/3)`.
    Low: value <= q1; middle: q1 < value <= q2; high: value > q2. Equal values stay in the same
    tercile, so sizes can differ and are reported. If q1 = q2, the middle tercile is empty and its
    cells are "unavailable (empty tercile)".
 9. **Tables:** cluster-by-tercile counts for both the count-based and the normalized labels.
-10. **Unavailable cases:** n < 40 (10k), a collapsed fit, or an undefined ARI (both sets of labels
-    contain only one cluster) are reported as "unavailable" with the reason, with no substitute value.
+10. **Unavailable cases:** n < 40 (10k) or a collapsed fit are reported as "unavailable" with the
+    reason, with no substitute value. A comparison in which either labelling has fewer than 2 clusters
+    (a one-cluster or collapsed fit) is **degenerate and excluded under this protocol**: no ARI is
+    computed or reported for it, and the reason is stated. (The existing `adjusted_rand_index` function
+    would return 1.0 for two one-cluster labellings; that value is never used.) Cluster counts are
+    reported next to every ARI.
+    Before anything else, a **reproduction check** refits the count-based k=4 on all 581 corners and
+    reports whether it reproduces the stored `cluster_id` values exactly (with the same degenerate-case
+    exclusion).
 11. **Label:** the result is described only as sensitivity to observed-player totals.
 
 ## Protocol B: supplementary k=2-8 selection (train/validation, test locked)
@@ -74,8 +87,8 @@ Purpose: report how train stability and validation separation vary with k. The p
 4. **Split file.** The match lists and corner counts per partition are written to a split file with
    its SHA-256 before any scoring, and are not changed afterwards.
 5. **Joint-feature pooling.** The 18-number vectors of the train matches of both competitions are
-   concatenated (ordered by competition_id, season_id, match_date, match_id, corner_event_id) and
-   used for one fit per k. The same is done for the validation matches. No per-competition fits and
+   concatenated, ordered by `(match_id, corner_event_id)` as the pipeline orders corners, and used for
+   one fit per k. The same is done for the validation matches. No per-competition fits and
    no feature scaling.
 6. **Fit.** For each k = 2..8, k-means on the pooled train vectors only.
 7. **Train stability.** The existing function on the train vectors. It is "unavailable" if the
@@ -85,8 +98,11 @@ Purpose: report how train stability and validation separation vary with k. The p
    point i in cluster C, `a(i)` is the mean distance to the other points of C, `b(i)` is the smallest
    mean distance to the points of any other non-empty cluster, and `s(i) = (b(i) - a(i)) / max(a(i),
    b(i))`; `s(i) = 0` when C has one point or `max(a, b) = 0`. The score is the mean of `s(i)`.
-   Train centres that receive no validation point are ignored (the number of non-empty clusters is
-   reported). If the validation points fall in fewer than 2 clusters, the silhouette is "unavailable".
+   Train centres that receive no validation point are ignored (the number of occupied labels is
+   reported). **The silhouette requires between 2 and n-1 occupied labels, where n is the number of
+   validation points; otherwise it is reported as "unavailable".** This includes the case in which all
+   validation points share one label and the case in which every validation point has its own label
+   (all singletons).
 9. **Selection rule (fixed in advance).** Among k with train stability >= 0.6 and an available
    validation silhouette, select the highest silhouette; ties after rounding go to the smaller k. If no
    k qualifies, report that and stop.
