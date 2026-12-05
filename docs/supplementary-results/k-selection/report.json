@@ -1,0 +1,153 @@
+{
+  "protocol": "B k=2-8 train/validation selection (supplementary, retrospective)",
+  "inputs": {
+    "summary": {
+      "path": "docs/spatial-results/membership/setup_summary_k4_cov0.8.csv",
+      "sha256": "accd6a38b3a37b801b0fac2ebfb71fede5e5e279834fb95b59c605985f5594df"
+    },
+    "corners": {
+      "path": "outputs/utkarsh-corners/corner_summary.csv",
+      "sha256": "9d6229d8bd1781821cd54cbe9aa14e4f3c1e755bc62272a8c288ed543c5e1ea9"
+    }
+  },
+  "eligible_corners": 581,
+  "split_file_sha256": "34e0e6fb661a50c6c844ecfff57d34b81825f5482636c25ee602406f0ee89d38",
+  "partitions": {
+    "train": {
+      "matches": 68,
+      "corners": 348
+    },
+    "validation": {
+      "matches": 22,
+      "corners": 115
+    },
+    "test": {
+      "matches": 23,
+      "corners": 118
+    }
+  },
+  "primary_k": 4,
+  "test_partition": "not assigned, scored or read",
+  "rows": [
+    {
+      "k": 2,
+      "train_n": 348,
+      "validation_n": 115,
+      "clusters_found": 2,
+      "train_sizes": [
+        194,
+        154
+      ],
+      "train_stability": 0.8888,
+      "validation_clusters": 2,
+      "silhouette": 0.26104158119318266,
+      "reasons": []
+    },
+    {
+      "k": 3,
+      "train_n": 348,
+      "validation_n": 115,
+      "clusters_found": 3,
+      "train_sizes": [
+        156,
+        113,
+        79
+      ],
+      "train_stability": 0.8407,
+      "validation_clusters": 3,
+      "silhouette": 0.21566745367491244,
+      "reasons": []
+    },
+    {
+      "k": 4,
+      "train_n": 348,
+      "validation_n": 115,
+      "clusters_found": 4,
+      "train_sizes": [
+        122,
+        109,
+        75,
+        42
+      ],
+      "train_stability": 0.8378,
+      "validation_clusters": 4,
+      "silhouette": 0.18836296697784186,
+      "reasons": []
+    },
+    {
+      "k": 5,
+      "train_n": 348,
+      "validation_n": 115,
+      "clusters_found": 5,
+      "train_sizes": [
+        109,
+        102,
+        49,
+        46,
+        42
+      ],
+      "train_stability": 0.7142,
+      "validation_clusters": 5,
+      "silhouette": 0.16432664022627821,
+      "reasons": []
+    },
+    {
+      "k": 6,
+      "train_n": 348,
+      "validation_n": 115,
+      "clusters_found": 6,
+      "train_sizes": [
+        106,
+        100,
+        46,
+        42,
+        39,
+        15
+      ],
+      "train_stability": 0.6186,
+      "validation_clusters": 6,
+      "silhouette": 0.1724064676140154,
+      "reasons": []
+    },
+    {
+      "k": 7,
+      "train_n": 348,
+      "validation_n": 115,
+      "clusters_found": 7,
+      "train_sizes": [
+        86,
+        76,
+        68,
+        37,
+        36,
+        31,
+        14
+      ],
+      "train_stability": 0.5649,
+      "validation_clusters": 7,
+      "silhouette": 0.15705198958270553,
+      "reasons": []
+    },
+    {
+      "k": 8,
+      "train_n": 348,
+      "validation_n": 115,
+      "clusters_found": 8,
+      "train_sizes": [
+        88,
+        62,
+        43,
+        41,
+        37,
+        31,
+        31,
+        15
+      ],
+      "train_stability": 0.5893,
+      "validation_clusters": 8,
+      "silhouette": 0.1367959348338338,
+      "reasons": []
+    }
+  ],
+  "selected_k": 2
+}
