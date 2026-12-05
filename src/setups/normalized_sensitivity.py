@@ -93,24 +93,66 @@ def public(info):
     return {k: v for k, v in info.items() if k != "labels"}
 
 
+UNAVAILABLE_EMPTY_TERCILE = "unavailable (empty tercile)"
+
+
+def write_receipts(out):
+    with open(os.path.join(out, "hashes.txt"), "w", encoding="utf-8") as handle:
+        for name in sorted(os.listdir(out)):
+            if name != "hashes.txt":
+                handle.write(f"{sha256(os.path.join(out, name))}  {name}\n")
+
+
+def write_json(out, report):
+    with open(os.path.join(out, "report.json"), "w", encoding="utf-8") as handle:
+        json.dump(report, handle, indent=2)
+
+
+def write_zero_keys(out, zero):
+    with open(os.path.join(out, "zero_total_keys.csv"), "w", newline="",
+              encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["match_id", "corner_event_id"])
+        for r in zero:
+            writer.writerow([r["match_id"], r["corner_event_id"]])
+
+
 def run(summary, out, k=4):
+    """Runs Protocol A. Stops (SystemExit) if the count-based reproduction check on all
+    eligible corners does not match the stored labels; reports 'unavailable' when
+    fewer than 10k corners remain after removing zero totals."""
     if os.path.exists(out):
         raise SystemExit(f"{out} already exists; choose a new output folder")
+    os.makedirs(out)
     rows = load_eligible(summary)
     report = dict(protocol="A normalized-feature sensitivity", k=k,
                   input=dict(path=summary, sha256=sha256(summary)),
                   eligible_corners=len(rows))
     stored = [int(r["cluster_id"]) for r in rows]
     full = fit([r["counts"] for r in rows], k)
+    identical = full["labels"] == stored
     report["reproduction_check"] = dict(
-        identical_to_stored_labels=full["labels"] == stored,
+        identical_to_stored_labels=identical,
         ari_vs_stored=safe_ari(full["labels"], stored),
         note="count-based refit on all eligible corners versus the stored cluster_id")
+    if not identical:
+        report["status"] = "stopped: reproduction check failed; no further analysis was run"
+        write_json(out, report)
+        write_receipts(out)
+        raise SystemExit(report["status"])
 
     kept = [r for r in rows if r["total"] > 0]
     zero = [r for r in rows if r["total"] == 0]
     report["zero_total_corners"] = len(zero)
     report["analysis_corners"] = len(kept)
+    write_zero_keys(out, zero)
+    if len(kept) < 10 * k:
+        report["status"] = f"unavailable: n = {len(kept)} < 10k = {10 * k}"
+        write_json(out, report)
+        write_receipts(out)
+        return report
+    report["status"] = "completed"
+
     counts = [r["counts"] for r in kept]
     shares = [normalize(c) for c in counts]
     count_fit = fit(counts, k)
@@ -129,15 +171,12 @@ def run(summary, out, k=4):
     tercile = {}
     report["terciles"] = {}
     for name, values in variables.items():
-        if not values:
-            continue
         labels, q1, q2 = tercile_labels(values)
         tercile[name] = labels
         report["terciles"][name] = dict(
             q1=q1, q2=q2, sizes={t: labels.count(t) for t in TERCILES},
-            middle_empty=labels.count("middle") == 0)
+            empty_terciles=[t for t in TERCILES if labels.count(t) == 0])
 
-    os.makedirs(out)
     with open(os.path.join(out, "labels.csv"), "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["match_id", "corner_event_id", "total", "visible_players",
@@ -146,9 +185,8 @@ def run(summary, out, k=4):
         for i, r in enumerate(kept):
             writer.writerow([r["match_id"], r["corner_event_id"], r["total"],
                              r["visible_players"], stored_kept[i], count_fit["labels"][i],
-                             norm_fit["labels"][i],
-                             tercile.get("visible_players", [""] * len(kept))[i],
-                             tercile.get("total", [""] * len(kept))[i]])
+                             norm_fit["labels"][i], tercile["visible_players"][i],
+                             tercile["total"][i]])
     with open(os.path.join(out, "cluster_by_tercile.csv"), "w", newline="",
               encoding="utf-8") as handle:
         writer = csv.writer(handle)
@@ -157,21 +195,14 @@ def run(summary, out, k=4):
             for name, labels in tercile.items():
                 for t in TERCILES:
                     for c in range(fitted["clusters_found"]):
-                        n = sum(1 for lab, ter in zip(fitted["labels"], labels)
-                                if lab == c and ter == t)
-                        writer.writerow([labelling, name, t, c, n])
-    with open(os.path.join(out, "zero_total_keys.csv"), "w", newline="",
-              encoding="utf-8") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["match_id", "corner_event_id"])
-        for r in zero:
-            writer.writerow([r["match_id"], r["corner_event_id"]])
-    with open(os.path.join(out, "report.json"), "w", encoding="utf-8") as handle:
-        json.dump(report, handle, indent=2)
-    with open(os.path.join(out, "hashes.txt"), "w", encoding="utf-8") as handle:
-        for name in sorted(os.listdir(out)):
-            if name != "hashes.txt":
-                handle.write(f"{sha256(os.path.join(out, name))}  {name}\n")
+                        if labels.count(t) == 0:
+                            cell = UNAVAILABLE_EMPTY_TERCILE
+                        else:
+                            cell = sum(1 for lab, ter in zip(fitted["labels"], labels)
+                                       if lab == c and ter == t)
+                        writer.writerow([labelling, name, t, c, cell])
+    write_json(out, report)
+    write_receipts(out)
     return report
 
 

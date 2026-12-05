@@ -14,6 +14,31 @@ SUMMARY_FIELDS = (["match_id", "corner_event_id", "status", "visible_players", "
 CORNER_FIELDS = ["match_id", "corner_event_id", "competition_id", "season_id", "match_date"]
 
 
+def read_rows(path):
+    with open(path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def write_rows(path, rows):
+    with open(path, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=SUMMARY_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def store_true_labels(path, k=4):
+    """Write the count-based k-means labels into cluster_id so the reproduction check can pass."""
+    eligible = ns.load_eligible(path)
+    labels, _ = kmeans([r["counts"] for r in eligible], k)
+    by_key = {(r["match_id"], r["corner_event_id"]): lab for r, lab in zip(eligible, labels)}
+    rows = read_rows(path)
+    for r in rows:
+        key = (r["match_id"], r["corner_event_id"])
+        if key in by_key:
+            r["cluster_id"] = str(by_key[key])
+    write_rows(path, rows)
+
+
 def make_data(tmp, test_shift=0):
     """Two competitions, 10 matches each, 12 corners per match, three count patterns."""
     rng = random.Random(1)
@@ -41,6 +66,7 @@ def make_data(tmp, test_shift=0):
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
             writer.writerows(rows)
+    store_true_labels(s_path)
     return s_path, c_path
 
 
@@ -69,8 +95,15 @@ class HelperTests(unittest.TestCase):
         self.assertIsNone(ks.silhouette([[0.0], [5.0]], [0, 1]))  # all singletons
 
     def test_singleton_point_scores_zero_when_labels_are_valid(self):
+        # Hand calculation for points 0.0, 0.1 (label 0) and 9.0 (label 1, a singleton):
+        # point 0.0: a = 0.1, b = 9.0 -> (9.0 - 0.1) / 9.0
+        # point 0.1: a = 0.1, b = 8.9 -> (8.9 - 0.1) / 8.9
+        # point 9.0: singleton -> 0
+        expected = ((9.0 - 0.1) / 9.0 + (8.9 - 0.1) / 8.9 + 0.0) / 3
         value = ks.silhouette([[0.0], [0.1], [9.0]], [0, 0, 1])
-        self.assertAlmostEqual(value, (ks.silhouette([[0.0], [0.1]], [0, 0]) or 0.0) + value)
+        self.assertAlmostEqual(value, expected, places=12)
+        self.assertAlmostEqual(expected, 0.6592176, places=6)
+
 
     def test_silhouette_needs_between_2_and_n_minus_1_labels(self):
         pts = [[0.0], [1.0], [2.0], [3.0]]
@@ -127,6 +160,7 @@ class EndToEndTests(unittest.TestCase):
             writer = csv.DictWriter(handle, fieldnames=SUMMARY_FIELDS)
             writer.writeheader()
             writer.writerows(rows)
+        store_true_labels(self.summary)
         report = ns.run(self.summary, os.path.join(self.tmp, "out_a"))
         self.assertEqual(report["eligible_corners"], 240)
         self.assertEqual(report["zero_total_corners"], 1)
@@ -179,6 +213,57 @@ class EndToEndTests(unittest.TestCase):
         second = ks.run(self.summary, self.corners, os.path.join(self.tmp, "out_b2"))
         self.assertEqual(first["rows"], second["rows"])
         self.assertEqual(first["selected_k"], second["selected_k"])
+
+    def test_protocol_a_unavailable_below_40_corners(self):
+        rows = read_rows(self.summary)
+        for r in rows[30:]:
+            r["status"] = "excluded"
+            r["cluster_id"] = ""
+        write_rows(self.summary, rows)
+        store_true_labels(self.summary)
+        out = os.path.join(self.tmp, "out_small")
+        report = ns.run(self.summary, out)
+        self.assertEqual(report["analysis_corners"], 30)
+        self.assertTrue(report["status"].startswith("unavailable"))
+        self.assertNotIn("count_based", report)
+        self.assertFalse(os.path.exists(os.path.join(out, "labels.csv")))
+
+    def test_empty_tercile_cells_are_unavailable_not_zero(self):
+        rows = read_rows(self.summary)
+        for r in rows:
+            if r["status"] == "ok":
+                r["visible_players"] = "12"
+        write_rows(self.summary, rows)
+        out = os.path.join(self.tmp, "out_tercile")
+        report = ns.run(self.summary, out)
+        self.assertEqual(report["terciles"]["visible_players"]["empty_terciles"],
+                         ["middle", "high"])
+        cells = read_rows(os.path.join(out, "cluster_by_tercile.csv"))
+        vp = [c for c in cells if c["tercile_variable"] == "visible_players"]
+        for c in vp:
+            if c["tercile"] == "low":
+                self.assertTrue(c["n"].isdigit())
+            else:
+                self.assertEqual(c["n"], ns.UNAVAILABLE_EMPTY_TERCILE)
+        for c in cells:  # a non-empty tercile always reports an observed count
+            if c["tercile_variable"] == "total" and report["terciles"]["total"]["sizes"][c["tercile"]] > 0:
+                self.assertTrue(c["n"].isdigit())
+
+    def test_failed_reproduction_check_stops_before_any_analysis(self):
+        rows = read_rows(self.summary)
+        for r in rows:
+            if r["status"] == "ok":
+                r["cluster_id"] = str((int(r["cluster_id"]) + 1) % 4)
+        write_rows(self.summary, rows)
+        out = os.path.join(self.tmp, "out_stop")
+        with self.assertRaises(SystemExit):
+            ns.run(self.summary, out)
+        with open(os.path.join(out, "report.json"), encoding="utf-8") as handle:
+            report = json.load(handle)
+        self.assertFalse(report["reproduction_check"]["identical_to_stored_labels"])
+        self.assertTrue(report["status"].startswith("stopped"))
+        self.assertNotIn("count_based", report)
+        self.assertFalse(os.path.exists(os.path.join(out, "labels.csv")))
 
     def test_split_only_writes_no_scores(self):
         report = ks.run(self.summary, self.corners, os.path.join(self.tmp, "out_c"), split_only=True)
