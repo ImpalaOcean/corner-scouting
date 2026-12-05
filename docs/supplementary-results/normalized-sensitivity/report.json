@@ -1,0 +1,63 @@
+{
+  "protocol": "A normalized-feature sensitivity",
+  "k": 4,
+  "input": {
+    "path": "docs/spatial-results/membership/setup_summary_k4_cov0.8.csv",
+    "sha256": "accd6a38b3a37b801b0fac2ebfb71fede5e5e279834fb95b59c605985f5594df"
+  },
+  "eligible_corners": 581,
+  "reproduction_check": {
+    "identical_to_stored_labels": true,
+    "ari_vs_stored": 1.0,
+    "note": "count-based refit on all eligible corners versus the stored cluster_id"
+  },
+  "zero_total_corners": 0,
+  "analysis_corners": 581,
+  "status": "completed",
+  "count_based": {
+    "sizes": [
+      233,
+      158,
+      106,
+      84
+    ],
+    "clusters_found": 4,
+    "collapsed": false,
+    "stability": 0.907
+  },
+  "normalized": {
+    "sizes": [
+      220,
+      173,
+      110,
+      78
+    ],
+    "clusters_found": 4,
+    "collapsed": false,
+    "stability": 0.8009
+  },
+  "count_based_vs_stored_ari": 1.0,
+  "ari_normalized_vs_count": 0.63317136569298,
+  "terciles": {
+    "visible_players": {
+      "q1": 19.0,
+      "q2": 20.0,
+      "sizes": {
+        "low": 295,
+        "middle": 231,
+        "high": 55
+      },
+      "empty_terciles": []
+    },
+    "total": {
+      "q1": 14.0,
+      "q2": 15.0,
+      "sizes": {
+        "low": 252,
+        "middle": 154,
+        "high": 175
+      },
+      "empty_terciles": []
+    }
+  }
+}

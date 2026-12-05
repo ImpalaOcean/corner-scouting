@@ -1,0 +1,31 @@
+{
+  "protocol": "B k=2-8 train/validation selection (supplementary, retrospective)",
+  "inputs": {
+    "summary": {
+      "path": "docs/spatial-results/membership/setup_summary_k4_cov0.8.csv",
+      "sha256": "accd6a38b3a37b801b0fac2ebfb71fede5e5e279834fb95b59c605985f5594df"
+    },
+    "corners": {
+      "path": "outputs/utkarsh-corners/corner_summary.csv",
+      "sha256": "9d6229d8bd1781821cd54cbe9aa14e4f3c1e755bc62272a8c288ed543c5e1ea9"
+    }
+  },
+  "eligible_corners": 581,
+  "split_file_sha256": "34e0e6fb661a50c6c844ecfff57d34b81825f5482636c25ee602406f0ee89d38",
+  "partitions": {
+    "train": {
+      "matches": 68,
+      "corners": 348
+    },
+    "validation": {
+      "matches": 22,
+      "corners": 115
+    },
+    "test": {
+      "matches": 23,
+      "corners": 118
+    }
+  },
+  "primary_k": 4,
+  "test_partition": "not assigned, scored or read"
+}
