@@ -58,8 +58,8 @@ def in_history(row,fixture):
                 and str(row['season_id'])==str(fixture['season_id']))
 
 
-def select_fixture(metadata,competition_id=2,season_id=27):
-    """Use projected metadata only, never delivery/outcome values."""
+def fixture_candidates(metadata,competition_id=2,season_id=27):
+    """Yield each fixture and its metadata/coverage decision, never outcomes."""
     scoped=[{k:r.get(k) for k in METADATA} for r in metadata
             if str(r['competition_id'])==str(competition_id) and str(r['season_id'])==str(season_id)]
     fixtures={}
@@ -76,6 +76,8 @@ def select_fixture(metadata,competition_id=2,season_id=27):
         history=[r for r in scoped if in_history(r,candidate)]
         matches=sorted({(r['match_date'],int(r['match_id'])) for r in history})
         if len(matches)<5:
+            yield None,dict(match_id=int(candidate['match_id']),match_date=candidate['match_date'],
+                            history_matches=len(matches),reason='fewer_than_5_past_matches')
             continue
         train_ids={str(mid) for _,mid in matches[:int(len(matches)*.6)]}
         val_ids={str(mid) for _,mid in matches[int(len(matches)*.6):int(len(matches)*.8)]}
@@ -83,24 +85,42 @@ def select_fixture(metadata,competition_id=2,season_id=27):
         for r in history:
             names[r['team']].add(str(r['team_id']))
         teams=[]
+        checks=[]
         for role in ('home_team','away_team'):
             ids=names.get(candidate[role],set())
             if len(ids)!=1:
-                break
+                checks.append(dict(role=role,reason='no_unique_past_team_identity'))
+                continue
             tid=next(iter(ids))
             training=[r for r in history if str(r['match_id']) in train_ids and str(r['team_id'])==tid]
             validation=[r for r in history if str(r['match_id']) in val_ids and str(r['team_id'])==tid]
             observed_matches=len({r['match_id'] for r in training})
-            if observed_matches<MIN_MATCHES or len(training)<MIN_CORNERS or not validation:
-                break
+            reasons=[]
+            if observed_matches<MIN_MATCHES:reasons.append('fewer_than_10_training_matches')
+            if len(training)<MIN_CORNERS:reasons.append('fewer_than_30_training_corners')
+            if not validation:reasons.append('no_validation_corners')
+            checks.append(dict(team_id=int(tid),role=role,training_matches=observed_matches,
+                               training_corners=len(training),validation_corners=len(validation),reasons=reasons))
+            if reasons:continue
             teams.append(dict(team_id=int(tid),team=candidate[role],role=role.removesuffix('_team'),
                               selection_training_matches=observed_matches,selection_training_corners=len(training),
                               selection_validation_corners=len(validation)))
+        decision=dict(match_id=int(candidate['match_id']),match_date=candidate['match_date'],
+                      history_matches=len(matches),team_checks=checks,
+                      reason='eligible' if len(teams)==2 else 'ineligible_team_history')
+        fixture=None
         if len(teams)==2:
-            return dict(match_id=int(candidate['match_id']),match_date=candidate['match_date'],
+            fixture=dict(match_id=int(candidate['match_id']),match_date=candidate['match_date'],
                         competition_id=int(candidate['competition_id']),competition_name=candidate['competition_name'],
                         season_id=int(candidate['season_id']),season=candidate['season'],teams=teams,
                         selection_rule=RULE,selection_history_matches=len(matches))
+        yield fixture,decision
+
+
+def select_fixture(metadata,competition_id=2,season_id=27):
+    """Preserve original first-qualifying behavior using the shared selector."""
+    for fixture,_ in fixture_candidates(metadata,competition_id,season_id):
+        if fixture is not None:return fixture
     raise ValueError('No fixture satisfies the predeclared date/coverage rule')
 
 
@@ -197,7 +217,8 @@ def setup_coverage(coverage,history):
 def code_evidence():
     root=Path(__file__).resolve().parents[2]
     paths=[*sorted((root/'src/dossier').glob('*.py')),root/'src/analysis/summary.py',
-           root/'src/analysis/evaluation.py',root/'src/analysis/publication.py',root/'tests/test_prematch_dossier.py']
+           root/'src/analysis/evaluation.py',root/'src/analysis/publication.py',
+           *sorted((root/'tests').glob('test_prematch*.py'))]
     return dict(code_sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),
                 code_sha256={p.relative_to(root).as_posix():sha(p) for p in paths},
                 git_status=subprocess.check_output(['git','status','--short'],cwd=root,text=True))
