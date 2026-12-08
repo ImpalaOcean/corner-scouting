@@ -74,6 +74,27 @@ class ReportEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(AnalysisError, 'missing recorded artifact hash'):
                 report.load_run(run)
 
+    def test_new_artifact_receipt_keys_are_portable_and_hash_verified(self):
+        for run in self.runs:
+            meta = json.loads((run / 'analysis_manifest.json').read_text())
+            self.assertIn('evaluation/evaluation_differences.csv', meta['outputs_sha256'])
+            self.assertTrue(all('\\' not in name for name in meta['outputs_sha256']))
+            for name, expected in meta['outputs_sha256'].items():
+                self.assertEqual(hashlib.sha256((run / name).read_bytes()).hexdigest(), expected)
+            report.load_run(run)
+
+    def test_duplicate_normalized_artifact_paths_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run = Path(temp) / 'run'
+            shutil.copytree(self.runs[0], run)
+            path = run / 'analysis_manifest.json'
+            meta = json.loads(path.read_text())
+            key = 'evaluation/evaluation_differences.csv'
+            meta['outputs_sha256'][key.replace('/', '\\')] = meta['outputs_sha256'][key]
+            path.write_text(json.dumps(meta))
+            with self.assertRaisesRegex(AnalysisError, 'duplicate normalized artifact path'):
+                report.load_run(run)
+
     def test_window_control_mismatch_rejected(self):
         a, b = [report.load_run(p) for p in self.runs]
         b['verified_run'] = copy.deepcopy(b['verified_run'])

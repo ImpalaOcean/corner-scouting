@@ -148,7 +148,7 @@ def main():
             'input_contract_sha256': sha256(staging / 'input_contract.json'),
             'analysis_code_sha256': {p.name: sha256(p) for p in Path(__file__).parent.glob('*.py')},
             'evaluation_protocol': 'train-60-validation-20-test-20-v1',
-            'outputs_sha256': {str(p.relative_to(staging)): sha256(p) for p in staging.rglob('*') if p.is_file()},
+            'outputs_sha256': {p.relative_to(staging).as_posix(): sha256(p) for p in staging.rglob('*') if p.is_file()},
             'input': str(args.input.resolve()),
             'corners': len(rows),
             'teams': len(summaries),
