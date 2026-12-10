@@ -28,9 +28,9 @@ and short-distance checks retain that bounded interpretation. Available tourname
 labels. A completed two-reviewer source-consistency audit agrees on all 400 paired
 judgments in an enriched 100-corner sample; it is not independent football ground
 truth. Supplied systems evidence documents Python/SQL parity and bounded desktop
-timings. A strictly historical dossier demonstrates cutoff enforcement for two teams.
-Additional dossier examples, reader evaluation and several scope decisions remain
-pending; neither usefulness nor generalization beyond this corpus is established.
+timings. Three strictly historical fixture reports provide cutoff-safe views for
+six eligible teams. Reader evaluation, acceptance of this packaging and several
+scope decisions remain pending; neither usefulness nor generalization beyond this corpus is established.
 \end{abstract}
 \maketitle
 
@@ -92,8 +92,9 @@ separate chronological prediction, retrospective spatial description and the
 cutoff-safe report demonstration. Our match bootstrap addresses within-match
 dependence conditionally on fitted models, not every source of uncertainty.
 Held-out score improvements and a reproducible dossier do not establish reader
-usefulness. The pending reader evaluation and additional team examples are
-separate evidence requirements, rather than conclusions inferred from prediction.
+usefulness. The pending reader evaluation remains a separate evidence requirement, rather
+than a conclusion inferred from prediction; additional team examples alone do
+not establish usefulness.
 
 \section{Ingestion and corner extraction}
 \subsection{Input identity and schema}
@@ -389,9 +390,10 @@ does not silently substitute the newer representation.
 One untimed warmup precedes five measured extraction pairs per corpus. Execution
 order alternates, and each pair is compared outside timing. The shipped fresh-
 process workflows include startup, loading, hashing, extraction and CSV/Parquet
-export; download, ingestion, comparison and downstream analysis are excluded. Tournament means are 4.414 seconds for Python and 23.480 seconds for SQL. League
-means are 71.487 seconds for Python and 326.720 seconds for SQL. SQL is slower in this operational workflow, not a universal comparison
-of database engines or isolated query execution.
+export. Downloading, ingestion, pair comparison and downstream analysis are
+excluded. Mean tournament times are 4.414 seconds (Python) and 23.480 seconds
+(SQL); league means are 71.487 and 326.720 seconds. SQL is slower in this batch
+workflow. This does not rank database engines or isolated query execution.
 
 The reported system has a Ryzen 7 7700X and 15.74 GiB OS-reported RAM. It runs
 Windows, Python 3.11.9, DuckDB 1.4.3 and pyarrow 23.0.1, with one SQL thread.
@@ -405,10 +407,9 @@ fresh CLI startup, plan/code/source verification, full input loading and hashing
 past-only filtering, eligibility, validation selection and refitting,
 1,000 bootstrap draws with seed 5118, intervals, rendering and export.
 Full-file identity hashes do not imply that future rows enter calculations.
-Rendering-only time was not measured separately. It excludes downloading, ingestion
-and extraction. Repeated
-builds of one fixture measure generation, not additional team coverage, predictive
-accuracy or reader usefulness. Source receipts and absolute paths identify the
+Rendering was not timed separately. Downloading, ingestion and extraction are
+excluded. Repeated builds of one fixture measure generation; they do not measure
+additional team coverage, prediction accuracy or reader usefulness. Source receipts and absolute paths identify the
 original environment and require verified rebasing for another computer.
 
 \section{Cutoff-safe dossier demonstration}
@@ -437,14 +438,41 @@ cutoff enforcement. The separate historical perturbation probe is prior evidence
 not a new execution for this paper. Frequency intervals do not measure model
 uncertainty. Historical provider publication timing remains unverified.
 
-Suitable pre-cutoff league 360 evidence is unavailable in this handoff. Disabled
-downloads do not measure the rate of provider availability. Retrospective tournament
-centres and team shares are not loaded. Only two distinct team views are evidenced.
-Warmup, timed and clean copies repeat them rather than meeting the proposed five-
-team target. Additional examples need an outcome-blind date/coverage selection
-plan and a reviewed selector extension. Independent reader records from Mohamed
-and Asaad and any predeclared rolling dossier evaluation remain pending. The
-completed season-level prediction test does not establish report usefulness.
+A new outcome-blind extension initializes coverage from verified dossier team
+IDs within each competition and season. It orders Premier League fixtures in
+2015/16 by date and numeric match ID. Both teams must pass the original past-only
+training and validation coverage rules. The earliest qualifying fixture adding
+an uncovered team is kept until at least five are represented. This agreed
+extension preserves the original first-fixture selector. Target deliveries,
+shots, goals and xG do not determine the choice.
+
+The additional reports cover Everton--Leicester City (3754166, cutoff
+19 December 2015) and Watford--Liverpool (3754051, cutoff 20 December 2015).
+Their past-only pools contain 160 matches and 1,690 corners and 167 matches and 1,760
+corners. The respective training, validation and refit-only match counts are
+96, 32, 32 and 100, 33, 34.
+Selected alpha and beta are 50 and 100, then 20 and 500, respectively, within the unchanged
+grid; neither is a boundary choice. All four additional teams have ten training
+matches: training corner counts are 57, 48, 35 and 72, with 13, 17, 13 and 26
+validation corners. Their final observed histories contain 92, 75, 65 and 117
+corners over sixteen matches each. Settings remain a 15-second window,
+15-unit short threshold, 1,000 bootstrap draws and seed 5118.
+
+Saved source/code hashes, strictly earlier history IDs, eligibility counts and
+exact Markdown/structured-output agreement verify the handoff; no dossiers were
+regenerated for paper integration. In total, three fixture reports now cover six
+eligible teams, including the unchanged original. This is not five fixtures or
+five separately rendered reports, and acceptance of that proposal packaging
+remains pending. The \href{https://github.com/ImpalaOcean/corner-scouting/pull/37}{merged extension}
+and \href{https://drive.google.com/file/d/1vL5zIWj-d602XwHZG4qaDpSa7KYeKIQf/view}{verified handoff}
+are mapped in the evidence index. Timing repetitions remain repetitions of the original
+fixture, not measurements of these additional builds.
+
+Suitable pre-cutoff league 360 evidence remains unavailable. Disabled downloads
+do not measure provider availability; retrospective tournament centres and shares
+are not loaded. Reader-protocol approval, independent reader evaluation and
+usefulness claims remain pending. These examples do not establish target-fixture
+prediction accuracy or independent replications of the season-level evaluation.
 
 \section{Limitations and remaining work}
 The selected seasons and provider labels limit generalization. Missing techniques
@@ -472,8 +500,8 @@ over pooling. Partial 360 data support retrospective static summaries. The
 past-only dossier demonstrates source traceability and cutoff handling. These
 results support an auditable descriptive workflow without establishing causal
 football effects, general tactical routines or a validated scouting product.
-Additional dossiers, reader evaluation and accepted scope decisions remain
-unfinished; extra text cannot replace that evidence.
+Three fixture reports cover six eligible teams. Reader evaluation,
+acceptance of that packaging, and remaining scope decisions are pending.
 
 % A single final barrier keeps remaining floats before references without a forced new page.
 \FloatBarrier
