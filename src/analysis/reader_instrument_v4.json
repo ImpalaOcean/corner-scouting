@@ -1,0 +1,96 @@
+{
+  "version": 4,
+  "source_commit": "6c6f6f0bfca754ec54061058f76482fb7ae10dc1",
+  "source_hashes": {
+    "docs/dossier-reader-evaluation-form.md": "7095086975ab2f8f0c1efadb315f4e4cbfe37e73464d1edae3aaa9384fdde8d6",
+    "docs/dossier-reader-recording-template.md": "efc060306c1c56e3d5bad11d64f64aa414d82647d9820bc867e5324a6b4c2905"
+  },
+  "items": [
+    [
+      "check",
+      "R1",
+      "Are observed match/corner counts and denominators clear next to the delivery and shot rates?"
+    ],
+    [
+      "check",
+      "R2",
+      "Are historical-frequency intervals shown and distinguished from uncertainty of model estimates?"
+    ],
+    [
+      "check",
+      "R3",
+      "Are training eligibility and small-sample/grid-edge limitations visible?"
+    ],
+    [
+      "check",
+      "R4",
+      "Is the cutoff explicit, with all historical examples strictly earlier and the whole target date excluded?"
+    ],
+    [
+      "check",
+      "R5",
+      "Can a delivery statistic and a shot statistic each be traced to the listed historical corner IDs and source records?"
+    ],
+    [
+      "check",
+      "R6",
+      "Are model expectations clearly separated from observed frequencies and provider xG?"
+    ],
+    [
+      "check",
+      "R7",
+      "Are unknown categories, unavailable 360 and rare-goal limitations clear, without implying downloads-disabled means provider absence?"
+    ],
+    [
+      "check",
+      "R8",
+      "Does the report avoid causal effectiveness, unsupported tactical labels and certainty about an upcoming result?"
+    ],
+    [
+      "text",
+      "P1",
+      "Which delivery is most frequent in the reported history, and what denominator did you use?"
+    ],
+    [
+      "text",
+      "P2",
+      "What does the uncertainty interval describe?"
+    ],
+    [
+      "text",
+      "P3",
+      "What information is unavailable?"
+    ],
+    [
+      "text",
+      "P4",
+      "Which statement would you use in preparation, and what prevents stronger reliance on it?"
+    ],
+    [
+      "text",
+      "MISSING",
+      "Missing information / proposed changes."
+    ],
+    [
+      "text",
+      "CONFIRM",
+      "Independent completion confirmation: I completed this record without seeing the other reader's answers (write your name and the date)."
+    ],
+    [
+      "rating",
+      "CLARITY",
+      "Clarity, 1 (very poor) to 5 (very good), with a reason."
+    ],
+    [
+      "rating",
+      "USEFULNESS",
+      "Usefulness, 1 (very poor) to 5 (very good), with a reason."
+    ],
+    [
+      "optional",
+      "TIME",
+      "Optional reading time and measurement method (leave blank if not measured)."
+    ]
+  ],
+  "review_unit": "competition_id:season_id:team_id:fixture"
+}

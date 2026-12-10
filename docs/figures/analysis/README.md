@@ -1,13 +1,15 @@
 # Prediction figures: provenance receipt
 
-Regenerated and checked by Asaad on 2026-11-28 at main commit
-`2352b53cf7f0` (after #32). Purpose: close the "prediction PNG exact
+Asaad reports regeneration/checking on 2026-11-28. The supplied revision
+`2352b53cf7f0` does not resolve: the execution revision is UNVERIFIED.
+Asaad must supply the actual full commit SHA, run manifests/code hashes, commands
+and environment receipts. No replacement SHA is inferred from nearby main history. Purpose: close the "prediction PNG exact
 provenance" item in `paper/UNRESOLVED.md`.
 
 ## Result
 
-The three committed PNGs were regenerated from scratch and are **byte
-identical** to the files in this folder. They plot data that is byte identical
+Asaad reports that the three committed PNGs were regenerated and are **byte
+identical** to the files in this folder. The reported rerun is said to plot data byte identical
 to the frozen predictive run E (`6a64fbdde561`).
 
 | Figure | SHA-256 | Plots |
@@ -67,3 +69,5 @@ Then compare `sha256sum outputs/report_leagues/*.png` with the table above.
   chance alone."
 * Windows: "Shrunk minus pooled under 10 s, 15 s (primary), 20 s and uncapped
   outcome windows; same matches, robustness rather than replication."
+
+The current PNG hashes matching the table verifies byte identity only, not the reported rerun. Diego's hardening/integration does not authenticate that execution.

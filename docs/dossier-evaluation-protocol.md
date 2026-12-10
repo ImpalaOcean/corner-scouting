@@ -17,8 +17,8 @@ completion confirmation. This protocol does not add or reword items.
 
 Readers record answers either in the Markdown template
 (`docs/dossier-reader-recording-template.md`, one copy per reader and
-dossier) or in the equivalent CSV made by `src.analysis.reader_eval`, which
-uses the same item text word for word (checked by
+competition/season/team/fixture view) or in the equivalent CSV made by
+`src.analysis.reader_eval`, which uses the same item text word for word (checked by
 `tests/test_reader_eval.py`). The CSV is recommended because it checks
 completeness and compares readers without anyone retyping answers.
 
@@ -44,6 +44,13 @@ five distinct teams, plus the original Aston Villa and Arsenal dossier
 unchanged. Each dossier folder holds exactly one Markdown report; every file's
 SHA-256 is frozen with the form.
 
+The review unit is one competition/season/team/fixture view, identified by
+`competition_id:season_id:team_id:fixture`. A paired-fixture report supplies two
+separate team views, each with its own complete question group. Both views may
+share a report path and hash. The frozen three-fixture handoff therefore has six
+team views per reader and twelve individual records across the two readers.
+Folders, display names and shared report hashes are not substitutes for team identity.
+
 ## 3. Readers
 
 * **Core readers:** Mohamed and Asaad, independently. Both helped build the
@@ -64,7 +71,7 @@ SHA-256 is frozen with the form.
    readers have finished.
 4. Each reader runs this until it reports 0 problems:
 
-       python -m src.analysis.reader_eval check --form reader_<name>.csv
+       python -m src.analysis.reader_eval check --form reader_<name>.csv --form-folder outputs/reader-eval-form
 
 5. One person runs:
 
@@ -84,13 +91,13 @@ SHA-256 is frozen with the form.
 
 ## 5. Reporting in the paper
 
-* Participation: who read which dossiers, and any missing or NA items.
-* Per checklist item: dossiers answered yes by both readers, and first round
+* Participation: who read which team views, and any missing or NA items.
+* Per checklist item: team views answered yes by both readers, and first round
   disagreements.
 * P1: whether each reader's answer matches the report, agreed together.
 * P3, P4 and missing information: short themes, with the full answers kept in
   the evidence folder.
-* Clarity and usefulness: every rating per reader and dossier, no averages,
+* Clarity and usefulness: every rating per reader and team view, no averages,
   no tests. These are internal ordinal ratings, not a validated scale or a
   coach endorsement.
 * Limitations: few dossiers, two internal readers, a form written by the
@@ -104,3 +111,28 @@ SHA-256 is frozen with the form.
 | Build at least five team dossiers; freeze the form | Mohamed | December 3 |
 | Independent reading and `check` | Mohamed and Asaad | December 4 |
 | `summarize`, discussion record, paper text | Asaad with Mohamed | December 5 |
+
+## Hardening and instrument dependency
+
+Diego's hardening preserves Asaad's implementation credit. CSV schema version 4
+freezes the same checklist/prompts/ratings and the metadata required by the agreed
+form; no new rating criteria are added. The two agreed blank documents are
+included byte-for-byte from paper #29 commit
+`6c6f6f0bfca754ec54061058f76482fb7ae10dc1`.
+`src/analysis/reader_instrument_v4.json` records document hashes, the team-view unit
+and exact item text.
+Fidelity tests fail on missing documents, rather than skipping. `check` requires
+the frozen master folder; reader/date metadata and the name/date confirmation
+must be supplied by the reader. Competition/season/team/fixture identities and
+cutoff are frozen from the structured dossier. Each team receives all 17 items, including optional reading
+time: six team views give 102 CSV rows per reader. Completeness checks compare
+every frozen field and reject an omitted entire team group. Summary denominators
+count team views; disagreements and ratings carry the stable view identity.
+Keep all earlier forms/responses unchanged; schema version 4 must
+be frozen before any new administration and must not be used to relabel prior
+responses. Reader approval and usefulness evaluation remain pending.
+
+The draft substantive protocol remains version 2 pending reader approval; version 4
+identifies the hardened CSV transport/instrument schema, not newly approved questions
+or a completed human evaluation. Document fidelity hashes use canonical LF text;
+the instrument receipt uses canonical JSON so checkout newline conversion is harmless.
