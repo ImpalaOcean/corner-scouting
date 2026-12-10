@@ -1,4 +1,12 @@
-# Reconciled v4 ACM manuscript
+# Historical November 28 v4 ACM manuscript
+
+Current status: the November 28/eight-page archive described below is a preserved
+historical baseline. It is not the current nine-page dossier-integrated draft or
+the final submission build. See [BUILD-STATUS.md](BUILD-STATUS.md) for the December 9
+record and its verification limits. Additional examples now cover six eligible
+team views across three fixtures; reader evaluation, packaging acceptance and
+other final decisions remain pending. The dated account below is retained as
+history, not a current instruction to submit the old archive.
 
 Reconciled November 28, 2026: the supplied balance package/command, ragged-bottom layout, pending-city placeholder, source-hash wrapping and verified article lengths (Pappalardo15 pages; TacticAI13) are now integrated locally. Publisher PDF footers verify the page counts; article numbers236/1906 are retained. The build succeeds at eight pages with no overfull boxes or unresolved citations/references. All pages were visually checked. Pages1?5 and8 differ from the previous PDF; pages6?7 are pixel-identical. No pixel-identical or bitwise correspondence with the older PDF is claimed. All seven table files and the figure PNG remain byte-identical. Authors, additional dossiers, reader evaluation, scope decisions and section review remain pending.
 

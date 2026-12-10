@@ -1,4 +1,16 @@
-# Build and inspect the v4 ACM draft
+# Historical v4 build guide and current draft handoff
+
+The November 28 v4/eight-page instructions and archived ZIP below reproduce a
+historical baseline, not the current nine-page draft or a final submission build.
+Read [BUILD-STATUS.md](BUILD-STATUS.md) first. For current sources use #29's
+`3d8e43380dd4c8aa2035a86a2601b7e39a2fc966` snapshot and all its assets, not the old
+ZIP. The build/inspection procedure remains applicable, with a new destination
+and newly recorded hashes. Do not claim correspondence to an older PDF.
+
+The dated "additional dossiers pending" statements below describe earlier work:
+generation is now complete for six eligible team views in three fixtures. Reader
+evaluation and acceptance of that packaging remain pending. No rebuild or final
+submission approval accompanies this documentation correction.
 
 Prepared November 27, 2026 on draft PR #29's existing `codex/paper-evidence-draft` worktree, HEAD `d561789f34584d5008457b3efd86dbb738b957ed`, with preserved uncommitted work. The supplied v3 PDF has ten pages. V4 removes intermediate section float barriers and the forced reference-page break, reflows tables at the normal class text size and adds checked related work. Methods, numerical results and image pixels are preserved. The local build and its exact PDF hash are recorded separately in `paper-v4-preparation-2026-11-27/v4-verification.json` in the ChatGPT workspace. The local v4 PDF has eight pages; references begin on page8, which also contains main text. This is a draft, not submission approval.
 
