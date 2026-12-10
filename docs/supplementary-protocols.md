@@ -1,6 +1,13 @@
-# Supplementary spatial protocols (version 4, final wording; not run)
+# Supplementary spatial protocols (recorded version 4)
 
-Status: **neither protocol below has been run.** Execution waits for a final check of this text. The
+Current status, December 10, 2026: PR #36 supplies results referring to the recorded
+v4 text at commit `409457a3dd949f5ba757f0bb22a7a02456776c88`. No approval is recorded
+in the inspected #35/#36 comments or submitted reviews. Recorded text predating a
+results commit is not proof of approval or a prospectively timestamped execution
+freeze. This clarification does not approve the analyses or change the rules below.
+
+Historical v4 status at that commit: **neither protocol below had been reported run.**
+Execution was awaiting a final check of the text. The
 primary result (k=4, box coverage 0.5) and all primary outputs are unchanged and are not
 overwritten. All new results are saved in new, separate locations. Both protocols are supplementary
 and retrospective. Nothing here is held-out predictive validation.
@@ -116,5 +123,39 @@ Purpose: report how train stability and validation separation vary with k. The p
 
 ## Approval
 
-Not approved. Execution requires agreement on this text, then a separate PR that adds the scripts, tests
-and outputs in new locations.
+At the v4 snapshot: not approved; execution required agreement on this text, then
+a separate PR adding scripts, tests and outputs in new locations. PR #36 now
+contains supplied execution evidence. An actual approval link/date must be supplied
+if one exists; otherwise any acceptance must be recorded as a later team decision,
+not backdated prospective approval.
+
+## Recorded chronology and post-review qualification
+
+All times below are America/Toronto, from Git author/committer dates and posted
+GitHub comments; they are not independently timestamped experiment logs.
+
+| Record | Time | Meaning |
+| --- | --- | --- |
+| v2 `72fbbc1` | December 4, 13:31 | Included n<40 and empty-tercile rules before the results commit |
+| v4 `409457a` | December 5, 02:42 | Final recorded silhouette, degenerate-ARI and ordering text |
+| Scripts `4ed728f` | December 5, 02:53 | Initial implementation |
+| [Utkarsh's comment](https://github.com/ImpalaOcean/corner-scouting/pull/35#issuecomment-7434626767) | December 5, 03:06 | Explicitly awaiting the go-ahead and reporting no execution yet |
+| Fixes/tests `e5cb053` | December 5, 15:21 | Small-sample/empty-tercile handling and independent singleton test |
+| Results `ce5c402` | December 5, 15:56 | Saved results committed; not the exact execution time |
+
+The split-only/full split files agree byte-for-byte, but no supplied execution log
+establishes their run order. Preserve the original receipts rather than inventing
+a freeze timestamp.
+
+The historical B implementation decoded counts for all eligible rows before
+filtering train/validation. Its tests support exclusion of test vectors from
+fitting/selection, not the literal "not read" wording above. A separate closeout
+patch defers numeric decoding until after partition filtering. Reading/hashing a
+combined file still accesses its bytes. Protocol A deliberately uses all E80
+corners, including those assigned to B's test partition; neither analysis establishes
+project-wide test-data blindness or held-out predictive validation. This is a
+post-execution clarification, not a claim that different wording was frozen earlier.
+
+Utkarsh's protocol and implementation remain credited to him; Diego's closeout
+work records the chronology and prepares technical guards. Scope acceptance and
+any methodological deviation remain team decisions.
