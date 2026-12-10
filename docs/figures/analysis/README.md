@@ -1,9 +1,13 @@
 # Prediction figures: provenance receipt
 
-Asaad reports regeneration/checking on 2026-11-28. The supplied revision
-`2352b53cf7f0` does not resolve: the execution revision is UNVERIFIED.
-Asaad must supply the actual full commit SHA, run manifests/code hashes, commands
-and environment receipts. No replacement SHA is inferred from nearby main history. Purpose: close the "prediction PNG exact
+Asaad reports regeneration/checking on 2026-11-28. The longer revision previously
+supplied here, `2352b53cf7f0`, does not resolve. His actual
+[November 30 owner comment on #29](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7267470890)
+identifies `2352b53`, which uniquely resolves to
+`2352b53545cf71768e3907891b10eaedc37ecac3`. This is an authentic author-reported
+revision, not a SHA guessed from nearby main history. It does not independently
+authenticate the rerun. Run/code/input receipts, commands and environment still
+need to establish that execution. Purpose: close the "prediction PNG exact
 provenance" item in `paper/UNRESOLVED.md`.
 
 ## Result
@@ -71,3 +75,9 @@ Then compare `sha256sum outputs/report_leagues/*.png` with the table above.
   outcome windows; same matches, robustness rather than replication."
 
 The current PNG hashes matching the table verifies byte identity only, not the reported rerun. Diego's hardening/integration does not authenticate that execution.
+
+December 10 closeout: resolving the revision in the author's comment partially
+answers the source-version question. Do not call reproduction verified, close the
+figure execution-evidence item, or infer that the incorrect longer string was
+ever a valid commit. Asaad's original figures and reported execution remain
+credited to him; Diego's work checks the recorded identifiers and software guards.
