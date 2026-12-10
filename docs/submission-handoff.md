@@ -1,0 +1,90 @@
+# Submission navigation and paper handoff
+
+This supplements Mo's [reproduction guide](reproducibility.md) and
+[evidence-access page](evidence-access.md) at #43 head
+`42f49900b8f5e0dc4531cb414869c5b399263659`. Those pages are the authoritative
+starting point for their reviewed systems/reproduction scope; this page does not
+duplicate installation, SQL recipes, bundle tables or archived-plan instructions.
+
+## Module navigation
+
+Use the environment's Python from the repository root. Recipes/inputs are in the
+linked guides; full data and saved outputs do not arrive with a Git clone.
+
+| Merged entry point | Purpose / instructions |
+| --- | --- |
+| `python -m src.data` | Pinned ingestion/cache and coverage; [coverage](data-coverage.md) |
+| `python src/run_corner_batch.py` | Local provider JSON; standard-library fixture in README, [extraction rules](corner-extraction-methods.md) |
+| `python -m src.analysis` | Chronological summaries/prediction; [evaluation](evaluation.md), [outputs](analysis-outputs.md) |
+| `python -m src.analysis.report`, `python -m src.analysis.compare` | Report/reconcile saved analyses; report generation can refit/bootstrap, not just view files |
+| `python -m src.setups` | Static frame clustering; [spatial methods](spatial-results.md) |
+| `python -m src.profile_tournament_360`, `python -m src.profile_tournament_setups` | [Delivery coverage](tournament-360-delivery-coverage.md), [shared retrospective profiles](tournament-shared-cluster-team-profiles.md) |
+| `python -m src.dossier` | Select/build and merged additional-team extension; use [Mo's current recipes](reproducibility.md#dossier-and-timing-handoff) |
+| `python -m src.systems.run` | Optional SQL parity workflow; use [Mo's guide](reproducibility.md) |
+
+Full-tournament spatial fits cannot enter prematch views without a separate
+strictly pre-cutoff fit. Unknown deliveries, partial 360 coverage, probability
+floors and conditional intervals retain their documented limitations. Fixture
+success and systems parity do not establish football ground truth or usefulness.
+
+## Dated integration boundary
+
+Mo's historically reviewed main remains `b94be6f1ee5fef44d1a7c2994e6a98e6077d23ea`.
+After that review, #34 merged at
+`4c51919f49bc2a2c83919cbe6d1aad306a62dd4a`; its .8/.9 threshold evidence/helper
+are now on main, alongside #37 and #38. This closes only the threshold-evidence
+gap, not normalized sensitivity, camera-control interpretation or scope acceptance.
+The following remain open at this updated checkpoint; do not present their
+commands or results as merged functionality:
+
+- #33/#39: endpoint recovery and hardened reader tooling.
+- #35/#41: protocol/chronology;
+  #36/#40: supplementary normalization/k selection and guards.
+- #42: actual data-contract documentation, not kloppy/lab equivalence approval.
+- #29: draft ACM paper, not on main. #43 itself is a proposed documentation update.
+
+See the actual [open PRs](https://github.com/ImpalaOcean/corner-scouting/pulls)
+before a later release; no final approval is inferred from this snapshot.
+
+## Build the separate paper draft
+
+The inspected #29 source is `3d8e43380dd4c8aa2035a86a2601b7e39a2fc966` on
+`codex/paper-evidence-draft`. Use a separate checkout and its `paper/` directory;
+do not switch a dirty working tree. Retain `sigconf,nonacm`, all table fragments,
+figure assets and `references.bib`. The current local nine-page record is described
+in the separately prepared #29 build-guide correction. November 28 v4/eight-page
+archives are historical baselines, not the final submission artifact.
+
+Use #29's existing `paper/OVERLEAF.md` with that historical/current distinction:
+XeLaTeX and BibTeX/`ACM-Reference-Format`, not Biber. With a full TeX distribution,
+from `paper/`, create a new output directory then use the existing build command:
+
+```powershell
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=NEW_ABSOLUTE_BUILD_DIRECTORY main.tex
+```
+
+This command/guide was inspected, not compiled in this reconciliation. Replace the
+placeholder and quote paths containing spaces. Preserve all old archives/builds;
+record source/ZIP/PDF hashes and inspect every page/log after final accepted edits.
+Do not invent author or conference metadata or alter margins/fonts for page count.
+
+## Separate check scopes
+
+Mo's [December 10 receipt](final-reproducibility-review.md) reports **263 tests
+passed with no skips** and **18 successful CLI checks**, with optional dependencies
+available, against main `b94be6f`; he inspected paper `3d8e433` and explicitly did
+not rebuild/authenticate its nine-page PDF. His fixture/standalone and hosted
+integrity checks remain attributed to him. They were not independently replayed
+for this reconciliation and do not validate later integrations/final submission.
+
+Our preserved minimal-environment record uses a separate Python 3.13.0 environment
+without optional packages: **8 batch tests passed, 1 Parquet skip**; **14 CLI help
+checks passed**, six systems help checks were blocked by missing DuckDB and their
+flags were source-inspected. The standard-library fixture yielded 2 matches,
+1 corner/1 shot/0 goals and refused overwrite without changing bytes. These are
+distinct checks, not additional cases to add to Mo's test total. No experiments,
+new installs, reader responses or paper build were run during reconciliation.
+
+The original detailed local docs and check receipts remain preserved separately.
+Use the [submission checklist](submission-checklist.md) for authors, scope, reader
+evidence, source/PDF identity, final access checks and submission authorization.

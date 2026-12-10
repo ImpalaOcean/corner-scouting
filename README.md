@@ -27,4 +27,32 @@ Planned outputs
 
 Installation and execution
 
-See [the execution guide](docs/reproducibility.md) for installation and sample commands, [the experiment protocol](docs/systems-experiments.md) for full-corpus checks and benchmarks, and [the measured systems results](docs/systems-results.md) for validation, clean-checkout reproduction, timings and evidence access.
+Choose one quickstart route. For standard-library-only extraction:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -B src/run_corner_batch.py --manifest tests/fixtures/corner_batch/manifest.json --output outputs/python-fixture --window 15 --short-limit 15
+```
+
+It produces two manifest matches, one invented corner, one shot and zero goals;
+the zero-corner match remains in the manifest. CSV extraction needs no optional
+package. The optional SQL route below additionally checks Python/SQL agreement.
+
+For the optional SQL route, from the repository root in PowerShell using Python 3.11:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r src/systems/requirements.txt
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -B -m src.systems.run --manifest tests/fixtures/corner_batch/manifest.json --output outputs/systems-fixture --parquet --bootstrap 0
+```
+
+The fixture needs no downloads and produces one invented corner across two matches, with Python/SQL agreement. Choose a new output folder on each run.
+
+For module navigation, the separate draft-paper build and pending integration
+status, see [the submission handoff](docs/submission-handoff.md). The
+[submission checklist](docs/submission-checklist.md) keeps final approval separate
+from Mo's scoped reproduction sign-off. No final-paper readiness follows from a
+successful fixture or test suite.
+
+See [the execution guide](docs/reproducibility.md) for real-data and dossier commands, [the experiment protocol](docs/systems-experiments.md) for the historical full-corpus checks and benchmarks, and [the measured systems results](docs/systems-results.md) for their findings. [Shared evidence](docs/evidence-access.md) lists verified downloads and checksums. The [final reproducibility review](docs/final-reproducibility-review.md) records the December 10 checks against integrated main; it does not certify the final paper build.

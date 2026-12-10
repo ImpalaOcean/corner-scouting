@@ -1,5 +1,7 @@
 # Additional cutoff-safe dossier examples
 
+Current status (December 10): the implementation is integrated through PR #37. The text below preserves the December 7 execution record and its then-uncommitted source identity. For commands on current main, use the [execution guide](reproducibility.md); for the verified historical ZIP, use [shared evidence](evidence-access.md). Do not apply the archived source patch over integrated main or rewrite archived selection receipts.
+
 Completed locally December 7, 2026 on `codex/additional-cutoff-safe-dossiers`,
 based on main `2352b53545cf71768e3907891b10eaedc37ecac3`. Source/test changes
 are uncommitted; the exact module/test hashes and dirty status are frozen in

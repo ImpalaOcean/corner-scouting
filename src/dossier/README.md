@@ -18,7 +18,7 @@ The first implementation lives here (`prematch.py`, `__main__.py`) and reuses
 `src.analysis` loading, summaries, chronological splits, training eligibility,
 selection grid and model formulas. No full-season fitted parameters are loaded.
 
-From the feature worktree, use the original project's `.venv` Python:
+Run from the repository root using this checkout's Python environment (for example, `.\.venv\Scripts\python.exe` in place of `python` below). See the [execution guide](../../docs/reproducibility.md) for dependency installation and the complete additional-plan build loop:
 
 ```powershell
 python -B -m src.dossier select --corners ABSOLUTE_PRIMARY_CSV --coverage-manifest ABSOLUTE_LEAGUE_COVERAGE_JSON --selection NEW_SELECTION_JSON --output NEW_DOSSIER_DIRECTORY
@@ -71,6 +71,8 @@ retained. A shortfall fails without lowering thresholds or changing competition.
 python -B -m src.dossier select-additional --corners ABSOLUTE_PRIMARY_CSV --coverage-manifest ABSOLUTE_COVERAGE_JSON --existing-dossier ABSOLUTE_ORIGINAL_DOSSIER --output ABSOLUTE_NEW_BATCH_FOLDER --reference-record ABSOLUTE_DOCUMENT_RECEIPTS_JSON
 python -B -m src.dossier build --selection ABSOLUTE_NEW_BATCH_FOLDER/selection-MATCH_ID.json
 ```
+
+`--reference-record` is optional. Omit it for a fresh run without document snapshots; if supplied, its read-only snapshot paths and hashes must verify. The uppercase arguments above are path placeholders. Use an existing dossier built from the exact same input bytes, and keep source code unchanged between freezing plans and building them. Archived plans are evidence tied to their original execution, not portable commands to replay after editing their receipts.
 
 The first command freezes all per-fixture selection plans, a candidate/rejection
 ledger, existing artifact receipts, reference-document hashes and exact source
