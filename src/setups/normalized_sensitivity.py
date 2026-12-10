@@ -40,15 +40,25 @@ def key_order(row):
     return match, row["corner_event_id"]
 
 
-def load_eligible(path):
-    """Rows with status ok (the eligible set), in pipeline order, with counts."""
+def decode_counts(row):
+    """Decode the existing count fields only when this partition needs features."""
+    return [int(float(row[c])) for c in COUNT_COLUMNS]
+
+
+def load_eligible(path, *, with_counts=True):
+    """Eligible rows in pipeline order. B defers feature decoding until after splitting.
+
+    Reading/hashing a combined CSV still reads the complete artifact bytes. Setting
+    with_counts=False prevents access to its numeric count fields, not file I/O.
+    """
     rows = []
     with open(path, newline="", encoding="utf-8-sig") as handle:
         for row in csv.DictReader(handle):
             if row["status"] != "ok":
                 continue
-            row["counts"] = [int(float(row[c])) for c in COUNT_COLUMNS]
-            row["total"] = sum(row["counts"])
+            if with_counts:
+                row["counts"] = decode_counts(row)
+                row["total"] = sum(row["counts"])
             rows.append(row)
     rows.sort(key=key_order)
     return rows
@@ -128,6 +138,16 @@ def run(summary, out, k=4):
     report = dict(protocol="A normalized-feature sensitivity", k=k,
                   input=dict(path=summary, sha256=sha256(summary)),
                   eligible_corners=len(rows))
+    if not rows:
+        report.update(status="unavailable: no eligible corners (n = 0)",
+                      zero_total_corners=0, analysis_corners=0,
+                      reproduction_check=dict(identical_to_stored_labels=None,
+                                              ari_vs_stored=None,
+                                              reason="no eligible corners"))
+        write_zero_keys(out, [])
+        write_json(out, report)
+        write_receipts(out)
+        return report
     stored = [int(r["cluster_id"]) for r in rows]
     full = fit([r["counts"] for r in rows], k)
     identical = full["labels"] == stored
@@ -214,8 +234,8 @@ def main():
     args = parser.parse_args()
     report = run(args.summary, args.out, args.k)
     print(json.dumps({k: report[k] for k in (
-        "eligible_corners", "zero_total_corners", "analysis_corners", "count_based",
-        "normalized", "ari_normalized_vs_count", "reproduction_check")}, indent=2))
+        "status", "eligible_corners", "zero_total_corners", "analysis_corners", "count_based",
+        "normalized", "ari_normalized_vs_count", "reproduction_check") if k in report}, indent=2))
 
 
 if __name__ == "__main__":
