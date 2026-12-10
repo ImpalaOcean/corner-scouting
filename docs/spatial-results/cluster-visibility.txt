@@ -1,0 +1,24 @@
+﻿primary k=4 coverage 0.5
+| Cluster | n | Visible players mean (sd) | min-max | Mean box coverage |
+|---|---:|---|---|---:|
+| 0 | 228 | 19.30 (1.26) | 15-22 | 0.931 |
+| 1 | 163 | 18.88 (1.76) | 11-21 | 0.923 |
+| 2 | 115 | 18.58 (2.02) | 8-21 | 0.928 |
+| 3 | 85 | 19.55 (0.99) | 15-22 | 0.930 |
+eta-squared (visible players explained by cluster): 0.044
+k=4 coverage 0.8
+| Cluster | n | Visible players mean (sd) | min-max | Mean box coverage |
+|---|---:|---|---|---:|
+| 0 | 233 | 19.30 (1.28) | 15-22 | 0.932 |
+| 1 | 158 | 19.00 (1.60) | 13-21 | 0.931 |
+| 2 | 106 | 18.67 (1.76) | 10-21 | 0.931 |
+| 3 | 84 | 19.61 (0.86) | 17-22 | 0.934 |
+eta-squared (visible players explained by cluster): 0.041
+k=4 coverage 0.9
+| Cluster | n | Visible players mean (sd) | min-max | Mean box coverage |
+|---|---:|---|---|---:|
+| 0 | 181 | 19.33 (1.29) | 15-22 | 0.945 |
+| 1 | 141 | 19.14 (1.41) | 13-21 | 0.945 |
+| 2 | 93 | 18.66 (1.59) | 13-21 | 0.942 |
+| 3 | 58 | 19.64 (0.82) | 17-22 | 0.943 |
+eta-squared (visible players explained by cluster): 0.047
