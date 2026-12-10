@@ -27,4 +27,15 @@ Planned outputs
 
 Installation and execution
 
-See [the execution guide](docs/reproducibility.md) for installation and sample commands, [the experiment protocol](docs/systems-experiments.md) for full-corpus checks and benchmarks, and [the measured systems results](docs/systems-results.md) for validation, clean-checkout reproduction, timings and evidence access.
+From the repository root in PowerShell, using Python 3.11:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r src/systems/requirements.txt
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -B -m src.systems.run --manifest tests/fixtures/corner_batch/manifest.json --output outputs/systems-fixture --parquet --bootstrap 0
+```
+
+The fixture needs no downloads and produces one invented corner across two matches, with Python/SQL agreement. Choose a new output folder on each run.
+
+See [the execution guide](docs/reproducibility.md) for real-data and dossier commands, [the experiment protocol](docs/systems-experiments.md) for the historical full-corpus checks and benchmarks, and [the measured systems results](docs/systems-results.md) for their findings. [Shared evidence](docs/evidence-access.md) lists verified downloads and checksums. The [final reproducibility review](docs/final-reproducibility-review.md) records the December 10 checks against integrated main; it does not certify the final paper build.

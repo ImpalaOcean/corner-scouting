@@ -92,7 +92,7 @@ The compact bundle has 260 files and has passed ZIP CRC plus per-entry SHA-256 v
 - Local path: `outputs/nov27/evidence-publication/systems-evidence-2026-11-20.zip` (44,880,751 bytes).
 - SHA-256: `55b0990f0fe0866edb9123ef2e35074325814b69797667af48b85c6908d0d4a8`.
 - Detailed run trees: `outputs/nov27/` and `../corner-scouting-clean-nov27/outputs/nov27/`.
-- Upload to the existing project Drive folder was attempted and returned HTTP 403, `insufficientParentPermissions`. The connected account cannot add files there. A folder editor must upload the verified ZIP; no hosted bundle link is claimed yet.
+- Historical November 20 upload attempt: HTTP 403, `insufficientParentPermissions`. This records the original failure, not the current access status. The team subsequently hosted the ZIP; it was downloaded and verified on November 28 and again December 10. The [shared-evidence index](evidence-access.md) has the hosted link, exact checksum and verification scope. No new upload is needed.
 
 Small tables, input fingerprints and the artifact receipt are committed; large generated tables and raw provider data remain outside Git. The evidence index is [systems-evidence-index.csv](systems-evidence-index.csv). To regenerate tables and package completed runs:
 
@@ -106,4 +106,4 @@ The publisher verifies completion, field agreement, source-content hashes and do
 
 Implementation parity is agreement with provider events and the existing rules, not independent football ground truth or completion of the human audit. The comparisons cover the agreed configured corpus and four time windows at short limit 15, not every open-data season or full-corpus short-threshold sensitivity. Timing describes one unisolated desktop with warm-cache intent, including background/OneDrive limitations. No causal, tactical-quality or universal speed claim follows. Full-tournament clusters stay retrospective and do not enter the prematch dossier.
 
-The technical checks, repeated measurements and paper material are complete. Team review/merge and uploading the detailed ZIP through an account with folder permission remain human handoff steps.
+The technical checks, repeated measurements and paper material are complete. The systems handoff was merged through PR #30, the systems-section review was posted on PR #29, and hosted evidence access is resolved. The [December 10 reproducibility review](final-reproducibility-review.md) checks current instructions separately from the frozen November measurements. Final paper integration, human evaluation and team scope decisions remain separate responsibilities.
