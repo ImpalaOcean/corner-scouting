@@ -29,12 +29,16 @@ success and systems parity do not establish football ground truth or usefulness.
 
 ## Dated integration boundary
 
-Reviewed main: `b94be6f1ee5fef44d1a7c2994e6a98e6077d23ea`; #37 and #38 are merged.
-The following remain open at the December 10 checkpoint; do not present their
+Mo's historically reviewed main remains `b94be6f1ee5fef44d1a7c2994e6a98e6077d23ea`.
+After that review, #34 merged at
+`4c51919f49bc2a2c83919cbe6d1aad306a62dd4a`; its .8/.9 threshold evidence/helper
+are now on main, alongside #37 and #38. This closes only the threshold-evidence
+gap, not normalized sensitivity, camera-control interpretation or scope acceptance.
+The following remain open at this updated checkpoint; do not present their
 commands or results as merged functionality:
 
 - #33/#39: endpoint recovery and hardened reader tooling.
-- #34: additional .8/.9 spatial evidence/helper; #35/#41: protocol/chronology;
+- #35/#41: protocol/chronology;
   #36/#40: supplementary normalization/k selection and guards.
 - #42: actual data-contract documentation, not kloppy/lab equivalence approval.
 - #29: draft ACM paper, not on main. #43 itself is a proposed documentation update.

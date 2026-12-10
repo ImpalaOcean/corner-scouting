@@ -40,8 +40,13 @@ paper or approve outstanding scope.
 - [ ] Obtain actual protocol approval/execution evidence if available; otherwise
   retain the honest historical gap and record any later exploratory acceptance.
   No backdated approval or prospective-freeze claim.
-- [ ] Review accepted code/doc integrations: #39 into #33; #40 into #36; #41 into
-  #35; #34 and #42 against main. Keep #29 draft until its own gates are satisfied.
+- [x] #34 threshold evidence merged into main at
+  `4c51919f49bc2a2c83919cbe6d1aad306a62dd4a`: .8/.9 checks retain 581/473 usable
+  corners while preserving the .5/k4 primary. Only the threshold-evidence gap is
+  closed; normalized sensitivity, camera-control interpretation and scope decisions
+  remain pending. Mo's earlier reviewed revisions/test counts are unchanged.
+- [ ] Review remaining code/doc integrations: #39 into #33; #40 into #36; #41 into
+  #35; #42 against main. Keep #29 draft until its own gates are satisfied.
 - [ ] Obtain team decisions on bounded corpus/proposal scale, Ligue1 source gap,
   kloppy/lab schema differences, omitted duration/shot-location/context/maps,
   visibility/k differences and dossier packaging. Document accepted deviations;
