@@ -1,0 +1,23 @@
+﻿protocol (docs/supplementary-protocols.md, v4, PR #35): 409457a3dd949f5ba757f0bb22a7a02456776c88
+code (branch feat/supplementary-analyses): e5cb0531deef632aa8eda141fe2dad284aea5d03
+INPUTS
+ACCD6A38B3A37B801B0FAC2EBFB71FEDE5E5E279834FB95B59C605985F5594DF  docs/spatial-results/membership/setup_summary_k4_cov0.8.csv
+9D6229D8BD1781821CD54CBE9AA14E4F3C1E755BC62272A8C288ED543C5E1EA9  outputs/utkarsh-corners/corner_summary.csv
+COMMANDS
+python -m src.setups.k_selection --summary docs/spatial-results/membership/setup_summary_k4_cov0.8.csv --corners outputs/utkarsh-corners/corner_summary.csv --out outputs/utkarsh-k-selection-split --split-only
+python -m src.setups.normalized_sensitivity --summary docs/spatial-results/membership/setup_summary_k4_cov0.8.csv --out outputs/utkarsh-normalized-sensitivity
+python -m src.setups.k_selection --summary docs/spatial-results/membership/setup_summary_k4_cov0.8.csv --corners outputs/utkarsh-corners/corner_summary.csv --out outputs/utkarsh-k-selection
+OUTPUTS (SHA-256)
+CE4B24D01A72491B88F0B9AF0A7483F5041225185D643154F4D595A7ECE98A07  docs\supplementary-results\k-selection\hashes.txt
+1EFFC498F02A7D8124CBCA9A128237C8739A1ED02795B75F88C5F29AFDBB57C4  docs\supplementary-results\k-selection\k_table.csv
+2C491E621DFDEED67886CC0B95BEF6116E59789BEBD660D76DC621A27B21C241  docs\supplementary-results\k-selection\report.json
+34E0E6FB661A50C6C844ECFFF57D34B81825F5482636C25EE602406F0EE89D38  docs\supplementary-results\k-selection\splits.csv
+57FC59245599E024DD32DA83AEDC18ECA4602E4140310E260454F2AF265B2B4A  docs\supplementary-results\k-selection-split-only\hashes.txt
+4B7043CAE0E685DD3F5D82305C9EA92A53B1F0784CD7F0612BD6762C4615FF66  docs\supplementary-results\k-selection-split-only\report.json
+34E0E6FB661A50C6C844ECFFF57D34B81825F5482636C25EE602406F0EE89D38  docs\supplementary-results\k-selection-split-only\splits.csv
+963073C3EE4B0D5568C5EF10183F3B1746841CF22662C0096741927355ECFD92  docs\supplementary-results\normalized-sensitivity\cluster_by_tercile.csv
+D04EB995EB89832269115547632659E1C8BB250A1CA22A828B6ADC4D5AE61EAF  docs\supplementary-results\normalized-sensitivity\hashes.txt
+E2F29191DF55A37930C99F03EAF5FDDAF1CE502B239E6F090C43E078CD0F7EB1  docs\supplementary-results\normalized-sensitivity\labels.csv
+E360FA32A111579066F4EFAEDBBC206FD80563651BE61D39F564C9ECE8411610  docs\supplementary-results\normalized-sensitivity\report.json
+CAE0CDB1712649D86B87FBE991A8F2FBD2CB4352E0F7F6DDEC995E929383DA33  docs\supplementary-results\normalized-sensitivity\zero_total_keys.csv
+NOTE: the membership input comes from PR #34 (branch feat/spatial-proposal-checks), last commit touching it: 32451bb71098e83190abea19916a9cbc9fe8ec94
