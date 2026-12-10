@@ -103,7 +103,7 @@ def select(rows):
 def run(summary, corners_path, out, split_only=False):
     if os.path.exists(out):
         raise SystemExit(f"{out} already exists; choose a new output folder")
-    eligible = load_eligible(summary)
+    eligible = load_eligible(summary, with_counts=False)
     with open(corners_path, newline="", encoding="utf-8-sig") as handle:
         info = {(r["match_id"], r["corner_event_id"]): r for r in csv.DictReader(handle)}
     missing = [r for r in eligible if (r["match_id"], r["corner_event_id"]) not in info]
@@ -144,11 +144,13 @@ def run(summary, corners_path, out, split_only=False):
                               corners=dict(path=corners_path, sha256=sha256(corners_path))),
                   eligible_corners=len(eligible), split_file_sha256=split_hash,
                   partitions=totals, primary_k=4,
-                  test_partition="not assigned, scored or read")
+                  test_partition="no test features decoded, fitted, cluster-assigned or scored",
+                  input_access="combined CSV bytes read/hashed; identifiers, status and dates used for partition bookkeeping")
     if not split_only:
-        # Test rows are dropped here and never used again.
-        train = [r["counts"] for r in eligible if r["partition"] == "train"]
-        validation = [r["counts"] for r in eligible if r["partition"] == "validation"]
+        # Access count fields only after filtering; locked-test features stay undecoded.
+        from .normalized_sensitivity import decode_counts
+        train = [decode_counts(r) for r in eligible if r["partition"] == "train"]
+        validation = [decode_counts(r) for r in eligible if r["partition"] == "validation"]
         rows = [evaluate_k(k, train, validation) for k in KS]
         report["rows"] = rows
         report["selected_k"] = select(rows)
