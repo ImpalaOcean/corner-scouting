@@ -351,12 +351,31 @@ ARI 0.7074. These are saved sensitivity results, not new fits or evidence that
 clusters are real tactical routines. k=4 was fixed rather than selected for an
 attractive pattern.
 
-This completed exploratory protocol differs from the proposal's 80/\allowbreak{}90\% visibility
-checks and train/validation selection over k=2--8. Visible-player-count controls
-are not established. These deviations require explicit scope agreement. The
-full-tournament centres include later matches and are strictly retrospective.
-A prematch view requires a separate pooled fit using only pre-cutoff frames;
-filtering team rows after a future-inclusive fit would leak information.
+The accepted proposal-threshold checks retain the 50\%-coverage, k=4 primary
+result above. At fixed k=4, 80\% coverage leaves 581 usable corners
+(233/\allowbreak{}158/\allowbreak{}106/\allowbreak{}84) and 90\% leaves 473
+(181/\allowbreak{}141/\allowbreak{}93/\allowbreak{}58). These are 53.65\% and
+43.67\% of all 1,083 corners, or 98.14\% and 79.90\% of the 592 matched frames.
+The supplied stability values are 0.907 and 0.6981. Saved membership/counts were
+checked against the reports; clustering and stability were not rerun here.
+These ARIs concern different frame populations and are not directly comparable.
+
+For short corners, 80\% retains all matched frames: 19/19 (World Cup) and
+20/20 (Euro), versus 277/283 and 265/270 non-short frames. At 90\%, retention is
+11/19 and 17/20 for short corners, versus 214/283 and 231/270 for non-short.
+These denominators are matched frames within each delivery group, not all
+65/62 short or 506/450 non-short corners. They describe usable retention,
+separately from the matching-coverage rates reported above.
+
+The primary clusters' visible-player means range from 18.58 to 19.55, with
+eta-squared 0.044 (0.041/0.047 at 80/90\%). This association is descriptive;
+it does not control spatially selective missingness or explain why frames are
+absent. Normalized sensitivity and train/validation selection over k=2--8 remain
+pending integration/acceptance, not completed by these threshold checks.
+The threshold-evidence gap is closed; the primary-threshold deviation and other
+scope decisions still require explicit agreement. The full-tournament centres
+remain strictly retrospective. A prematch view needs a separate pooled fit using
+only pre-cutoff frames; filtering after a future-inclusive fit would leak information.
 
 \section{Systems validation and reproducibility}
 \subsection{Supplied corpus comparisons and clean workflow}

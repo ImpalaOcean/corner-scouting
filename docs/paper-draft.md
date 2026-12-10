@@ -135,7 +135,15 @@ Matching coverage is lower for short than non-short corners: 19/65 (29.23%) vers
 
 The existing zone-mean figure is now included in the LaTeX paper as two enlarged, source-checked panels (F2), retaining all four clusters. Its means are static observations, not marking-scheme or tactical-success labels. See [figure sources](../paper/figure-sources.md).
 
-These full-tournament centers and shares are strictly retrospective. A prematch view requires a separate pooled fit on strictly pre-cutoff data; filtering team rows after fitting future frames would leak information. Merged supporting reports now provide visibility and cluster-count robustness checks: k=4 at coverage 0.3 retains 591 corners and ARI 0.864; coverage 0.7 retains 587 with ARI 0.8589. At coverage 0.5, k=3, 5 and 6 have ARI 0.841, 0.7267 and 0.7074, respectively. Saved JSON reports reconcile with the committed sensitivity table; these fits were not rerun here. This differs from the proposal's 80%/90% thresholds and training/validation choice over k=2–8. The completed exploratory fit is not a validation-selected predictive setup model, and visible-player-count confounding remains untested [X3, M1].
+These full-tournament centers and shares are strictly retrospective. A prematch view requires a separate pooled fit on strictly pre-cutoff data; filtering team rows after fitting future frames would leak information. Merged supporting reports now provide visibility and cluster-count robustness checks: k=4 at coverage 0.3 retains 591 corners and ARI 0.864; coverage 0.7 retains 587 with ARI 0.8589. At coverage 0.5, k=3, 5 and 6 have ARI 0.841, 0.7267 and 0.7074, respectively. Saved JSON reports reconcile with the committed sensitivity table; these fits were not rerun here. The accepted 80%/90% evidence is described below; it does not replace the primary 50%-coverage/k=4 fit. Training/validation k-selection and normalized sensitivity remain pending integration/acceptance. The completed retrospective fit is not a validated predictive setup model [X3, X4, M1].
+
+### Accepted 80%/90% threshold evidence
+
+At k=4, coverage 0.8 retains 581 corners (clusters 233/158/106/84); coverage 0.9 retains 473 (181/141/93/58). Usable percentages are 53.65%/43.67% of all 1,083 corners and 98.14%/79.90% of 592 matched frames. Supplied stability values are 0.907/0.6981, on different frame populations and not directly comparable. Membership/counts reconcile with saved reports; the fits/stability were not rerun [X4].
+
+At 0.8, matched-frame retention for short corners is 19/19 World Cup and 20/20 Euro, versus 277/283 and 265/270 non-short. At 0.9 it is 11/19 and 17/20 short, versus 214/283 and 231/270 non-short. These are usable/matched denominators within each group; the all-corner short populations remain 65/62 and non-short 506/450. Matching coverage and usable retention are distinct.
+
+Visible-player means in primary clusters are 18.58–19.55; descriptive eta-squared is 0.044 (0.041/0.047 at 0.8/0.9). This does not control spatially selective camera missingness. Only threshold evidence is now complete; normalized sensitivity, k-selection acceptance and the deviation from the proposal's primary visibility threshold remain separate [X4].
 
 ## Cutoff-safe dossier example
 
