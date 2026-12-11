@@ -19,6 +19,11 @@ average? Full method and first results: `docs/evaluation.md`.
 * `compare.py`: sensitivity comparison across extraction settings.
 * `report.py`: paper tables, figures and review checks from a finished run;
   rebuilds the test scores and refuses to report if they differ from the run.
+* `endpoints.py`: unrounded paired difference interval endpoints for a saved run;
+  refuses unless they round to the saved values. Used to settle near zero endpoints.
+* `reader_eval.py`: CSV version of the dossier reader form in PR #29 (frozen form, independent
+  responses, completeness check, agreement summary that preserves every original
+  response). Protocol: `docs/dossier-evaluation-protocol.md`.
 * `audit.py`: the 100 corner audit. `sample` combines the primary tables and
   writes the frozen sheet plus `sample_provenance.json` (read by
   `src/verify_audit.py`); `show` prints exact raw events across manifests

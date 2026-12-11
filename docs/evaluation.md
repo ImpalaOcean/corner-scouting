@@ -212,6 +212,51 @@ predict its later rate better than the league average in this corpus.
    was not tried, by design; the per league table shows the shared choice
    still helps in three of four.
 
+### Review update, 2026-11-28 (paper owner review of PR #29)
+
+Nothing was tuned, selected or refitted differently; these are rechecks of the
+frozen analysis.
+
+* **Author-reported reproduction.** Asaad reports that his four league inputs
+  matched the recorded hashes, that 40 primary/window result files matched
+  byte-for-byte, and that three prediction figures regenerated identically.
+  See `docs/figures/analysis/README.md`. Checked saved-byte identity establishes
+  artifact identity, not independently authenticated historical execution.
+  His authentic reported revision is resolved; historical rerun authentication
+  remains pending. These claims were not reproduced by the integration task.
+* **Unrounded shot endpoints.** Saved intervals are rounded to 4 decimals.
+  `python -m src.analysis.endpoints` reruns the same evaluation with that last
+  rounding removed and checks it reproduces the saved values. Shrunk minus
+  pooled for shots:
+
+  | Window | 95% interval (unrounded) | Includes zero |
+  | --- | --- | --- |
+  | 10 s | [-0.0007528, +0.0000293] | yes |
+  | 15 s, primary | [-0.0009434, +0.0005606] | yes |
+  | 20 s | [-0.0009356, +0.0005889] | yes |
+  | uncapped | [-0.0007507, +0.0008270] | yes |
+
+  So the 10 s upper endpoint that prints as 0.0 is positive: no window shows a
+  clear shot gain over pooling.
+* **Shot, shrunk versus unsmoothed** is below zero at 15 s, 20 s and uncapped
+  but includes zero at 10 s ([-0.0017741, +0.0005392]). This comparison uses
+  Brier score, so the probability floor does not affect it; it says raw team
+  shot rates are worse than the league average (unsmoothed 0.221370 versus
+  pooled 0.220439 at 15 s), not that team shot history helps.
+* **Floor caveat, quantified from saved scores.** Seven of 2,916 scored test
+  deliveries (0.24%) fall in a category the team never used in its history, so
+  unsmoothed assigns the floor 1e-6 and each costs about 13.8 in log loss. They
+  account for -0.0195 of the -0.0226 delivery gap between shrunk and
+  unsmoothed; without them it is -0.0032. This is a decomposition of the saved
+  per corner scores (`review_checks.json` from `src.analysis.report`), not a
+  floor sensitivity experiment. Shrunk versus pooled is unaffected (pooled has
+  add one smoothing).
+* **By league (delivery, shrunk minus pooled).** Premier League -0.057,
+  La Liga -0.030 and Serie A -0.029 have intervals below zero; Ligue 1 -0.015
+  points the same way but its interval includes zero. Shot differences include
+  zero in every league. Source: `results_by_competition.csv` from
+  `src.analysis.report`.
+
 ## Running
 
 ### Report evidence safeguards
@@ -233,6 +278,7 @@ Reproduce the final tables and figures (after the league extraction runs in
     python -m src.analysis --input outputs/leagues-2015-16-window-20/corner_summary.csv --output outputs/analysis_leagues_w20
     python -m src.analysis --input outputs/leagues-2015-16-window-uncapped/corner_summary.csv --output outputs/analysis_leagues_wuncapped
     python -m src.analysis.report --run outputs/analysis_leagues_w15 --windows outputs/analysis_leagues_w10 outputs/analysis_leagues_w20 outputs/analysis_leagues_wuncapped --output outputs/report_leagues
+    python -m src.analysis.endpoints --run outputs/analysis_leagues_w10 --input outputs/leagues-2015-16-window-10/corner_summary.csv --output outputs/endpoints_w10
 
 General usage:
 
