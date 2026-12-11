@@ -250,10 +250,9 @@ shrinkage--raw contrast includes zero.
 Asaad's supplied saved-score decomposition attributes -0.0195 of the -0.0226
 shrunk--raw delivery gap to seven of 2,916 test deliveries (0.24\%) absent from
 team history; without them the gap is -0.0032. This is not a floor sensitivity
-experiment. The pooling comparison is unaffected. His supplied per-league
-contrasts are -0.057 (Premier League), -0.030 (La Liga), -0.029 (Serie A), and
--0.015 (Ligue 1); only Ligue 1's interval includes zero. These owner-reported
-checks do not independently authenticate the historical rerun.
+experiment. The pooling comparison is unaffected. His supplied league contrasts are -0.057 for Premier League, -0.030 for La Liga,
+-0.029 for Serie A and -0.015 for Ligue 1. Only the Ligue 1 interval includes zero.
+These reported checks do not authenticate the historical rerun.
 \input{tables/02-primary-scores}
 \input{tables/03-primary-differences}
 
@@ -362,18 +361,19 @@ ARI 0.7074. These are saved sensitivity results, not new fits or evidence that
 clusters are real tactical routines. k=4 was fixed rather than selected for an
 attractive pattern.
 
-The accepted proposal-threshold checks retain the 50\%-coverage, k=4 primary
-result above. At fixed k=4, 80\% coverage leaves 581 usable corners
-(233/\allowbreak{}158/\allowbreak{}106/\allowbreak{}84) and 90\% leaves 473
-(181/\allowbreak{}141/\allowbreak{}93/\allowbreak{}58). These are 53.65\% and
-43.67\% of all 1,083 corners, or 98.14\% and 79.90\% of the 592 matched frames.
-The supplied stability values are 0.907 and 0.6981. Saved membership/counts were
-checked against the reports; clustering and stability were not rerun here.
-These ARIs concern different frame populations and are not directly comparable.
+The merged checks keep primary k=4 at 50\% coverage.
+At 80\%, 581 corners remain, in groups of 233, 158, 106 and 84.
+At 90\%, 473 remain, in groups of 181, 141, 93 and 58.
+These counts are 53.65\% and 43.67\% of all 1,083 corners. Of the 592
+matched frames, 98.14\% and 79.90\% remain. Supplied stability is 0.907
+and 0.6981. Saved counts agree with the reports. These fits and stability
+were not rerun here; their ARIs concern different frame sets and are not
+directly comparable.
 
-For short corners, 80\% retains all matched frames: 19/19 (World Cup) and
-20/20 (Euro), versus 277/283 and 265/270 non-short frames. At 90\%, retention is
-11/19 and 17/20 for short corners, versus 214/283 and 231/270 for non-short.
+At 80\% coverage, all matched short-corner frames remain: 19 of 19 in the
+World Cup and 20 of 20 in Euro. Non-short counts are 277 of 283 and 265 of 270.
+At 90\%, short counts are 11 of 19 and 17 of 20; non-short counts are
+214 of 283 and 231 of 270, respectively.
 These denominators are matched frames within each delivery group, not all
 65/62 short or 506/450 non-short corners. They describe usable retention,
 separately from the matching-coverage rates reported above.
@@ -381,10 +381,9 @@ separately from the matching-coverage rates reported above.
 The primary clusters' visible-player means range from 18.58 to 19.55, with
 eta-squared 0.044 (0.041/0.047 at 80/90\%). This association is descriptive;
 it does not control spatially selective missingness or explain why frames are
-absent. Supplementary normalization and k-selection are now integrated as
-described below; methodological acceptance remains a separate decision.
-The threshold-evidence gap is closed; the primary-threshold deviation and other
-scope decisions still require explicit agreement. The full-tournament centres
+absent. The supplementary checks below are now merged, but scope acceptance
+is still needed. This closes the threshold evidence gap. The primary threshold
+differs from the proposal, and that deviation still needs agreement. The full-tournament centres
 remain strictly retrospective. A prematch view needs a separate pooled fit using
 only pre-cutoff frames; filtering after a future-inclusive fit would leak information.
 
@@ -393,16 +392,17 @@ The recorded v4 protocol and supplied results are preserved separately from the
 primary analysis. On the same 581 eligible 80\%-coverage corners, each joint
 18-component occupancy vector is divided by its own sum. Zero-total cases are
 excluded from both fits; none occurred in the saved run. Count-based k=4 sizes
-are 233/158/106/84 and normalized sizes are 220/173/110/78. Reconciliation of
+are 233/\allowbreak{}158/\allowbreak{}106/\allowbreak{}84 and normalized sizes are 220/\allowbreak{}173/\allowbreak{}110/\allowbreak{}78. Reconciliation of
 saved memberships yields ARI 0.6332. Supplied resampling stability is 0.907 versus
-0.8009; those stability calculations were not rerun for this manuscript.
-Normalization tests dependence on observed-player totals, not which players or
-regions the camera missed; it cannot establish camera-bias control.
+0.8009. Neither stability calculation was rerun here. Normalization tests
+observed totals. It does not identify the players or regions missed by the camera
+and cannot establish camera-bias control.
 
 For supplementary k=2--8 selection, the 113 matches containing eligible frames
 are ordered within tournament by date and numeric ID. The protocol uses integer
 round-half-up counts for 60/20/20 splits, distinct from the league prediction
-rounding rule. Saved splits contain 68/22/23 matches and 348/115/118 corners.
+rounding rule. The train split has 68 matches and 348 corners. Validation has 22 matches
+and 115 corners; test has 23 matches and 118 corners.
 One pooled train fit is evaluated per k. Among fits with train stability at least
 0.6 and available validation silhouette, the highest rounded silhouette wins,
 with ties to smaller k. The saved table selects k=2 (stability 0.8888, validation
