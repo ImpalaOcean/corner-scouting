@@ -14,16 +14,16 @@ from src.analysis.reader_eval import (CHECKLIST, OPTIONAL, QUESTIONS, RATINGS, b
 from src.analysis.summary import AnalysisError
 
 ROOT = Path(__file__).resolve().parents[1]
-PER_DOSSIER = len(CHECKLIST) + len(QUESTIONS) + len(RATINGS) + len(OPTIONAL)
+PER_VIEW = len(CHECKLIST) + len(QUESTIONS) + len(RATINGS) + len(OPTIONAL)
 
 
 def make_dossiers(root, names=('villa-arsenal', 'spurs-leicester')):
     folders = []
-    for name in names:
+    for index,name in enumerate(names):
         folder = root / name
         folder.mkdir()
         (folder / 'dossier.md').write_text(f'# {name}\n', encoding='utf-8')
-        (folder / 'dossier.json').write_text('{}', encoding='utf-8')
+        (folder / 'dossier.json').write_text(json.dumps({'fixture':{'match_id':123+index,'competition_id':2,'season_id':27,'teams':[{'team_id':index*2+1,'team':'A'},{'team_id':index*2+2,'team':'B'}]},'cutoff':'2026-01-01'}), encoding='utf-8')
         folders.append(folder)
     return folders
 
@@ -31,7 +31,7 @@ def make_dossiers(root, names=('villa-arsenal', 'spurs-leicester')):
 def filled(rows, check='yes', rating='4'):
     out = {}
     for r in rows:
-        r = dict(r)
+        r = dict(r,reader='Reader',review_date='2026-12-09')
         if r['item_type'] == 'check':
             r['answer'] = check
             r['section_or_ids'] = 'Delivery section, corner abc-123'
@@ -39,7 +39,7 @@ def filled(rows, check='yes', rating='4'):
         elif r['item_type'] == 'rating':
             r['answer'], r['reason'] = rating, 'clear tables'
         elif r['item_type'] == 'text':
-            r['answer'] = 'inswinging, 63 corners'
+            r['answer'] = 'Reader 2026-12-09' if r['item_id']=='CONFIRM' else 'inswinging, 63 corners'
         out[str(r['form_item'])] = {k: str(v) for k, v in r.items()}
     return out
 
@@ -56,10 +56,10 @@ class FormTests(unittest.TestCase):
         self.temp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.temp)
 
-    def test_one_block_per_dossier_with_report_hash(self):
+    def test_one_block_per_team_view_with_shared_report_hash(self):
         rows, dossiers = build_form(make_dossiers(self.temp))
-        self.assertEqual(len(rows), 2 * PER_DOSSIER)
-        self.assertEqual(len(dossiers), 2)
+        self.assertEqual(len(rows), 4 * PER_VIEW)
+        self.assertEqual(len(dossiers), 4)
         self.assertEqual(len(dossiers[0]['files_sha256']), 2)
         self.assertTrue(all(len(r['report_sha256']) == 64 for r in rows))
 
@@ -72,8 +72,8 @@ class FormTests(unittest.TestCase):
     def test_problems_listed(self):
         rows, _ = build_form(make_dossiers(self.temp))
         blank = {str(r['form_item']): {k: str(v) for k, v in r.items()} for r in rows}
-        # Every required item is flagged; the optional reading time is not.
-        self.assertEqual(len(form_problems(blank)), len(rows) - 2 * len(OPTIONAL))
+        # Blank reader/date metadata are flagged on every row, including optional TIME.
+        self.assertEqual(len(form_problems(blank)), len(rows))
         form = filled(rows)
         self.assertEqual(form_problems(form), [])
         r5 = next(k for k, r in form.items() if r['item_id'] == 'R5')
@@ -99,7 +99,7 @@ class SummaryTests(unittest.TestCase):
         b[key]['answer'], b[key]['reason'] = 'no', 'second table has no interval'
         by_item, disagreements, ratings = summarize(self.blank, {'asaad': a, 'mohamed': b})
         r2 = next(r for r in by_item if r['item_id'] == 'R2')
-        self.assertEqual((r2['all_readers_agree'], r2['dossiers']), (1, 2))
+        self.assertEqual((r2['all_readers_agree'], r2['team_views']), (3, 4))
         self.assertEqual(len(disagreements), 1)
         self.assertEqual((ratings[0]['low'], ratings[0]['high']), (2, 4))
         self.assertEqual({r['item_id'] for r in ratings}, {'CLARITY', 'USEFULNESS'})
@@ -114,8 +114,7 @@ class SummaryTests(unittest.TestCase):
 
     def test_items_match_diegos_form_text(self):
         form = (ROOT / 'docs' / 'dossier-reader-evaluation-form.md')
-        if not form.exists():
-            self.skipTest('form not on this branch yet')
+        self.assertTrue(form.exists(), 'Agreed instrument must be included')
         text = form.read_text(encoding='utf-8')
         for item_id, question in CHECKLIST:
             self.assertIn(f'| {item_id} | {question} |', text)
@@ -135,7 +134,7 @@ class CommandLineTests(unittest.TestCase):
     def test_end_to_end_preserves_original_responses(self):
         temp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, temp)
-        folders = make_dossiers(temp)
+        folders = make_dossiers(temp, names=('pair-a', 'pair-b', 'pair-c'))
         frozen = temp / 'form'
         run = lambda *a: subprocess.run([sys.executable, '-m', 'src.analysis.reader_eval', *a],
                                         cwd=ROOT, capture_output=True, text=True)
@@ -143,6 +142,11 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         with (frozen / 'reader_form.csv').open(encoding='utf-8') as handle:
             rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 6 * PER_VIEW)
+        receipt = json.loads((frozen / 'form_provenance.json').read_text())
+        self.assertEqual(len(receipt['team_views']), 6)
+        self.assertEqual(len(receipt['dossiers']), 3)
+        self.assertEqual(receipt['items_per_team_view'], PER_VIEW)
         paths = []
         for name in ('asaad', 'mohamed'):
             path = temp / f'reader_{name}.csv'
@@ -155,6 +159,11 @@ class CommandLineTests(unittest.TestCase):
                          Path(paths[0]).read_bytes())
         manifest = json.loads((out / 'summary_manifest.json').read_text())
         self.assertEqual(manifest['readers'], ['asaad', 'mohamed'])
+        self.assertEqual(len(manifest['team_views']), 6)
+        with (out / 'ratings.csv').open(encoding='utf-8') as handle:
+            ratings = list(csv.DictReader(handle))
+        self.assertEqual(len(ratings), 12)
+        self.assertEqual(len({r['view_id'] for r in ratings}), 6)
         # Editing the frozen blank form afterwards is detected.
         with (frozen / 'reader_form.csv').open('a', encoding='utf-8') as handle:
             handle.write('\n')

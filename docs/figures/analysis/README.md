@@ -1,13 +1,19 @@
 # Prediction figures: provenance receipt
 
-Regenerated and checked by Asaad on 2026-11-28 at main commit
-`2352b53cf7f0` (after #32). Purpose: close the "prediction PNG exact
-provenance" item in `paper/UNRESOLVED.md`.
+Asaad reports regeneration/checking on 2026-11-28. The longer revision previously
+supplied here, `2352b53cf7f0`, does not resolve. His actual
+[November 30 owner comment on #29](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7267470890)
+identifies `2352b53`, which uniquely resolves to
+`2352b53545cf71768e3907891b10eaedc37ecac3`. This is an authentic author-reported
+revision, not a SHA guessed from nearby main history. It does not independently
+authenticate the rerun. Run/code/input receipts, commands and environment still
+need to establish that execution. The figure execution-provenance item remains
+open in draft #29; resolving the reported revision does not close it.
 
 ## Result
 
-The three committed PNGs were regenerated from scratch and are **byte
-identical** to the files in this folder. They plot data that is byte identical
+Asaad reports that the three committed PNGs were regenerated and are **byte
+identical** to the files in this folder. The reported rerun is said to plot data byte identical
 to the frozen predictive run E (`6a64fbdde561`).
 
 | Figure | SHA-256 | Plots |
@@ -16,7 +22,7 @@ to the frozen predictive run E (`6a64fbdde561`).
 | `fig_team_delivery.png` | `96c6c75db0a2248f57c130b9da1e6b6d2f37bdd003f32365618f26c2091af4c2` | Per team delivery log loss, shrunk minus pooled, with intervals (`team_evaluation.csv`) |
 | `fig_window_sensitivity.png` | `e4438fd0afffd4b8633dfaa8042d06dcb1927b07d7fd8dd8481339960c6ed55f` | Shrunk minus pooled per outcome window (each window's `evaluation_differences.csv`) |
 
-## How it was checked
+## How Asaad reports checking it (historical execution unverified)
 
 1. Inputs: the four league corner tables match the hashes recorded in
    `docs/leagues-2015-16-window-sensitivity.md` exactly:
@@ -67,3 +73,11 @@ Then compare `sha256sum outputs/report_leagues/*.png` with the table above.
   chance alone."
 * Windows: "Shrunk minus pooled under 10 s, 15 s (primary), 20 s and uncapped
   outcome windows; same matches, robustness rather than replication."
+
+The current PNG hashes matching the table verifies byte identity only, not the reported rerun. Diego's hardening/integration does not authenticate that execution.
+
+December 10 closeout: resolving the revision in the author's comment partially
+answers the source-version question. Do not call reproduction verified, close the
+figure execution-evidence item, or infer that the incorrect longer string was
+ever a valid commit. Asaad's original figures and reported execution remain
+credited to him; Diego's work checks the recorded identifiers and software guards.
