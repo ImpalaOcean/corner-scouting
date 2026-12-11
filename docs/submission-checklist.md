@@ -1,14 +1,15 @@
 # Submission checklist
 
-Prepared December 10, 2026 against main `b94be6f` and draft paper #29 head
-`3d8e433`. A tick requires its stated evidence; neither a PR title, compiled PDF
+Original review context: December 10, 2026 main `b94be6f` and paper `3d8e433`.
+Integration status refreshed against main `ffddd09040b100a3eda7ae8562f01e13bcd0c892`
+and draft #29 `905a5f9d29282b0847e4ec890587069f2c3a3c04`. A tick requires its stated evidence; neither a PR title, compiled PDF
 nor planned deadline establishes completion. This checklist does not change the
 paper or approve outstanding scope.
 
 ## Source, PDF and public repository
 
 - [x] Public repository exists: https://github.com/ImpalaOcean/corner-scouting.
-  The inspected `paper/main.tex` in #29 contains that URL at line 55.
+  The inspected `paper/main.tex` in #29 contains that URL; line numbers vary by revision.
 - [ ] Confirm the URL remains clickable in the final PDF and that the public
   release/tag contains the methods actually cited. Final release SHA/tag: pending.
 - [ ] Freeze final paper source commit, complete source ZIP and internal manifest;
@@ -43,10 +44,13 @@ paper or approve outstanding scope.
 - [x] #34 threshold evidence merged into main at
   `4c51919f49bc2a2c83919cbe6d1aad306a62dd4a`: .8/.9 checks retain 581/473 usable
   corners while preserving the .5/k4 primary. Only the threshold-evidence gap is
-  closed; normalized sensitivity, camera-control interpretation and scope decisions
-  remain pending. Mo's earlier reviewed revisions/test counts are unchanged.
-- [ ] Review remaining code/doc integrations: #39 into #33; #40 into #36; #41 into
-  #35; #42 against main. Keep #29 draft until its own gates are satisfied.
+  closed; supplementary observed-total normalization and k-selection are also
+  merged through #35/#36. Camera-control interpretation and scope decisions
+  remain unresolved. Mo's earlier reviewed revisions/test counts are unchanged.
+- [x] Reviewed software/documentation integrations #39 into #33, #40 into #36,
+  #41 into #35, #42 and #43/#44 are merged. Implementation integration is not
+  reader-protocol approval, historical execution authentication or scope acceptance.
+  Keep #29 draft until its own human and submission gates are satisfied.
 - [ ] Obtain team decisions on bounded corpus/proposal scale, Ligue1 source gap,
   kloppy/lab schema differences, omitted duration/shot-location/context/maps,
   visibility/k differences and dossier packaging. Document accepted deviations;
