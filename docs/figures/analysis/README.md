@@ -7,8 +7,8 @@ identifies `2352b53`, which uniquely resolves to
 `2352b53545cf71768e3907891b10eaedc37ecac3`. This is an authentic author-reported
 revision, not a SHA guessed from nearby main history. It does not independently
 authenticate the rerun. Run/code/input receipts, commands and environment still
-need to establish that execution. Purpose: close the "prediction PNG exact
-provenance" item in `paper/UNRESOLVED.md`.
+need to establish that execution. The figure execution-provenance item remains
+open in draft #29; resolving the reported revision does not close it.
 
 ## Result
 
@@ -22,7 +22,7 @@ to the frozen predictive run E (`6a64fbdde561`).
 | `fig_team_delivery.png` | `96c6c75db0a2248f57c130b9da1e6b6d2f37bdd003f32365618f26c2091af4c2` | Per team delivery log loss, shrunk minus pooled, with intervals (`team_evaluation.csv`) |
 | `fig_window_sensitivity.png` | `e4438fd0afffd4b8633dfaa8042d06dcb1927b07d7fd8dd8481339960c6ed55f` | Shrunk minus pooled per outcome window (each window's `evaluation_differences.csv`) |
 
-## How it was checked
+## How Asaad reports checking it (historical execution unverified)
 
 1. Inputs: the four league corner tables match the hashes recorded in
    `docs/leagues-2015-16-window-sensitivity.md` exactly:

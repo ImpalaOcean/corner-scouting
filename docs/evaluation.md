@@ -217,11 +217,13 @@ predict its later rate better than the league average in this corpus.
 Nothing was tuned, selected or refitted differently; these are rechecks of the
 frozen analysis.
 
-* **Reproduction.** The four league tables used here match the recorded input
-  hashes, and rerunning `python -m src.analysis` with current main code
-  reproduces all 40 recorded result files of the primary and window runs byte
-  for byte (see `docs/figures/analysis/README.md`). The three prediction
-  figures regenerate byte identical from those outputs.
+* **Author-reported reproduction.** Asaad reports that his four league inputs
+  matched the recorded hashes, that 40 primary/window result files matched
+  byte-for-byte, and that three prediction figures regenerated identically.
+  See `docs/figures/analysis/README.md`. Checked saved-byte identity establishes
+  artifact identity, not independently authenticated historical execution.
+  His authentic reported revision is resolved; historical rerun authentication
+  remains pending. These claims were not reproduced by the integration task.
 * **Unrounded shot endpoints.** Saved intervals are rounded to 4 decimals.
   `python -m src.analysis.endpoints` reruns the same evaluation with that last
   rounding removed and checks it reproduces the saved values. Shrunk minus
