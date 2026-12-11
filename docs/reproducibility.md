@@ -1,8 +1,8 @@
-# SQL extraction and sample reproduction
+# Extraction and dossier reproduction
 
 Owner: Mohammed Hassan. First implementation: November 14, 2026.
 
-This workflow implements the November 20 handoff: an independent DuckDB SQL extractor, a field-level Python comparison, and a sample runner. It preserves the existing Python definitions and does not modify ingestion, analysis, setup, or dossier implementations.
+Checked against integrated main on December 10, 2026; see the [review receipt](final-reproducibility-review.md). The workflow provides an independent DuckDB SQL extractor, a field-level Python comparison, and a sample runner. Current full-corpus findings are in [systems-results.md](systems-results.md); the sample checks below have a smaller scope. [Shared evidence and checksums](evidence-access.md) are available without rerunning experiments.
 
 ## Setup
 
@@ -58,12 +58,12 @@ The runner stages output in a sibling directory before publishing it. Relative i
 ## Standalone extraction and comparison
 
 ```powershell
-.\.venv\Scripts\python.exe -B src/run_corner_batch.py --manifest data/ingested/sample/batch_manifest.json --output outputs/python-check --window 15 --short-limit 15 --parquet
-.\.venv\Scripts\python.exe -B -m src.systems.extract --manifest data/ingested/sample/batch_manifest.json --output outputs/sql-check --window 15 --short-limit 15 --parquet
+.\.venv\Scripts\python.exe -B src/run_corner_batch.py --manifest tests/fixtures/corner_batch/manifest.json --output outputs/python-check --window 15 --short-limit 15 --parquet
+.\.venv\Scripts\python.exe -B -m src.systems.extract --manifest tests/fixtures/corner_batch/manifest.json --output outputs/sql-check --window 15 --short-limit 15 --parquet
 .\.venv\Scripts\python.exe -B -m src.systems.compare --reference outputs/python-check/corner_summary.csv --candidate outputs/sql-check/corner_summary.csv --output outputs/sql-comparison
 ```
 
-Use a manifest that actually exists; the integrated `--config` command instead writes it under that run's `ingestion/`. The standalone SQL command never downloads data. It supports `--window 10`, `15`, `20`, or `uncapped`, and positive finite `--short-limit` values.
+These standalone commands use the checked-in invented fixture. For the real sample above, replace both manifest arguments with `outputs/systems-sample/ingestion/batch_manifest.json`, which the integrated `--config` command creates. The standalone SQL command never downloads data. It supports `--window 10`, `15`, `20`, or `uncapped`, and positive finite `--short-limit` values.
 
 The comparison CLI exits 0 for agreement, 2 for a data/provenance mismatch, and 1 for invalid input or execution failure. `differences.csv` records every field/key difference with JSON-encoded values. `comparison.json` includes counts, up to 20 examples, source manifest evidence and code/input hashes. Missing extraction manifests are explicitly marked unverified. When present, manifest records, input-manifest hashes, settings and totals must agree; SQL output hashes are checked against saved receipts. Recorded source hashes alone do not authenticate the current raw files; the runner snapshots and rechecks those bytes.
 
@@ -81,19 +81,34 @@ Inputs are the existing provider event domain: string UUIDs, integer period/inde
 
 See `docs/systems-sample-validation.md` for the measured first-handoff results. Regression coverage includes stopping priority, exact caps and short thresholds, advantage, pressure, opponent shots/goals, terminal/direct shots, missing possession/coordinates, duplicate UUIDs, stable ordering, zero-corner matches, typed Parquet, tampering/provenance errors, mismatch exit codes and runner failure behavior.
 
-This handoff does not establish full-league parity, speed improvement, the independent 100-corner human audit, or a completed clean-checkout reproduction of the final corpus. The scalar JSON event load and per-corner candidate joins prioritize clarity/correctness; larger-run memory and speed must be measured before optimization. Extreme floating-point coordinate/distance edge cases outside ordinary provider pitch coordinates are not a validated input domain.
+The original sample handoff alone did not establish full-league parity or clean-checkout reproduction. Those checks and repeated timings were subsequently completed on the frozen November corpus; see [systems-results.md](systems-results.md). SQL was slower in those measured workflows. Implementation parity does not establish independent football ground truth or complete the human audit. Extreme floating-point coordinate/distance edge cases outside ordinary provider pitch coordinates are not a validated input domain.
 
 ## Dossier and timing handoff
 
-The cutoff-safe dossier CLI is available through PR #24:
+The cutoff-safe dossier CLI is integrated, including the additional-example extension merged through PR #37. Run from this checkout with the environment above. Replace uppercase placeholders with actual paths; destinations must be new:
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m src.dossier select --corners ABSOLUTE_PRIMARY_CSV --coverage-manifest ABSOLUTE_LEAGUE_COVERAGE_JSON --selection NEW_SELECTION_JSON --output NEW_DOSSIER_DIRECTORY
 .\.venv\Scripts\python.exe -B -m src.dossier build --selection NEW_SELECTION_JSON
 ```
 
-The sample runner intentionally stops at analysis/optional setups. It does not select a fixture or generate a dossier from the undersized sample. Coordinate with Mohamed before adding dossier orchestration and decide whether timing includes selection, past-only aggregation/fitting, rendering, or all of them. The dossier must retain its cutoff and historical fitting protections; full-tournament retrospective setup clusters are not prematch inputs.
+Keep the same checkout and source files between selection and build: plans verify their exact code and input identities. The sample runner intentionally stops at analysis/optional setups; the undersized sample is not a substitute for eligible league history. Full-tournament retrospective setup clusters are not prematch inputs. The agreed historical timing boundaries and completed measurements are in [systems-results.md](systems-results.md#dossier-timing).
+
+For additional distinct-team examples, first build the original report above from the same CSV and coverage manifest. Then freeze and build the additional plans:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m src.dossier select-additional --corners ABSOLUTE_PRIMARY_CSV --coverage-manifest ABSOLUTE_LEAGUE_COVERAGE_JSON --existing-dossier NEW_DOSSIER_DIRECTORY --output NEW_BATCH_DIRECTORY
+$batchPlan = Get-Content -Raw NEW_BATCH_DIRECTORY/execution-plan.json | ConvertFrom-Json
+foreach ($fixturePlan in $batchPlan.plans) {
+    .\.venv\Scripts\python.exe -B -m src.dossier build --selection $fixturePlan.path
+    if ($LASTEXITCODE -ne 0) { throw 'Dossier build failed' }
+}
+```
+
+`--reference-record PATH` is optional metadata for verified document snapshots; see [the dossier guide](../src/dossier/README.md). The extension preserves eligibility and cutoff rules, selecting the earliest qualifying fixtures until at least five distinct supported teams are covered. The [December 7 execution record](additional-cutoff-safe-dossiers.md) covers six team views across three fixtures, not six independent fixture reports.
+
+Archived plans and manifests retain original machine paths, code identities and byte hashes. Do not edit their receipts to make them run on this checkout. Generate fresh plans from matched inputs instead. In particular, a dossier built from the older published league CSV cannot initialize a new batch using the newer byte-different CSV, even though their extraction values agree within the documented tolerance. Use matching archived inputs for evidence inspection or rebuild the original dossier from your current inputs before selecting additional fixtures. Historical bundle source patches are for their recorded base revisions; do not apply them over already integrated main.
 
 `run.json` records one execution's stage times and Python/DuckDB/OS/CPU/thread context. SQL match timing includes serializing/loading JSON, the query and fetching rows; total SQL stage time also includes connection, provenance and export. Python runs first, so its file reads can warm the OS cache before SQL. These are diagnostics, not a fair repeated benchmark or evidence of a speed gain. Final benchmarking must record physical hardware/RAM, cache conditions, thread count, repetitions, variability and identical input/output settings, with download time separate.
 
-Next: review the first implementation and mismatches if any; reproduce the committed implementation in a separate checkout; expand to tournament/league inputs; then agree and measure dossier timing and prepare checked paper material.
+The frozen November 20 comparisons, clean-checkout reproduction and timings remain historical evidence; the December 10 review checked current instructions, tests, fixture execution and shared artifact access. It did not repeat benchmarks or certify pending paper integrations. See [evidence-access.md](evidence-access.md) for the resolved upload status and verified downloads.

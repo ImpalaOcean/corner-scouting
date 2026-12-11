@@ -1,3 +1,7 @@
+# Current candidate handoff
+
+Read [BUILD-STATUS.md](BUILD-STATUS.md) for the newly integrated submission candidate. All November v4/eight-page and December9/nine-page instructions below are historical, not final approval. Use current #29 sources and all assets in a new build directory. Confirmed author details remain limited to Mohammed Hassan?Carleton University; author order is pending. Reader evaluation and scope decisions remain pending.
+
 # Historical November 28 v4 ACM manuscript
 
 Current status: the November 28/eight-page archive described below is a preserved

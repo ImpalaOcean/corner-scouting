@@ -87,9 +87,26 @@ class ReportTests(unittest.TestCase):
         result = run(['src.analysis.report', '--run', str(self.analyses[15]), '--input',
                       str(changed), '--output', str(self.temp / 'bad')])
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('do not match', result.stderr)
+        self.assertIn('input hash mismatch', result.stderr)
         self.assertFalse((self.temp / 'bad').exists())
 
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EndpointTests(unittest.TestCase):
+    def test_unrounded_endpoints_round_to_saved_run(self):
+        from src.analysis.endpoints import recover
+        temp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, temp)
+        path = temp / 'w.csv'
+        write_rows(path, make_league('same', seed=3))
+        out = temp / 'analysis'
+        result = run(['src.analysis', '--input', str(path), '--output', str(out), '--bootstrap', '50'])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows, draws, seed = recover(path, out)
+        self.assertEqual(draws, 50)
+        self.assertEqual(len(rows), 4)
+        for r in rows:
+            self.assertEqual(round(float(r['ci_low_unrounded']), 4), float(r['saved_ci_low']))

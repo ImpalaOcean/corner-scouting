@@ -243,9 +243,17 @@ scores from paired contrasts. Delivery loss is 1.096030 for shrinkage and
 
 For shots, the difference against pooling is -0.000170. The interval
 [-0.0009, 0.0006] crosses zero, so the primary result shows no clear gain.
-Shrinkage also improves on the saved unsmoothed scores. However, unseen team
-categories incur large losses that depend on the probability floor. No new
-experiment varies that floor.
+For shots, shrinkage also beats raw team rates (-0.0011, interval
+[-0.0020, -0.0002]); Brier score does not involve the delivery probability floor.
+The raw shot score is 0.221370 versus pooled 0.220439. At 10 seconds the
+shrinkage--raw contrast includes zero.
+Asaad's supplied saved-score decomposition attributes -0.0195 of the -0.0226
+shrunk--raw delivery gap to seven of 2,916 test deliveries (0.24\%) absent from
+team history; without them the gap is -0.0032. This is not a floor sensitivity
+experiment. The pooling comparison is unaffected. His supplied per-league
+contrasts are -0.057 (Premier League), -0.030 (La Liga), -0.029 (Serie A), and
+-0.015 (Ligue 1); only Ligue 1's interval includes zero. These owner-reported
+checks do not independently authenticate the historical rerun.
 \input{tables/02-primary-scores}
 \input{tables/03-primary-differences}
 
@@ -261,8 +269,11 @@ corners and prediction scores. Attributed shots rise from 4,951 at 10 seconds to
 6,033 uncapped; shot-producing corners rise from 4,560 to 5,401. This is increased
 attribution under longer chains, not causal evidence or a better physical boundary.
 Delivery results are identical across windows. The primary shot conclusion is not
-decisively reversed: the 10-second upper paired endpoint rounds to zero and its
-unrounded sign is unavailable. Alpha is 50 throughout; beta is 500 at 10 seconds
+decisively reversed. Asaad reports a recovered 10-second shot interval of
+[-0.0007528, +0.0000293], which includes zero. The saved rounded CSV alone
+cannot recover that sign; historical endpoint recovery was not rerun for this
+manuscript. The merged recovery software verifies receipts and rounded endpoints,
+but its tests do not authenticate the supplied historical execution. Alpha is 50 throughout; beta is 500 at 10 seconds
 and 200 otherwise. No preferred window is chosen after viewing test performance.
 \input{tables/04-window-sensitivity}
 
@@ -370,12 +381,48 @@ separately from the matching-coverage rates reported above.
 The primary clusters' visible-player means range from 18.58 to 19.55, with
 eta-squared 0.044 (0.041/0.047 at 80/90\%). This association is descriptive;
 it does not control spatially selective missingness or explain why frames are
-absent. Normalized sensitivity and train/validation selection over k=2--8 remain
-pending integration/acceptance, not completed by these threshold checks.
+absent. Supplementary normalization and k-selection are now integrated as
+described below; methodological acceptance remains a separate decision.
 The threshold-evidence gap is closed; the primary-threshold deviation and other
 scope decisions still require explicit agreement. The full-tournament centres
 remain strictly retrospective. A prematch view needs a separate pooled fit using
 only pre-cutoff frames; filtering after a future-inclusive fit would leak information.
+
+\subsection{Supplementary observed-total sensitivity and k selection}
+The recorded v4 protocol and supplied results are preserved separately from the
+primary analysis. On the same 581 eligible 80\%-coverage corners, each joint
+18-component occupancy vector is divided by its own sum. Zero-total cases are
+excluded from both fits; none occurred in the saved run. Count-based k=4 sizes
+are 233/158/106/84 and normalized sizes are 220/173/110/78. Reconciliation of
+saved memberships yields ARI 0.6332. Supplied resampling stability is 0.907 versus
+0.8009; those stability calculations were not rerun for this manuscript.
+Normalization tests dependence on observed-player totals, not which players or
+regions the camera missed; it cannot establish camera-bias control.
+
+For supplementary k=2--8 selection, the 113 matches containing eligible frames
+are ordered within tournament by date and numeric ID. The protocol uses integer
+round-half-up counts for 60/20/20 splits, distinct from the league prediction
+rounding rule. Saved splits contain 68/22/23 matches and 348/115/118 corners.
+One pooled train fit is evaluated per k. Among fits with train stability at least
+0.6 and available validation silhouette, the highest rounded silhouette wins,
+with ties to smaller k. The saved table selects k=2 (stability 0.8888, validation
+silhouette 0.261042); all seven candidates are retained. No train-plus-validation
+refit or test cluster scoring is performed. This is retrospective supplementary
+selection and does not replace primary k=4 or establish predictive setup validity.
+
+Git/comment chronology establishes recorded versions, not historical approval
+or exact execution times. No approval or independently timestamped split-run
+ordering is established. Historical B decoded test features before excluding
+them from fitting and selection; A deliberately uses all 581 frames. Post-execution
+hardening defers B's numeric decoding until after partitioning, while file reading
+and hashing still access combined bytes. Empty populations, fewer than 40 usable
+vectors, empty terciles, collapsed fits and undefined silhouette cases now have
+tested handling. These guards were not the code producing the saved results.
+Exact Windows/CRLF receipts match; LF equivalence is separately classified,
+not accepted as exact verification. A recoverable input serialization hash is
+not proof of which bytes the historical process opened. Integration is not
+retroactive execution approval. Utkarsh supplied the original protocol, code and
+results; Diego contributed evidence reconciliation and technical guards.
 
 \section{Systems validation and reproducibility}
 \subsection{Supplied corpus comparisons and clean workflow}

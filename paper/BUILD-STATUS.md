@@ -1,3 +1,19 @@
+# December 10 submission candidate build
+
+The current candidate integrates main `ffddd09040b100a3eda7ae8562f01e13bcd0c892` into draft #29 with source-traceable supplementary evidence and qualified owner-reported analysis checks. It is not an approved final submission. The source commit, compiler/logs, PDF hash/page count, all-page visual review and complete ZIP manifest are recorded outside Git in `submission-closeout-2026-12-10/candidate/` in Diego's review workspace. No existing archive is replaced. If that directory/receipt is unavailable, compilation/preservation is not verified by this guide alone.
+
+Build from `paper/` with the established portable Tectonic0.17.0 executable:
+
+```powershell
+& 'ABSOLUTE_PATH/tectonic.exe' -X compile main.tex --outdir 'NEW_ABSOLUTE_BUILD_DIRECTORY' --keep-logs --keep-intermediates
+```
+
+Use a fresh destination. ACM sigconf/nonacm formatting, bibliography and original figure pixels are retained. Local paths are not shared access links. Upload the candidate public source ZIP/PDF only after verification; raw inputs and private reviews are excluded. No candidate hosted copy is claimed verified without its bytes.
+
+Remaining human gates: protocol approval, completed internal-reader evaluation, six-view/three-fixture packaging acceptance, proposal deviations, author order/other affiliations/contributions, final-owner review and submission authorization. Mohammed Hassan?Carleton University is confirmed; his contribution is preserved in the submission checklist. No release/tag or coursework submission is authorized.
+
+## Historical build record (preserved)
+
 # Current recorded paper build, not final submission
 
 Documentation correction prepared December 10, 2026 against #29 source

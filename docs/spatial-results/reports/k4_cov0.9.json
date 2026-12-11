@@ -1,0 +1,140 @@
+{
+  "schema": "setup_summary_v1",
+  "settings": {
+    "k": 4,
+    "min_box_coverage": 0.9,
+    "min_visible_players": 5,
+    "min_corners_confident": 100,
+    "min_cluster_size": 10,
+    "stability_threshold": 0.6,
+    "seed": 0
+  },
+  "corners_total": 1083,
+  "corners_usable": 473,
+  "corners_excluded": 610,
+  "excluded_by_reason": {
+    "no_360_file": 0,
+    "no_360_frame": 491,
+    "invalid_frame": 0,
+    "no_corner_location": 0,
+    "invalid_corner_location": 0,
+    "low_visibility": 119,
+    "too_few_visible_players": 0
+  },
+  "usable_fraction": 0.4367,
+  "clusters_requested": 4,
+  "clusters_found": 4,
+  "stability_ari": 0.6981,
+  "exploratory": false,
+  "caveats": [],
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "size": 181,
+      "meets_min_size": true,
+      "mean_attackers_by_zone": {
+        "1": 0.116,
+        "2": 0.215,
+        "3": 0.044,
+        "4": 0.691,
+        "5": 2.834,
+        "6": 1.47,
+        "7": 0.055,
+        "8": 0.088,
+        "9": 0.138
+      },
+      "mean_defenders_by_zone": {
+        "1": 0.022,
+        "2": 0.088,
+        "3": 0.083,
+        "4": 0.768,
+        "5": 2.862,
+        "6": 4.304,
+        "7": 0.26,
+        "8": 0.298,
+        "9": 0.519
+      }
+    },
+    {
+      "cluster_id": 1,
+      "size": 141,
+      "meets_min_size": true,
+      "mean_attackers_by_zone": {
+        "1": 0.106,
+        "2": 0.17,
+        "3": 0.021,
+        "4": 0.759,
+        "5": 3.716,
+        "6": 0.582,
+        "7": 0.035,
+        "8": 0.057,
+        "9": 0.17
+      },
+      "mean_defenders_by_zone": {
+        "1": 0.043,
+        "2": 0.113,
+        "3": 0.028,
+        "4": 0.674,
+        "5": 4.745,
+        "6": 2.312,
+        "7": 0.333,
+        "8": 0.312,
+        "9": 0.546
+      }
+    },
+    {
+      "cluster_id": 2,
+      "size": 93,
+      "meets_min_size": true,
+      "mean_attackers_by_zone": {
+        "1": 0.194,
+        "2": 0.14,
+        "3": 0.0,
+        "4": 2.505,
+        "5": 1.484,
+        "6": 0.473,
+        "7": 0.075,
+        "8": 0.14,
+        "9": 0.161
+      },
+      "mean_defenders_by_zone": {
+        "1": 0.097,
+        "2": 0.151,
+        "3": 0.0,
+        "4": 2.075,
+        "5": 3.258,
+        "6": 2.065,
+        "7": 0.258,
+        "8": 0.258,
+        "9": 0.419
+      }
+    },
+    {
+      "cluster_id": 3,
+      "size": 58,
+      "meets_min_size": true,
+      "mean_attackers_by_zone": {
+        "1": 0.086,
+        "2": 0.19,
+        "3": 0.103,
+        "4": 0.379,
+        "5": 1.207,
+        "6": 3.172,
+        "7": 0.086,
+        "8": 0.052,
+        "9": 0.31
+      },
+      "mean_defenders_by_zone": {
+        "1": 0.034,
+        "2": 0.052,
+        "3": 0.034,
+        "4": 0.759,
+        "5": 1.293,
+        "6": 6.121,
+        "7": 0.448,
+        "8": 0.259,
+        "9": 0.638
+      }
+    }
+  ]
+}
