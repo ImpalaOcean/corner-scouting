@@ -118,3 +118,7 @@ is preserved verbatim:
 Mo did not rebuild or authenticate the new nine-page PDF. His systems and
 reproducibility sign-offs do not accept outstanding scope deviations, dossier
 packaging or the whole submission.
+
+## Active December 10 status
+
+Technical integration through #33/#39, #35/#36 and #42/#43 is merged. Prior open-PR notes and tests above are historical review records. Latest software integration:291 passed,29 optional skips,0 failures/errors. Supplemental normalization is not camera control. Reader protocol/evaluation, scope decisions, author order/details, final owner approval and submission remain pending. See [scope register](scope-decision-register.md) and [candidate build status](../paper/BUILD-STATUS.md). No final release/tag is created.

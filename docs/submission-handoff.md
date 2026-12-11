@@ -34,14 +34,7 @@ After that review, #34 merged at
 `4c51919f49bc2a2c83919cbe6d1aad306a62dd4a`; its .8/.9 threshold evidence/helper
 are now on main, alongside #37 and #38. This closes only the threshold-evidence
 gap, not normalized sensitivity, camera-control interpretation or scope acceptance.
-The following remain open at this updated checkpoint; do not present their
-commands or results as merged functionality:
-
-- #33/#39: endpoint recovery and hardened reader tooling.
-- #35/#41: protocol/chronology;
-  #36/#40: supplementary normalization/k selection and guards.
-- #42: actual data-contract documentation, not kloppy/lab equivalence approval.
-- #29: draft ACM paper, not on main. #43 itself is a proposed documentation update.
+#33/#39, #35/#41, #36/#40, #42 and #43/#44 are now merged. Their software and documentation are available on main; historical execution/approval qualifications remain. Only #29 is the draft manuscript and is not merged. Camera-bias control, scientific scope acceptance and reader evaluation are not established.
 
 See the actual [open PRs](https://github.com/ImpalaOcean/corner-scouting/pulls)
 before a later release; no final approval is inferred from this snapshot.
