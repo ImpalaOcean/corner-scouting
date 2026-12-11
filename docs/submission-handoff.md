@@ -31,28 +31,29 @@ success and systems parity do not establish football ground truth or usefulness.
 
 Mo's historically reviewed main remains `b94be6f1ee5fef44d1a7c2994e6a98e6077d23ea`.
 After that review, #34 merged at
-`4c51919f49bc2a2c83919cbe6d1aad306a62dd4a`; its .8/.9 threshold evidence/helper
-are now on main, alongside #37 and #38. This closes only the threshold-evidence
-gap, not normalized sensitivity, camera-control interpretation or scope acceptance.
-The following remain open at this updated checkpoint; do not present their
-commands or results as merged functionality:
+`4c51919f49bc2a2c83919cbe6d1aad306a62dd4a`, retaining the .5/k4 primary while
+adding .8/.9 threshold evidence. #35/#41 and #36/#40 now supply the merged
+supplementary protocol/results and software guards. They do not establish
+camera-bias control, historical execution approval or scope acceptance.
 
-- #33/#39: endpoint recovery and hardened reader tooling.
-- #35/#41: protocol/chronology;
-  #36/#40: supplementary normalization/k selection and guards.
-- #42: actual data-contract documentation, not kloppy/lab equivalence approval.
-- #29: draft ACM paper, not on main. #43 itself is a proposed documentation update.
+Current main `ffddd09040b100a3eda7ae8562f01e13bcd0c892` also includes #33/#39
+(endpoint recovery/reader hardening), #42 (actual export documentation), and
+#43/#44 (Mo's guides plus navigation/checklist). #37/#38 remain integrated.
+Kloppy/lab equivalence, reader approval/evaluation and final submission are
+separate unresolved matters. Only #29 remains the open draft manuscript at
+this recorded check; its source is not in main.
 
 See the actual [open PRs](https://github.com/ImpalaOcean/corner-scouting/pulls)
 before a later release; no final approval is inferred from this snapshot.
 
 ## Build the separate paper draft
 
-The inspected #29 source is `3d8e43380dd4c8aa2035a86a2601b7e39a2fc966` on
+Mo inspected historical #29 source `3d8e43380dd4c8aa2035a86a2601b7e39a2fc966`.
+The current inspected candidate source is `905a5f9d29282b0847e4ec890587069f2c3a3c04` on
 `codex/paper-evidence-draft`. Use a separate checkout and its `paper/` directory;
 do not switch a dirty working tree. Retain `sigconf,nonacm`, all table fragments,
-figure assets and `references.bib`. The current local nine-page record is described
-in the separately prepared #29 build-guide correction. November 28 v4/eight-page
+figure assets and `references.bib`. The nine-page editorial candidate and its separate build receipt are described
+in #29's `paper/BUILD-STATUS.md`; this is not final submission approval. November 28 v4/eight-page
 archives are historical baselines, not the final submission artifact.
 
 Use #29's existing `paper/OVERLEAF.md` with that historical/current distinction:
