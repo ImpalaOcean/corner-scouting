@@ -386,3 +386,24 @@ This status supersedes older pending-PR/generation/build notes above; those rema
 - **Human gates:** no completed reader records or joint protocol/packaging approval supplied in inspected PR records. Owner reviews are scoped: Ebtesam ingestion/coverage, Mo systems and December10 reproducibility, Asaad conditional prediction wording, Utkarsh spatial wording. They do not approve final submission.
 
 [Scope-decision register](scope-decision-register.md) is the single active decision list; all recommendations remain unaccepted unless a linked decision is supplied. [Candidate build](../paper/BUILD-STATUS.md) records the new build separately from historical v4/nine-page artifacts. Mo's confirmed name, affiliation and verbatim contribution remain in [submission checklist](submission-checklist.md); author order and all other details remain unconfirmed.
+
+## Editorially relocated provenance detail (December 10)
+
+The following detail is retained from the manuscript; shortening it in the paper does not change its evidence status or any result.
+
+Git/comment chronology establishes recorded versions, not historical approval
+or exact execution times. No approval or independently timestamped split-run
+ordering is established. Historical B decoded test features before excluding
+them from fitting and selection; A deliberately uses all 581 frames. Post-execution
+hardening defers B's numeric decoding until after partitioning, while file reading
+and hashing still access combined bytes. Empty populations, fewer than 40 usable
+vectors, empty terciles, collapsed fits and undefined silhouette cases now have
+tested handling. These guards were not the code producing the saved results.
+Exact Windows/CRLF receipts match; LF equivalence is separately classified,
+not accepted as exact verification. A recoverable input serialization hash is
+not proof of which bytes the historical process opened. Integration is not
+retroactive execution approval. Utkarsh supplied the original protocol, code and
+results; Diego contributed evidence reconciliation and technical guards.
+
+
+Reader status was rechecked against current #29/#33 discussions before editing; no new completed responses or joint approval were supplied. Reliability plotting is implemented in `src/analysis/__main__.py`, but a saved figure is not established in the reviewed evidence; this is an evidence gap, not a claim of absent functionality.

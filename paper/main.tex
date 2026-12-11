@@ -21,8 +21,9 @@
 We assemble an auditable corner-kick dataset from pinned open event data and
 evaluate whether team history improves delivery and shot prediction over pooled
 competition-season rates. The configured corpus contains 16,565 corners in 1,632
-matches. Chronological league holdouts support a delivery advantage for shrinkage;
-the primary shot comparison with pooling shows no clear improvement. Outcome-window
+matches. In league holdouts, shrinkage lowers delivery log loss versus pooled rates.
+Delivery scores use known labels; shot scores use all eligible test corners.
+The primary shot comparison shows no clear gain over pooling. Outcome-window
 and short-distance checks retain that bounded interpretation. Available tournament
 360 frames support retrospective static profiles, not movement or tactical-quality
 labels. A completed two-reviewer source-consistency audit agrees on all 400 paired
@@ -35,14 +36,15 @@ scope decisions remain pending; neither usefulness nor generalization beyond thi
 \maketitle
 
 \section{Questions and scope}
-P6-a concerns open-data set-piece mining and an initial scouting dossier;
-tracking data are optional~\cite{program2026}. We ask whether team history
-predicts later delivery choices and shot creation, what shared static setups
-partial 360 snapshots reveal, and how to report historical tendencies safely
-before a match. Model accuracy and report usefulness need separate
-evidence~\cite{davis2024}. The league holdout evaluates prediction. Spatial
-profiles describe earlier tournaments; the dossier demonstrates cutoff handling.
-Reader usefulness remains unevaluated.
+We provide auditable corner extraction and tests of team-history forecasts.
+We also contribute retrospective spatial summaries and prematch reports
+based only on earlier history. We ask whether team history predicts later delivery choices
+and shot creation, what shared static setups partial 360 snapshots reveal, and
+how to report earlier tendencies before a match. The course's P6-a brief frames
+this open-data task; tracking data are optional~\cite{program2026}. Predictive
+performance and report usefulness require separate evidence~\cite{davis2024}.
+The league holdout evaluates prediction; tournament profiles are retrospective,
+and the dossier demonstrates cutoff handling. Reader usefulness remains unevaluated.
 
 The source is StatsBomb open data~\cite{statsbomb}, pinned to revision
 \codehash{4b73468fc5b0f1950f9f66fada70ad3a4f9327cb}.
@@ -53,6 +55,11 @@ tournaments used for spatial analysis. The league subset has 1,517 matches and
 The configured corpus does not establish the proposal's tens-of-thousands target.
 These are scope limitations, not silently completed deliverables. The source code
 is available at \url{https://github.com/ImpalaOcean/corner-scouting}.
+The repository's \href{https://github.com/ImpalaOcean/corner-scouting/blob/codex/paper-evidence-draft/docs/paper-evidence-index.md}{paper evidence index}
+links table and figure source identifiers to artifacts and code revisions.
+Saved-artifact checks establish recorded-byte or tabular consistency;
+author-reported execution is attributed separately and is not independently
+authenticated by those checks. Pending verification is stated explicitly.
 \input{tables/01-corpus}
 
 \section{Related work}
@@ -92,9 +99,7 @@ separate chronological prediction, retrospective spatial description and the
 cutoff-safe report demonstration. Our match bootstrap addresses within-match
 dependence conditionally on fitted models, not every source of uncertainty.
 Held-out score improvements and a reproducible dossier do not establish reader
-usefulness. The pending reader evaluation remains a separate evidence requirement, rather
-than a conclusion inferred from prediction; additional team examples alone do
-not establish usefulness.
+usefulness. Reader evaluation remains a separate, pending evidence requirement.
 
 \section{Ingestion and corner extraction}
 \subsection{Input identity and schema}
@@ -227,7 +232,8 @@ intervals use 1,000 match-bootstrap draws and seed 5118. Resampling whole matche
 keeps both teams' corners together; paired method contrasts use the same sampled
 matches. These intervals condition on fitted models and selected weights, rather
 than quantifying complete fitting/selection uncertainty or all team dependence.
-The reliability CSV is available; no absent reliability figure is invented.
+Reliability values are available as a CSV; the saved reliability figure is not
+established in the reviewed evidence.
 
 \section{League prediction results}
 The frozen primary analysis used code \codehash{6a64fbdde56131077c66d245b2cb59cad60135a0}.
@@ -241,10 +247,10 @@ scores from paired contrasts. Delivery loss is 1.096030 for shrinkage and
 1.129434 for pooling. Their paired difference is -0.033404. Its interval,
 [-0.0466, -0.0201], stays below zero.
 
-For shots, the difference against pooling is -0.000170. The interval
-[-0.0009, 0.0006] crosses zero, so the primary result shows no clear gain.
-For shots, shrinkage also beats raw team rates (-0.0011, interval
-[-0.0020, -0.0002]); Brier score does not involve the delivery probability floor.
+The primary shot contrast with pooling is -0.000170, with interval
+[-0.0009, 0.0006], providing no clear improvement. The contrast with raw team
+rates is -0.001102, with interval [-0.0020, -0.0002]. This Brier-score
+comparison does not involve the delivery probability floor.
 The raw shot score is 0.221370 versus pooled 0.220439. At 10 seconds the
 shrinkage--raw contrast includes zero.
 Asaad's supplied saved-score decomposition attributes -0.0195 of the -0.0226
@@ -312,7 +318,9 @@ occupancy in nine penalty-box zones, excluding keepers and the taker. One pooled
 deterministic k-means fit spans both tournaments at fixed k=4 and seed 0; teams
 share cluster IDs rather than being clustered independently. Saved stability is
 the mean adjusted Rand index over ten 80\% subsample refits with reassignment.
-ARI measures resampling consistency, not tactical meaning or correctness.
+This stability ARI measures consistency across subsample refits, not tactical
+meaning or correctness. Count-versus-normalized ARI instead compares two feature
+representations on identical corners; the two uses answer different questions.
 
 Table~\ref{tab:spatial-coverage} separates matching from usable coverage: 592 of
 1,083 corners match frames and 591 are eligible; one matched frame fails visibility.
@@ -405,24 +413,20 @@ rounding rule. The train split has 68 matches and 348 corners. Validation has 22
 and 115 corners; test has 23 matches and 118 corners.
 One pooled train fit is evaluated per k. Among fits with train stability at least
 0.6 and available validation silhouette, the highest rounded silhouette wins,
-with ties to smaller k. The saved table selects k=2 (stability 0.8888, validation
+with ties to smaller k. Silhouette measures within-cluster cohesion relative to
+separation from other clusters. The saved table selects k=2 (stability 0.8888, validation
 silhouette 0.261042); all seven candidates are retained. No train-plus-validation
 refit or test cluster scoring is performed. This is retrospective supplementary
 selection and does not replace primary k=4 or establish predictive setup validity.
 
-Git/comment chronology establishes recorded versions, not historical approval
-or exact execution times. No approval or independently timestamped split-run
-ordering is established. Historical B decoded test features before excluding
-them from fitting and selection; A deliberately uses all 581 frames. Post-execution
-hardening defers B's numeric decoding until after partitioning, while file reading
-and hashing still access combined bytes. Empty populations, fewer than 40 usable
-vectors, empty terciles, collapsed fits and undefined silhouette cases now have
-tested handling. These guards were not the code producing the saved results.
-Exact Windows/CRLF receipts match; LF equivalence is separately classified,
-not accepted as exact verification. A recoverable input serialization hash is
-not proof of which bytes the historical process opened. Integration is not
-retroactive execution approval. Utkarsh supplied the original protocol, code and
-results; Diego contributed evidence reconciliation and technical guards.
+Historical approval and exact run ordering are not established. The saved
+selection code decoded test counts, then excluded them from fitting and selection.
+The normalized fit used all 581 eligible frames. Later guards change feature
+access and failure handling; saved results were not regenerated. The evidence
+index separates exact bytes from line-ending equivalence. Neither establishes
+past execution or approval.
+
+Utkarsh supplied the protocol, code and results. Diego added reconciliation and technical guards.
 
 \section{Systems validation and reproducibility}
 \subsection{Supplied corpus comparisons and clean workflow}
@@ -488,7 +492,8 @@ fitting, because reliable kickoff ordering is unavailable. Target outcomes are
 not shown or evaluated in this demonstration.
 
 Past pooled history contains 156 matches and 1,655 corners. Its selection split
-has 93 training, 31 validation and 32 refit-only historical matches. Eligibility
+has 93 training, 31 validation and 32 refit-only historical matches. Refit-only
+matches are excluded from parameter selection but included in final fitting. Eligibility
 uses the training prefix, smoothing choice uses past-only validation, and final
 fitting uses all strictly earlier history without loading full-season parameters.
 Only 41 eligible validation corners, 39 with known delivery labels, support selection.
@@ -559,15 +564,15 @@ Author identities, affiliations, owner sign-off and final layout approval are
 unfinished. The separate unresolved register maps gaps to evidence and owners.
 
 \section{Conclusion}
-In this fixed corpus, the chronological evaluation supports better delivery
-prediction with shrinkage than with pooling. The planned label and window checks
-retain that conclusion. Historical shot frequency shows no clear primary gain
-over pooling. Partial 360 data support retrospective static summaries. The
-past-only dossier demonstrates source traceability and cutoff handling. These
-results support an auditable descriptive workflow without establishing causal
-football effects, general tactical routines or a validated scouting product.
-Three fixture reports cover six eligible teams. Reader evaluation,
-acceptance of that packaging, and remaining scope decisions are pending.
+In this corpus, shrinkage predicts delivery labels better than pooling.
+The label-threshold and outcome-window checks retain that result.
+For shots, shrunk probabilities show no clear primary gain over pooling.
+Partial 360 snapshots describe static patterns in past tournaments. The prematch reports
+show source traceability and cutoff handling. These results support an auditable
+workflow. They do not establish causal football effects, general tactical
+routines or a validated scouting product. Three fixture reports cover six
+eligible teams. Reader evaluation, acceptance of that packaging and remaining
+scope decisions are pending.
 
 % A single final barrier keeps remaining floats before references without a forced new page.
 \FloatBarrier

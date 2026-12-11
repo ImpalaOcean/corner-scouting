@@ -1,3 +1,11 @@
+# Editorial candidate update - December 10, 2026
+
+The latest candidate is `corner-scouting-submission-candidate-editorial-2026-12-10.pdf`, preserved outside Git in `paper-editorial-2026-12-10/` in Diego's review workspace. Its build-record.json records source commit, PDF/source hashes, compiler and diagnostics. Nine pages were rendered and inspected, including widened table headings; no overfull boxes or unresolved citations/references remain. The original candidate below is preserved unchanged. Editorial compilation required correcting stacked-heading syntax and line wrapping; earlier attempts/logs are preserved, not counted as successful final checks. No margins, fonts or spacing were changed to control length.
+
+Reader-protocol approval, completed reader evaluation, packaging/scope acceptance, remaining authorship and final submission approval stay pending. No new archive or upload accompanies this candidate.
+
+## Earlier candidate record
+
 # December 10 submission candidate build
 
 The current candidate integrates main `ffddd09040b100a3eda7ae8562f01e13bcd0c892` into draft #29 with source-traceable supplementary evidence and qualified owner-reported analysis checks. It is not an approved final submission. The source commit, compiler/logs, PDF hash/page count, all-page visual review and complete ZIP manifest are recorded outside Git in `submission-closeout-2026-12-10/candidate/` in Diego's review workspace. No existing archive is replaced. The December10 candidate compiled successfully to **nine pages** with the established Tectonic0.17.0/XeTeX engine. Every page was rendered and inspected; no overfull boxes or unresolved citations/references remain. Nonfatal font-feature/Fontconfig and ACM metadata diagnostics remain in the preserved log. This build differs from the historical v4/nine-page PDFs; pixel or byte correspondence to them is not claimed. If that directory/receipt is unavailable, compilation/preservation is not verified by this guide alone.

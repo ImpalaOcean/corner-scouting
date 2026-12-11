@@ -6,6 +6,8 @@ Working paper draft, assembled 19 November 2026. This is an evidence-backed draf
 
 ## Research questions and scope
 
+Our contributions combine source-traceable extraction, chronological team-history forecast evaluation, retrospective spatial summaries and cutoff-safe reports. Delivery scoring uses known labels; shot scoring retains unknown deliveries. Report usefulness remains a separate, unevaluated question.
+
 We investigate whether a team's historical corner-delivery distribution predicts later deliveries better than its competition-season average, and whether the same approach improves prediction of a shot following a corner. A separate descriptive question concerns what partial StatsBomb 360 snapshots reveal about shared spatial configurations and their coverage. Finally, we demonstrate how earlier history can be presented in a cutoff-safe prematch dossier. These questions follow the recovered local proposal and the course's P6-a brief. The completion checklist maps the promised work to evidence and scope deviations; the local proposal source has not been authenticated as the submitted version [M1].
 
 The source is the pinned [StatsBomb open-data repository](https://github.com/hudl/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb). We separate league prediction from retrospective tournament spatial analysis. All primary extraction tables use a 15-second outcome window and a 15-native-coordinate-unit short-delivery threshold [D1].
@@ -212,3 +214,7 @@ The saved E80 membership has 581 corners. Count-based k4 sizes 233/158/106/84 an
 The retrospective k2?8 run has 68/22/23 train/validation/test matches and 348/115/118 corners, using tournament-specific round-half-up split counts. Saved validation selection chooses k2 (stability 0.8888, silhouette 0.261042); primary .5/k4 is preserved. Saved tables and memberships were checked, not refitted. Historical B decoded locked-test features before filtering; post-execution hardening defers numeric decoding. A uses all E80. Approval and exact historical execution/split-order receipts remain unavailable. Merging #35/#36 does not retrospectively approve execution or establish held-out predictive validation.
 
 Asaad's supplied decomposition attributes -0.0195 of the -0.0226 delivery gap versus raw history to seven of 2,916 scored deliveries (0.24%); without them -0.0032. This is not a floor-sensitivity experiment. Supplied per-league delivery contrasts are -0.057/-0.030/-0.029/-0.015 (Premier League/La Liga/Serie A/Ligue 1); only Ligue 1 includes zero. Historical rerun verification remains pending [A3].
+
+## Editorial definitions and evidence language
+
+Stability ARI compares assignments across subsample refits; count-versus-normalized ARI compares representations on identical corners. Silhouette measures cohesion relative to separation. Refit-only historical matches do not select parameters but do enter final fitting. Saved-artifact checks establish byte/tabular consistency, not independent historical execution. Detailed software-review chronology is retained in the evidence index. The primary shot contrast with raw history is -0.001102 [-0.0020, -0.0002], preserving saved precision; the pooling contrast remains -0.000170 [-0.0009, 0.0006]. No new reader completion or joint approval was supplied in inspected #29/#33 discussions.
