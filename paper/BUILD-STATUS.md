@@ -1,3 +1,11 @@
+# Prepared December 12 evidence-integrated candidate
+
+The local candidate `corner-scouting-reader-prediction-candidate-2026-12-12.pdf` and build-record.json are under `reader-prediction-integration-2026-12-12/` in Diego's review workspace. It has **10 pages**, with all-page visual review. No horizontal overfull boxes or unresolved citations/references remain. A nonfatal1.438pt vertical-box warning occurs at the final output boundary; no visible clipping was observed. Earlier candidates/archives are unchanged. This uncommitted update is prepared on #29's existing branch, based on905a5f9 plus current-main4c1fa39 integration and the recorded documentation diff. It is not published or approved final content.
+
+The joint AI-assisted review is complete but deviates from independent reading. New prediction receipts verify artifacts, not independently witnessed execution. Owner-level packaging/spatial decisions are not whole-team/instructor or submission approval.
+
+## Previous preserved candidate
+
 # Editorial candidate update - December 10, 2026
 
 The latest candidate is `corner-scouting-submission-candidate-editorial-2026-12-10.pdf`, preserved outside Git in `paper-editorial-2026-12-10/` in Diego's review workspace. Its build-record.json records source commit, PDF/source hashes, compiler and diagnostics. Nine pages were rendered and inspected, including widened table headings; no overfull boxes or unresolved citations/references remain. The original candidate below is preserved unchanged. Editorial compilation required correcting stacked-heading syntax and line wrapping; earlier attempts/logs are preserved, not counted as successful final checks. No margins, fonts or spacing were changed to control length.

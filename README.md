@@ -1,6 +1,7 @@
 # corner-scouting
 
-https://drive.google.com/drive/folders/1VqjDC-j2P2vSXZmH6q83Rtac_39KSRYG?usp=drive_link
+
+New link: https://drive.google.com/drive/folders/19wPP8zwQFnJyhBdQj70LaV7_fFPiye0b?usp=sharing
 Analyzing team corner-kick tendencies and outcomes using StatsBomb open data. This project produces reproducible analyses and per-team scouting dossiers focused on corner-kick tendencies, outcomes, and recommendations.
 
 Team members
@@ -56,3 +57,5 @@ from Mo's scoped reproduction sign-off. No final-paper readiness follows from a
 successful fixture or test suite.
 
 See [the execution guide](docs/reproducibility.md) for real-data and dossier commands, [the experiment protocol](docs/systems-experiments.md) for the historical full-corpus checks and benchmarks, and [the measured systems results](docs/systems-results.md) for their findings. [Shared evidence](docs/evidence-access.md) lists verified downloads and checksums. The [final reproducibility review](docs/final-reproducibility-review.md) records the December 10 checks against integrated main; it does not certify the final paper build.
+
+OLD LINK: https://drive.google.com/drive/folders/1VqjDC-j2P2vSXZmH6q83Rtac_39KSRYG?usp=drive_link

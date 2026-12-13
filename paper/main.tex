@@ -30,8 +30,9 @@ labels. A completed two-reviewer source-consistency audit agrees on all 400 pair
 judgments in an enriched 100-corner sample; it is not independent football ground
 truth. Supplied systems evidence documents Python/SQL parity and bounded desktop
 timings. Three strictly historical fixture reports provide cutoff-safe views for
-six eligible teams. Reader evaluation, acceptance of this packaging and several
-scope decisions remain pending; neither usefulness nor generalization beyond this corpus is established.
+six eligible teams. A joint, AI-assisted internal reader review identified report limitations.
+It is not independent reader agreement or coach validation; remaining scope
+and submission decisions are pending. General usefulness is not established.
 \end{abstract}
 \maketitle
 
@@ -44,7 +45,7 @@ how to report earlier tendencies before a match. The course's P6-a brief frames
 this open-data task; tracking data are optional~\cite{program2026}. Predictive
 performance and report usefulness require separate evidence~\cite{davis2024}.
 The league holdout evaluates prediction; tournament profiles are retrospective,
-and the dossier demonstrates cutoff handling. Reader usefulness remains unevaluated.
+and the dossier demonstrates cutoff handling. Reader feedback is a joint internal review, not independent validation.
 
 The source is StatsBomb open data~\cite{statsbomb}, pinned to revision
 \codehash{4b73468fc5b0f1950f9f66fada70ad3a4f9327cb}.
@@ -99,7 +100,8 @@ separate chronological prediction, retrospective spatial description and the
 cutoff-safe report demonstration. Our match bootstrap addresses within-match
 dependence conditionally on fitted models, not every source of uncertainty.
 Held-out score improvements and a reproducible dossier do not establish reader
-usefulness. Reader evaluation remains a separate, pending evidence requirement.
+usefulness. The joint internal reader review reported below is a separate form of evidence;
+it does not establish independent usefulness validation.
 
 \section{Ingestion and corner extraction}
 \subsection{Input identity and schema}
@@ -232,8 +234,8 @@ intervals use 1,000 match-bootstrap draws and seed 5118. Resampling whole matche
 keeps both teams' corners together; paired method contrasts use the same sampled
 matches. These intervals condition on fitted models and selected weights, rather
 than quantifying complete fitting/selection uncertainty or all team dependence.
-Reliability values are available as a CSV; the saved reliability figure is not
-established in the reviewed evidence.
+The supplied prediction evidence now includes a hash-verified reliability PNG
+and its CSV. Artifact identity does not independently authenticate execution.
 
 \section{League prediction results}
 The frozen primary analysis used code \codehash{6a64fbdde56131077c66d245b2cb59cad60135a0}.
@@ -276,9 +278,9 @@ attribution under longer chains, not causal evidence or a better physical bounda
 Delivery results are identical across windows. The primary shot conclusion is not
 decisively reversed. Asaad reports a recovered 10-second shot interval of
 [-0.0007528, +0.0000293], which includes zero. The saved rounded CSV alone
-cannot recover that sign; historical endpoint recovery was not rerun for this
-manuscript. The merged recovery software verifies receipts and rounded endpoints,
-but its tests do not authenticate the supplied historical execution. Alpha is 50 throughout; beta is 500 at 10 seconds
+cannot recover that sign. Supplied December 12 endpoint files reconcile with
+saved point estimates and rounded intervals; Asaad reports recovery at main
+\texttt{53b63bb}. That execution was not independently rerun for this manuscript. Alpha is 50 throughout; beta is 500 at 10 seconds
 and 200 otherwise. No preferred window is chosen after viewing test performance.
 \input{tables/04-window-sensitivity}
 
@@ -419,7 +421,9 @@ silhouette 0.261042); all seven candidates are retained. No train-plus-validatio
 refit or test cluster scoring is performed. This is retrospective supplementary
 selection and does not replace primary k=4 or establish predictive setup validity.
 
-Historical approval and exact run ordering are not established. The saved
+Utkarsh reports approval in Discord at 09:17 (Toronto time) on December 5.
+He also reports local output timestamps later that day. The underlying approval message and
+independently authenticated run-order logs were not supplied. The saved
 selection code decoded test counts, then excluded them from fitting and selection.
 The normalized fit used all 581 eligible frames. Later guards change feature
 access and failure handling; saved results were not regenerated. The evidence
@@ -513,7 +517,7 @@ A new outcome-blind extension initializes coverage from verified dossier team
 IDs within each competition and season. It orders Premier League fixtures in
 2015/16 by date and numeric match ID. Both teams must pass the original past-only
 training and validation coverage rules. The earliest qualifying fixture adding
-an uncovered team is kept until at least five are represented. This agreed
+an uncovered team is kept until at least five are represented. This selection-policy
 extension preserves the original first-fixture selector. Target deliveries,
 shots, goals and xG do not determine the choice.
 
@@ -533,17 +537,45 @@ Saved source/code hashes, strictly earlier history IDs, eligibility counts and
 exact Markdown/structured-output agreement verify the handoff; no dossiers were
 regenerated for paper integration. In total, three fixture reports now cover six
 eligible teams, including the unchanged original. This is not five fixtures or
-five separately rendered reports, and acceptance of that proposal packaging
-remains pending. The \href{https://github.com/ImpalaOcean/corner-scouting/pull/37}{merged extension}
+five separately rendered reports. Mohamed, the dossier owner, accepts this
+packaging; broader team/instructor scope acceptance is not established. The \href{https://github.com/ImpalaOcean/corner-scouting/pull/37}{merged extension}
 and \href{https://drive.google.com/file/d/1vL5zIWj-d602XwHZG4qaDpSa7KYeKIQf/view}{verified handoff}
 are mapped in the evidence index. Timing repetitions remain repetitions of the original
 fixture, not measurements of these additional builds.
 
 Suitable pre-cutoff league 360 evidence remains unavailable. Disabled downloads
 do not measure provider availability; retrospective tournament centres and shares
-are not loaded. Reader-protocol approval, independent reader evaluation and
-usefulness claims remain pending. These examples do not establish target-fixture
+are not loaded. Both readers approved protocol v2 and instrument v4, but the completed review
+deviates from independent completion, as described below. General usefulness
+and target-fixture accuracy are not established. These examples do not establish target-fixture
 prediction accuracy or independent replications of the season-level evaluation.
+
+\subsection{Joint internal reader review}
+Six team views in three unchanged reports were reviewed by Asaad Husein
+and Mohamed Hamail. Each completed record contains 102 rows under the
+frozen instrument v4. Both had approved protocol v2 and instrument v4; however,
+the records were prepared jointly from one AI-assisted shared draft and reviewed
+in a joint session. This deviates from the planned independent completion.
+We therefore report joint internal feedback, not inter-reader agreement,
+independent judgments or professional-coach validation. Original response bytes
+and the discussion record are preserved separately from the reports.
+
+Both records support counts and denominators (R1), historical intervals (R2),
+cutoff handling (R4), traceability (R5), separation of model estimates from
+observed values (R6), and avoidance of causal or certain claims (R8) for all six
+views. R3 is negative for Aston Villa and Arsenal: the evaluated reports do not
+flag $\alpha=\beta=1000$ as a grid-edge choice. R7 is negative for all six views:
+goal rarity is not discussed and report notes describe the completed extraction
+audit as pending. These are readers' findings about the frozen version, not new
+extractor errors. Mohamed elected to disclose them without rebuilding those
+reports. The paper's grid-edge warning does not repair the version read.
+
+Clarity was rated 4 for every view by both readers. Asaad rated usefulness 3 for
+all six; Mohamed rated it 3 for five and 2 for Aston Villa. These ordinal ratings
+are reported individually, without an agreement statistic or significance test.
+The shared drafting process, AI assistance and participants' role in building
+the system limit inference. Reader feedback does not evaluate target-fixture
+prediction or demonstrate general scouting usefulness.
 
 \section{Limitations and remaining work}
 The selected seasons and provider labels limit generalization. Missing techniques
@@ -571,8 +603,9 @@ Partial 360 snapshots describe static patterns in past tournaments. The prematch
 show source traceability and cutoff handling. These results support an auditable
 workflow. They do not establish causal football effects, general tactical
 routines or a validated scouting product. Three fixture reports cover six
-eligible teams. Reader evaluation, acceptance of that packaging and remaining
-scope decisions are pending.
+eligible teams. The joint AI-assisted reader review identifies limitations in
+the version read; it does not establish independent agreement or general
+usefulness. Broader scope decisions and submission approval remain pending.
 
 % A single final barrier keeps remaining floats before references without a forced new page.
 \FloatBarrier

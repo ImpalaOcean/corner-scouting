@@ -407,3 +407,23 @@ results; Diego contributed evidence reconciliation and technical guards.
 
 
 Reader status was rechecked against current #29/#33 discussions before editing; no new completed responses or joint approval were supplied. Reliability plotting is implemented in `src/analysis/__main__.py`, but a saved figure is not established in the reviewed evidence; this is an evidence gap, not a claim of absent functionality.
+
+## December 12 evidence update
+
+The completed reader review is **joint, AI-assisted internal feedback**, not independent reader agreement. Both approved substantive protocol v2/CSV v4 in PR comments, then used one shared draft in a joint session: a deviation from independent completion. Both102-row sheets preserve all six frozen team views and match recorded response hashes. R1/R2/R4/R5/R6/R8 support all six views; R3 is negative for Aston Villa/Arsenal because the read reports omit a grid-edge warning, and R7 is negative for all six because goal rarity and the stale human-audit note are unresolved. Clarity:4 for every view. Asaad usefulness:3 for all six; Mohamed:3 for five and2 for Aston Villa. No independent agreement statistic is reported. Mohamed chose disclosure without rebuilding the evaluated reports. His packaging acceptance is owner-level, not inferred team/instructor approval.
+
+Prediction archive:71 inventory hashes and48 per-run artifact hashes match;40 CSVs match the saved local analyses byte-for-byte. All36 recorded analysis-code hashes match2352b53545cf71768e3907891b10eaedc37ecac3. Three report PNGs match Git. Reliability PNG now verified by its receipt; four supplied endpoint files(16 comparisons) match saved differences/rounded intervals. Asaad reports November28 execution in an AI-assistant Linux cloud workspace, Python3.13.18/matplotlib3.11.2, and December12 endpoint recovery at53b63bb. These are verified artifact identities and author-reported execution, not an independently witnessed rerun. No scientific computation is rerun here.
+
+Utkarsh's December12 spatial sign-off confirms current wording/counts and accepts the .5-primary deviation/retrospective k-selection from his side. His reported Discord approval and filesystem times are not authenticated approval/execution logs. Confirmed author details: Utkarsh Kohli, Carleton University, Ottawa, Canada; contribution: ?360 static setup analysis (src/setups), spatial results, and the supplementary protocols and analyses.? Mohammed Hassan's prior confirmed details/contribution are retained. Author order and other missing affiliations are not inferred.
+
+### New local artifact locators and hashes
+
+Archives reside under the supplied project parent, in `corner-scouting-closeout-evidence/`; filenames differ from the initially stated root layout. No hosted copy is verified by this task. Original responses/ZIPs remain outside Git.
+
+- `asaad-prediction-evidence-2026-12-12 (1).zip`: 746135 bytes; SHA-256 `4762dce47654223fc3b8561cf2f0f3277f4aca83c922dce575bd2dfccd322c31`.
+- `reader-eval-form-blank.zip`: 3602 bytes; SHA-256 `d6dd5e3e81749080b0f4466264d5cda77bf13ecdcac2a826229bad30714c285e`.
+- `reader-eval-results.zip`: 15604 bytes; SHA-256 `7fd282307f0ed79065e0ea2c5fd0a3dc7e17f23c882df546efd0de2d8aff2f44`.
+
+Form master SHA-256 `6dd0860bdeca90ad66c078949db7079d8c0ac0d7894da764b5783e0913cb8117`; six frozen views, 102 rows per reader. All15 dossier artifact hashes match the original local reports/ledgers. No dossier rebuild. Reliability PNG SHA-256 `ac773965ca4ecff26872f7ff07af1e4d9dd3d75bc8bfd2d0b0d2b77709aba33a`.
+
+Sources: [Asaad protocol/prediction update](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7664663432), [joint completion](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7665707288), [Mohamed packaging/limitations decision](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7665758592), [Utkarsh sign-off/details](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7665377503).

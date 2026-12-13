@@ -25,3 +25,9 @@ V4 supersedes the earlier layout/related-work pending implementation status, but
 ## Active candidate gates (December 10)
 
 See [scope register](../docs/scope-decision-register.md). Supplementary software/evidence and schema documentation are merged; proposal acceptance, historical figure rerun authentication, reader approval/responses, authorship/order and final sign-off are not. Three fixture reports cover six eligible teams. A successful candidate build is not final approval.
+
+## December 12 evidence status
+
+Joint AI-assisted internal reader feedback is complete, with deviation from independent completion disclosed; no independent agreement claim. Mohamed approves packaging from his owner role and retains R3/R7 limitations in the unchanged reports. Utkarsh spatial wording sign-off and supplied author details are recorded in the paper evidence index. Prediction receipts now verify saved artifact identity/reliability image and supplied endpoint consistency; historical execution remains author-reported. Final authorship/order, broader scope and submission approval remain pending.
+
+The former reader-evidence gap is now joint AI-assisted review with R3/R7 known limitations, not an independently completed evaluation. The supplied prediction receipts close the absence-of-artifacts gap, including the reliability figure; independent execution authentication remains distinct. Utkarsh has signed off spatial wording and provided his author details; wider scope acceptance and remaining final-owner approvals are not inferred.
