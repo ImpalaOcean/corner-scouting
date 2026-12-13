@@ -51,11 +51,3 @@ All proposals here remain recommendations except the linked owner decisions abov
 6. **All authors/Diego:** Author roster/order/affiliation are confirmed as supplied by Diego; obtain final submission authorization separately. Known AI uses include Diego's Codex-assisted implementation/paper integration, Asaad's AI-assistant cloud execution and the joint reader draft. Diego reports project AI use is permitted and no written project-specific instructions were supplied. No further policy document is made a prerequisite; confirm any additional team uses before adopting a complete disclosure. The course page's separate seminar-paper-review prohibition is not automatically a project-paper rule.
 
 No experimental rerun, instructor approval, author consent or submission is manufactured by this register. Missing historical execution authentication remains an explicit evidential limitation, not an invitation to relabel byte identity as witnessed execution.
-
-
-Author-record clarification, December 13: Diego's subsequent supplied roster/common-affiliation confirmation supersedes earlier requests to recover author/contact details. The [submission checklist](submission-checklist.md#confirmed-author-roster-and-author-block---december-13-2026) records the approved order, as supplied by Diego. No email or department is invented, student numbers stay in the private internal checklist, and existing factual contribution records are preserved without imposing a new mandatory statement requirement.
-
-## Author confirmation supplied by Diego - December 13, 2026
-
-Diego reports that all six authors approved the listed order and Asaad confirmed the publication name Asaad Faris Husein. All six affiliations are Carleton University, Ottawa, Canada. This confirmation is supplied by Diego in this conversation, not independently recovered from GitHub. No emails, departments or student numbers are added to public files. This closes author-name, affiliation and order gates only; scope decisions and final-submission authorization remain pending.
-Earlier proposed-order and author-recovery requests are superseded; no contribution statement is invented or made mandatory.
