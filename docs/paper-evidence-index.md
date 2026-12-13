@@ -1,5 +1,7 @@
 # Paper evidence index
 
+For saved artifacts, start with the [current supplementary evidence links and checksums](evidence-access.md), anonymously byte-verified December 13. Machine paths and older Drive links below are historical receipt locators, not the portable download route. Source data is acquired separately using the public README/configurations.
+
 Reconciliation snapshot: paper source `82979a48a21675e1e0bf41ed0a23df3d861a6208`, inspected December 13, 2026. This is a fixed review/build snapshot, not a claim about the SHA of future documentation edits or a final submission freeze. Earlier inspected SHAs below identify historical evidence; they are not overwritten. Author-block findings from Copilot's review of `d6dc1581238a64a8ae907c42f013f4f7546a395c` are superseded by the author commit above; A5 records supplied approval and the new ten-page build.
 
 Author confirmation below supersedes historical missing-author statements. Active closeout: [C5, December 13](#c5---courseproposal-closeout-reconciliation---december-13-2026). Dated evidence below retains its original verification limits.
