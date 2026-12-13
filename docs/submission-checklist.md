@@ -1,5 +1,7 @@
 # Submission checklist
 
+Reconciliation snapshot: paper source `82979a48a21675e1e0bf41ed0a23df3d861a6208`, inspected December 13, 2026. This is a fixed review/build snapshot, not a claim about the SHA of future documentation edits or a final submission freeze. Earlier inspected SHAs below identify historical evidence; they are not overwritten. Author metadata is closed; the newer candidate receipt is in [build status](../paper/BUILD-STATUS.md).
+
 Author names, common affiliation and order are confirmed as supplied by Diego on December 13. Earlier dated missing-author statements below are historical and superseded; scope decisions and final submission approval remain pending.
 
 Original review context: December 10, 2026 main `b94be6f` and paper `3d8e433`.
@@ -140,9 +142,9 @@ Joint AI-assisted internal reader feedback is complete, with deviation from inde
 Confirmed December 12 author record: **Utkarsh Kohli; Carleton University; Ottawa, Canada**. Supplied contribution, verbatim: "360 static setup analysis (src/setups), spatial results, and the supplementary protocols and analyses." [Owner source](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7665377503). This does not confirm author order or other missing members' affiliations.
 
 
-## Current December 13 closeout
+## December 13 closeout inspection baseline
 
-Current main 4c1fa39320d878d34be076954e28067800c7fe89 and paper bf47b88bf75e34f3c8a14df6e18ef27d5b93b352 were inspected. The active [completion matrix](paper-completion-checklist.md) and [scope register](scope-decision-register.md) supersede historical reader/review/build statuses above. Current candidate: ten pages, preserved PDF SHA-256 4dd31b9076dd9c1d82297b81b87ea13bf88415c45221cca35b93308199d670bd; no new build. Source code/README/reproduction and scoped owner reviews are complete. No final release, owner submission authorization or submission receipt is supplied.
+At the pre-author-closeout check, main 4c1fa39320d878d34be076954e28067800c7fe89 and paper bf47b88bf75e34f3c8a14df6e18ef27d5b93b352 were inspected. The active [completion matrix](paper-completion-checklist.md) and [scope register](scope-decision-register.md) supersede historical reader/review/build statuses above. That checkpoint candidate: ten pages, preserved PDF SHA-256 4dd31b9076dd9c1d82297b81b87ea13bf88415c45221cca35b93308199d670bd; no new build. Source code/README/reproduction and scoped owner reviews are complete. No final release, owner submission authorization or submission receipt is supplied.
 
 Outstanding: confirm actual submitted proposal identity and any additional course instructions; decide the documented scope deviations; retain the confirmed six-person roster, affiliation and approved order; perform final paper/source/ZIP/access checks and submit. No blanket instructor-approval requirement, mandatory license or missing AI-policy-document gate is assumed. Known AI uses and permitted project use are recorded without inferring seminar-paper-review rules. Existing owner sign-offs are not invalidated by unrelated edits.
 

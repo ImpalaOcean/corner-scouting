@@ -1,5 +1,7 @@
 # Submission navigation and paper handoff
 
+Reconciliation snapshot: paper source `82979a48a21675e1e0bf41ed0a23df3d861a6208`, inspected December 13, 2026. This is a fixed review/build snapshot, not a claim about the SHA of future documentation edits or a final submission freeze. Earlier inspected SHAs below identify historical evidence; they are not overwritten. The author-finalized ten-page candidate is recorded in [build status](../paper/BUILD-STATUS.md); earlier build/inspection statements below retain their historical scope.
+
 This supplements Mo's [reproduction guide](reproducibility.md) and
 [evidence-access page](evidence-access.md) at #43 head
 `42f49900b8f5e0dc4531cb414869c5b399263659`. Those pages are the authoritative
@@ -94,9 +96,9 @@ evidence, source/PDF identity, final access checks and submission authorization.
 Joint AI-assisted internal reader feedback is complete, with deviation from independent completion disclosed; no independent agreement claim. Mohamed approves packaging from his owner role and retains R3/R7 limitations in the unchanged reports. Utkarsh spatial wording sign-off and supplied author details are recorded in the paper evidence index. Prediction receipts now verify saved artifact identity/reliability image and supplied endpoint consistency; historical execution remains author-reported. Final authorship/order, broader scope and submission approval remain pending.
 
 
-## Current December 13 handoff
+## December 13 handoff inspection baseline
 
-Main 4c1fa39320d878d34be076954e28067800c7fe89 and draft #29 bf47b88bf75e34f3c8a14df6e18ef27d5b93b352 are the inspected refs. The latest preserved candidate is ten pages; its identity and verification distinctions are in the evidence index A4/C5. Earlier nine/eight-page build references above remain historical instructions/receipts. No rebuild or hosted-candidate verification is claimed here.
+Main 4c1fa39320d878d34be076954e28067800c7fe89 and draft #29 bf47b88bf75e34f3c8a14df6e18ef27d5b93b352 were the inspected refs before the closeout/author commits. The candidate preserved at that checkpoint is ten pages; its identity and verification distinctions are in the evidence index A4/C5. Earlier nine/eight-page build references above remain historical instructions/receipts. No rebuild or hosted-candidate verification is claimed here.
 
 The existing clean-environment receipt records 320 passed, 0 skips, 0 failures/errors at exact source ffddd09040b100a3eda7ae8562f01e13bcd0c892, including Python/SQL fixture parity and destination protection. It was not rerun for this update. Mo's separately reported 263 tests/18 CLI checks and reviewed revisions remain intact. The [current checklist](paper-completion-checklist.md) and [single scope register](scope-decision-register.md) distinguish completed handoffs from pending team decisions, author metadata and submission. Do not repeat accepted owner reviews merely for unrelated documentation changes.
 

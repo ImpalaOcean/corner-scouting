@@ -1,6 +1,8 @@
 # Scope-decision register
 
-Active comparison: December 13, 2026. Inspected main `4c1fa39320d878d34be076954e28067800c7fe89` and draft #29 `bf47b88bf75e34f3c8a14df6e18ef27d5b93b352`; no newer paper head at this check. This is the existing decision register, updated rather than replaced by another checklist. Owner sign-off, team scope decisions and submission authorization are different acts. No blanket requirement for instructor approval of each deviation was found in the available course instructions. Team acceptance does not change a stated course requirement; Diego must resolve any uncertainty about grading scope with the instructor if necessary.
+Reconciliation snapshot: paper source `82979a48a21675e1e0bf41ed0a23df3d861a6208`, inspected December 13, 2026. This is a fixed review/build snapshot, not a claim about the SHA of future documentation edits or a final submission freeze. Earlier inspected SHAs below identify historical evidence; they are not overwritten.
+
+Requirements/evidence comparison baseline: December 13, 2026. Inspected main `4c1fa39320d878d34be076954e28067800c7fe89` and draft #29 `bf47b88bf75e34f3c8a14df6e18ef27d5b93b352`; this predates the later closeout and author commits. This is the existing decision register, updated rather than replaced by another checklist. Owner sign-off, team scope decisions and submission authorization are different acts. No blanket requirement for instructor approval of each deviation was found in the available course instructions. Team acceptance does not change a stated course requirement; Diego must resolve any uncertainty about grading scope with the instructor if necessary.
 
 ## Requirements and source identity
 

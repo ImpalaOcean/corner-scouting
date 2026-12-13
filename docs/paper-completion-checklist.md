@@ -1,8 +1,10 @@
 # Proposal-to-evidence completion checklist
 
+Reconciliation snapshot: paper source `82979a48a21675e1e0bf41ed0a23df3d861a6208`, inspected December 13, 2026. This is a fixed review/build snapshot, not a claim about the SHA of future documentation edits or a final submission freeze. Earlier inspected SHAs below identify historical evidence; they are not overwritten.
+
 Author names, common affiliation and order are confirmed as supplied by Diego on December 13. Earlier dated missing-author statements below are historical and superseded; scope decisions and final submission approval remain pending.
 
-Current check: December 13, 2026, main `4c1fa39320d878d34be076954e28067800c7fe89`, draft #29 `bf47b88bf75e34f3c8a14df6e18ef27d5b93b352`. The active matrix below supersedes older status statements retained as dated historical receipts. V/A/P evidence levels are defined in the [evidence index](paper-evidence-index.md). Preserve original implementation credit: Ebtesam ingestion, Diego extraction/integration, Asaad analysis, Utkarsh spatial, Mohamed Hamail dossiers and Mohammed Hassan systems/reproduction.
+Requirements/evidence comparison baseline (inspected before the closeout and author commits): December 13, 2026, main `4c1fa39320d878d34be076954e28067800c7fe89`, draft #29 `bf47b88bf75e34f3c8a14df6e18ef27d5b93b352`. The active matrix below supersedes older status statements retained as dated historical receipts. V/A/P evidence levels are defined in the [evidence index](paper-evidence-index.md). Preserve original implementation credit: Ebtesam ingestion, Diego extraction/integration, Asaad analysis, Utkarsh spatial, Mohamed Hamail dossiers and Mohammed Hassan systems/reproduction.
 
 The [scope register](scope-decision-register.md#requirements-and-source-identity) records the course requirements, newly located two-page proposal PDF/hash and unresolved submitted-version identity. The [course page](https://people.scs.carleton.ca/~ahmedelroby/COMP5118_F26/) requires a minimum seven-page sigconf paper and public code/README linked in it. No blanket instructor-approval gate is assumed. Actual submission, not a successful build or PR title, closes the course handoff.
 

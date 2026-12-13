@@ -4,14 +4,16 @@
 New link: https://drive.google.com/drive/folders/19wPP8zwQFnJyhBdQj70LaV7_fFPiye0b?usp=sharing
 Analyzing team corner-kick tendencies and outcomes using StatsBomb open data. This project produces reproducible analyses and per-team scouting dossiers focused on corner-kick tendencies, outcomes, and recommendations.
 
-Team members
+Team members (approved paper author order, as supplied by Diego)
 
-- Utkarsh Kohli (101423390)
-- Diego Fuentes (101322494)
-- Asaad Faris Husein (101238276)
-- Ebtesam Aloubid (101260655)
-- Mohamed Hamail (100834454)
-- Mohammed Hassan (101264727)
+- Diego Fuentes
+- Utkarsh Kohli
+- Asaad Faris Husein
+- Ebtesam Aloubid
+- Mohamed Hamail
+- Mohammed Hassan
+
+All authors: Carleton University, Ottawa, Canada.
 
 
 Deadlines

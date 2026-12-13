@@ -1,5 +1,7 @@
 # Paper evidence index
 
+Reconciliation snapshot: paper source `82979a48a21675e1e0bf41ed0a23df3d861a6208`, inspected December 13, 2026. This is a fixed review/build snapshot, not a claim about the SHA of future documentation edits or a final submission freeze. Earlier inspected SHAs below identify historical evidence; they are not overwritten. Author-block findings from Copilot's review of `d6dc1581238a64a8ae907c42f013f4f7546a395c` are superseded by the author commit above; A5 records supplied approval and the new ten-page build.
+
 Author confirmation below supersedes historical missing-author statements. Active closeout: [C5, December 13](#c5---courseproposal-closeout-reconciliation---december-13-2026). Dated evidence below retains its original verification limits.
 
 **Historical integration (27 November 2026):** Paper branch dd8cb7d48674b9ebbf2c07f680fcafd46c758c42 was clean and matched draft PR #29 before editing. Fetched main is 77af6f910935b6b12232b3e60183210c7f175e56; spatial, systems, analysis safeguards and audit are merged. PR #29 was the only open PR at the initial integration inspection and remains draft. The publication update below records the subsequent sensitivity PR; current-main files were inspected without merging main into this paper branch. The November 19 evidence registry below is retained as historical evidence, superseded where the current addendum says so.
@@ -435,7 +437,7 @@ Sources: [Asaad protocol/prediction update](https://github.com/ImpalaOcean/corne
 
 ## C5 - Course/proposal closeout reconciliation - December 13, 2026
 
-Inspected main `4c1fa39320d878d34be076954e28067800c7fe89` and #29 `bf47b88bf75e34f3c8a14df6e18ef27d5b93b352`. #29 is the only open PR and remains draft. This entry supersedes historical absence statements about reader completion, reliability images, schema documentation and owner reviews; no new scientific result is added.
+Historical inspection baseline, before the closeout and author commits: main `4c1fa39320d878d34be076954e28067800c7fe89` and #29 `bf47b88bf75e34f3c8a14df6e18ef27d5b93b352`. #29 was the only open PR at that check and was draft. This entry supersedes historical absence statements about reader completion, reliability images, schema documentation and owner reviews; no new scientific result is added.
 
 **Requirement sources (C/V):** [official course page](https://people.scs.carleton.ca/~ahmedelroby/COMP5118_F26/), Project Deliverables; [program brief](https://people.scs.carleton.ca/~ahmedelroby/COMP5118_F26/Sports_Analytics_Program.pdf), sections 2, 8-9; local two-page `P6a_Corner_Kick_Mining_Proposal.pdf`, project-parent path and SHA-256 `44b5b1960e126b9792cd29ea8ff86c94b6c33d0c9dbafe0ae36c655cbccb3ddd`. Read-only extraction is preserved outside Git under `deliverable-closeout-2026-12-13/proposal-text.txt`. The recovered proposal TeX hash remains 36be142f395d68eb287ee07956341346ce00e5082c30bb4986bda8f6cf9b7288; placeholder-author TeX and named-author PDF are not established as an exact source/build pair. Submitted-version identity/receipt and any separate rubric/amendment are unavailable. The course project's minimum-paper/code requirements are distinguished from optional rolling-dossier evaluation and the separate seminar-paper-review rules.
 
