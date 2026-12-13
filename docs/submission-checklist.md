@@ -32,12 +32,13 @@ paper or approve outstanding scope.
   from the team. README member/role lists and Git authorship are not confirmation.
 - [x] Ingestion/coverage owner review and Mo's scoped systems review are recorded
   on #29. These do not approve the whole submission or replace final section review.
-- [ ] Apply/review Asaad's conditional prediction edits using their actual source
-  artifacts; keep the floor-probability and conditional-interval caveats. Do not
-  treat reported reruns or a resolved commit identifier as verified execution.
-- [ ] Obtain final spatial wording review; qualify .5 primary versus .8/.9 checks,
-  observed-player normalization, supplementary k selection, missing 360 and
-  retrospective-only fits. Preserve original primary results.
+- [x] Asaad approved the current prediction sections and supplied receipts on
+  December 12. Artifact identity and saved endpoint consistency are verified;
+  reported historical execution is not independently authenticated. Preserve
+  floor-probability and conditional-interval caveats.
+- [x] Utkarsh supplied spatial wording sign-off and personal acceptance of the
+  .5-primary/retrospective-selection deviations. Team acceptance remains separate;
+  normalization is not camera-bias control and primary results are unchanged.
 - [ ] Obtain actual protocol approval/execution evidence if available; otherwise
   retain the honest historical gap and record any later exploratory acceptance.
   No backdated approval or prospective-freeze claim.
@@ -57,18 +58,19 @@ paper or approve outstanding scope.
   do not relabel missing implementation as equivalence or completed evaluation.
 - [x] Three saved fixture reports cover six eligible team views, through merged
   #37. Repeated builds do not increase that count.
-- [ ] Mohamed/team accept the three-fixture packaging; this does not demonstrate
-  usefulness. Suitable verified pre-cutoff 360 remains unavailable for the examples.
-- [ ] Confirm reader protocol/instrument and collect independently completed
-  Mohamed/Asaad records for matching team views. Preserve any existing originals;
-  do not migrate/rewrite answers. Validate completeness before discussion.
-- [ ] Keep initial responses and later discussion/resolutions separate. Report
-  these as two internal readers involved in the project, not independent coaches,
-  football ground truth or fixture-level predictive scoring. No responses were
-  inspected or filled by this documentation task.
+- [x] Mohamed accepted six team views in three paired reports as dossier owner.
+  Team acceptance remains a scope decision; no general usefulness is established.
+  Suitable verified pre-cutoff 360 remains unavailable for the examples.
+- [x] Both approved protocol v2/CSV v4 and supplied complete frozen records for
+  six views (102 rows each). Actual completion was joint and AI-assisted, violating
+  independent completion; preserve and disclose that deviation without rewriting
+  responses or reporting independent reader agreement.
+- [x] Original responses and supplied discussion records are preserved outside
+  Git. Report a joint shared-draft internal review, not independent coaches,
+  ground truth or fixture-level predictive scoring. No answers were changed.
 - [x] The finalized Diego–Asaad extraction audit is already documented separately
   with enriched-source-consistency and undefined-kappa limitations. Do not expose
-  original reviewer sheets or confuse it with the pending dossier reader evidence.
+  original reviewer sheets or confuse it with the completed joint dossier feedback.
 
 ## Reproduction, access and release
 
@@ -78,8 +80,10 @@ paper or approve outstanding scope.
   and inspected paper `3d8e433`: see [his review receipt](final-reproducibility-review.md)
   and [actual sign-off](https://github.com/ImpalaOcean/corner-scouting/pull/29#pullrequestreview-6287504185).
   This is scoped sign-off, not testing of final submission or later integrations.
-- [ ] Final approved source after remaining integrations receives its own release
-  checks; preserve separate evidence levels and optional-dependency qualifications.
+- [x] The existing clean-environment check at exact source
+  ffddd09040b100a3eda7ae8562f01e13bcd0c892 passed all 320 tests with 0 skips/failures.
+  Fixture parity and overwrite checks passed. This is not a rerun at later
+  documentation commits or final submission approval; preserve that receipt.
 - [ ] Confirm final shared-file permissions through the intended reader account,
   file-specific links, exact SHA-256 and ZIP membership/internal manifest checks.
   The links in the handoff are previously verified receipts, not fresh access tests.
@@ -113,7 +117,7 @@ test total or imply either set validated final submission. See the
 [submission handoff](submission-handoff.md) and Mo's [evidence-access page](evidence-access.md).
 
 Explicitly confirmed by Mo's linked review: **Mohammed Hassan — Carleton University**.
-Author order and every other member's details remain unconfirmed. Do not populate
+That was the December 10 author record; later Utkarsh details are recorded below. Final order and genuinely missing confirmations remain pending. Do not populate
 the manuscript author block from role lists. His supplied contribution statement
 is preserved verbatim:
 
@@ -123,7 +127,7 @@ Mo did not rebuild or authenticate the new nine-page PDF. His systems and
 reproducibility sign-offs do not accept outstanding scope deviations, dossier
 packaging or the whole submission.
 
-## Active December 10 status
+## Historical December 10 status
 
 Technical integration through #33/#39, #35/#36 and #42/#43 is merged. Prior open-PR notes and tests above are historical review records. Latest software integration:291 passed,29 optional skips,0 failures/errors. Supplemental normalization is not camera control. Reader protocol/evaluation, scope decisions, author order/details, final owner approval and submission remain pending. See [scope register](scope-decision-register.md) and [candidate build status](../paper/BUILD-STATUS.md). No final release/tag is created.
 
@@ -132,3 +136,10 @@ Technical integration through #33/#39, #35/#36 and #42/#43 is merged. Prior open
 Joint AI-assisted internal reader feedback is complete, with deviation from independent completion disclosed; no independent agreement claim. Mohamed approves packaging from his owner role and retains R3/R7 limitations in the unchanged reports. Utkarsh spatial wording sign-off and supplied author details are recorded in the paper evidence index. Prediction receipts now verify saved artifact identity/reliability image and supplied endpoint consistency; historical execution remains author-reported. Final authorship/order, broader scope and submission approval remain pending.
 
 Confirmed December 12 author record: **Utkarsh Kohli; Carleton University; Ottawa, Canada**. Supplied contribution, verbatim: "360 static setup analysis (src/setups), spatial results, and the supplementary protocols and analyses." [Owner source](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7665377503). This does not confirm author order or other missing members' affiliations.
+
+
+## Current December 13 closeout
+
+Current main 4c1fa39320d878d34be076954e28067800c7fe89 and paper bf47b88bf75e34f3c8a14df6e18ef27d5b93b352 were inspected. The active [completion matrix](paper-completion-checklist.md) and [scope register](scope-decision-register.md) supersede historical reader/review/build statuses above. Current candidate: ten pages, preserved PDF SHA-256 4dd31b9076dd9c1d82297b81b87ea13bf88415c45221cca35b93308199d670bd; no new build. Source code/README/reproduction and scoped owner reviews are complete. No final release, owner submission authorization or submission receipt is supplied.
+
+Outstanding: confirm actual submitted proposal identity and any additional course instructions; decide the documented scope deviations; recover Asaad's existing author/contact confirmation referenced by Diego (exact record unavailable in inspected sources); confirm missing author details/contributions and final roster/order; integrate authorized metadata; perform final paper/source/ZIP/access checks and submit. No blanket instructor-approval requirement, mandatory license or missing AI-policy-document gate is assumed. Known AI uses and permitted project use are recorded without inferring seminar-paper-review rules. Existing owner sign-offs are not invalidated by unrelated edits.
