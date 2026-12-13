@@ -1,5 +1,7 @@
 # Submission navigation and paper handoff
 
+For a new visitor, start with the [public README](../README.md), [current evidence links](evidence-access.md) and the [paper source/build guide](https://github.com/ImpalaOcean/corner-scouting/tree/codex/paper-evidence-draft/paper). Main contains the implementation; paper sources are on draft #29. The dated revision/build statuses below are historical handoff records, not the current author or reader status.
+
 Reconciliation snapshot: paper source `82979a48a21675e1e0bf41ed0a23df3d861a6208`, inspected December 13, 2026. This is a fixed review/build snapshot, not a claim about the SHA of future documentation edits or a final submission freeze. Earlier inspected SHAs below identify historical evidence; they are not overwritten. The author-finalized ten-page candidate is recorded in [build status](../paper/BUILD-STATUS.md); earlier build/inspection statements below retain their historical scope.
 
 This supplements Mo's [reproduction guide](reproducibility.md) and

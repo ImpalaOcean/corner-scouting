@@ -1,6 +1,21 @@
-# Current candidate handoff
+# Current candidate source and build
 
-Read [BUILD-STATUS.md](BUILD-STATUS.md) for the newly integrated submission candidate. All November v4/eight-page and December9/nine-page instructions below are historical, not final approval. Use current #29 sources and all assets in a new build directory. Confirmed author details remain limited to Mohammed Hassan?Carleton University; author order is pending. Reader evaluation and scope decisions remain pending.
+The current paper is **[draft PR #29](https://github.com/ImpalaOcean/corner-scouting/pull/29)**,
+not a paper directory on main. The public source below is sufficient to build
+without Diego's computer, an old source ZIP, Drive or a private compiler path.
+All tables, figure assets and references are tracked in `paper/`.
+
+The author-finalized manuscript snapshot is `82979a48a21675e1e0bf41ed0a23df3d861a6208`. Its recorded candidate
+has **10 pages**, filename `corner-scouting-authors-confirmed-candidate-2026-12-13.pdf`,
+SHA-256 `0843fcc13b7f9a938399c83c48960bc9f721967824a25b89e4d5026db1e1251b`.
+Names, order and shared affiliation are confirmed as supplied by Diego. The PDF
+is currently a separately preserved course-submission candidate, not a download
+contained in this Git tree. Do not substitute an older hosted v4 PDF for it.
+Source/code are public; final approval and submission remain pending.
+
+Build locally or on Overleaf using [OVERLEAF.md](OVERLEAF.md). The public source is authoritative; older archives below are historical receipts.
+
+## Historical archives
 
 # Historical November 28 v4 ACM manuscript
 
