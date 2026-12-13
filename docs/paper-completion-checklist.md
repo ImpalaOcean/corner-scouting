@@ -1,5 +1,7 @@
 # Proposal-to-evidence completion checklist
 
+Author names, common affiliation and order are confirmed as supplied by Diego on December 13. Earlier dated missing-author statements below are historical and superseded; scope decisions and final submission approval remain pending.
+
 Current check: December 13, 2026, main `4c1fa39320d878d34be076954e28067800c7fe89`, draft #29 `bf47b88bf75e34f3c8a14df6e18ef27d5b93b352`. The active matrix below supersedes older status statements retained as dated historical receipts. V/A/P evidence levels are defined in the [evidence index](paper-evidence-index.md). Preserve original implementation credit: Ebtesam ingestion, Diego extraction/integration, Asaad analysis, Utkarsh spatial, Mohamed Hamail dossiers and Mohammed Hassan systems/reproduction.
 
 The [scope register](scope-decision-register.md#requirements-and-source-identity) records the course requirements, newly located two-page proposal PDF/hash and unresolved submitted-version identity. The [course page](https://people.scs.carleton.ca/~ahmedelroby/COMP5118_F26/) requires a minimum seven-page sigconf paper and public code/README linked in it. No blanket instructor-approval gate is assumed. Actual submission, not a successful build or PR title, closes the course handoff.
@@ -18,18 +20,20 @@ The [scope register](scope-decision-register.md#requirements-and-source-identity
 | SQL comparison, timings and reproducibility | R1; Mo's verified ZIP and reported review; separate clean check below | Mo systems and December 10 reproduction reviews complete | Preserve desktop/cache and supplied-execution limits; no additional benchmark needed |
 | Public code and small reproduction workflow | Main README/guides; Python/SQL fixture parity and overwrite checks | Mo sign-off remains at his exact revisions | Final release/access/rights choices only; no mandatory new pipeline or license invented |
 | Complete software suite in clean environment | Exact main ffddd09040b100a3eda7ae8562f01e13bcd0c892: 320 passes, no skips/failures | Existing local verification receipt; five receipt-file hashes rechecked | Complete for tested SHA; not rerun at later docs main/paper commits |
-| ACM paper and final handoff | Current ten-page sigconf candidate, public repository link; build hash in A4 | Scoped section reviews above, not final authorization | Author roster/order/details, team scope decisions, approved final source/PDF and actual submission remain |
+| ACM paper and final handoff | Current ten-page sigconf candidate, public repository link; build hash in A4 | Scoped section reviews above, not final authorization | Author gate closed on Diego-supplied confirmation; team scope decisions, approved final source/PDF and actual submission remain |
 
 ## Exact remaining owner requests
 
-- **Ebtesam:** No repeated ingestion/coverage or schema-documentation handoff. Confirm disposition of bounded corpus, provider/lab-platform mapping and final author details/contribution; team decisions remain separate.
-- **Utkarsh Kohli:** Spatial sign-off, supplied details/contribution and personal deviations already recorded. Only author-order/final approval or any material new spatial issue remains; no repeat clustering/review demanded.
-- **Asaad Husein:** Prediction wording, receipts, protocol approval and joint review complete. Point to the existing author/contact confirmation referenced by Diego's request (exact affiliation/email not recoverable in the inspected sources), confirm context-scope disposition and final author order. Do not request another endpoint run or reader response.
-- **Mohamed Hamail:** Generation, owner packaging acceptance and joint review complete. Confirm team disclosure of missing displays/general filtering and R3/R7 under the existing no-rebuild decision, plus genuinely missing author details/contribution/final approval.
-- **Mohammed Hassan / Mo:** Systems/reproduction duties complete; confirmed name, Carleton affiliation and verbatim contribution preserved in [submission checklist](submission-checklist.md). Only author-order/final-release rights decision as appropriate; no repeat benchmark/reproduction requested.
-- **Diego:** Confirm submitted proposal identity/additional instructions; record team decisions in the existing register; supply final author confirmation, integrate authorized metadata, freeze/check final source/PDF and submit by the course deadline. No submission has occurred.
+- **Ebtesam:** No repeated ingestion/coverage or schema-documentation handoff. Confirm disposition of bounded corpus, provider/lab-platform mapping; team decisions remain separate.
+- **Utkarsh Kohli:** Spatial sign-off, supplied details/contribution and personal deviations already recorded. Only final submission approval or any material new spatial issue remains; no repeat clustering/review demanded.
+- **Asaad Faris Husein:** Prediction wording, receipts, protocol approval and joint review are complete. Publication name, affiliation and order are confirmed as supplied by Diego. Only context-scope disposition and final submission authorization remain; no new endpoint run or reader response is requested.
+- **Mohamed Hamail:** Generation, owner packaging acceptance and joint review complete. Confirm team disclosure of missing displays/general filtering and R3/R7 under the existing no-rebuild decision; only final submission approval remains alongside scope decisions.
+- **Mohammed Hassan / Mo:** Systems/reproduction duties complete; confirmed name, Carleton affiliation and verbatim contribution preserved in [submission checklist](submission-checklist.md). Only final-release rights/submission decision as appropriate; no repeat benchmark/reproduction requested.
+- **Diego:** Confirm submitted proposal identity/additional instructions; record team decisions in the existing register; retain the approved author block, freeze/check final source/PDF and submit by the course deadline. No submission has occurred.
 
 No proposal requirement for five separate fixtures, new rolling dossier scoring, expert-coach evaluation or tactical optimization is invented. Historical notes below retain their original evidence boundaries and are not active requests to repeat completed work.
+
+Author gate closed: Diego reports that all six authors approved the listed order and Asaad confirmed the publication name Asaad Faris Husein. All six affiliations are Carleton University, Ottawa, Canada. This confirmation is supplied by Diego in this conversation, not independently recovered from GitHub. No emails, departments or student numbers are added to public files. This closes author-name, affiliation and order gates only; scope decisions and final-submission authorization remain pending.
 
 ## V4 compilation baseline and publication checkpoint — November 27, 2026
 

@@ -1,6 +1,6 @@
 # Paper evidence index
 
-Active closeout: [C5, December 13](#c5---courseproposal-closeout-reconciliation---december-13-2026). Dated evidence below retains its original verification limits.
+Author confirmation below supersedes historical missing-author statements. Active closeout: [C5, December 13](#c5---courseproposal-closeout-reconciliation---december-13-2026). Dated evidence below retains its original verification limits.
 
 **Historical integration (27 November 2026):** Paper branch dd8cb7d48674b9ebbf2c07f680fcafd46c758c42 was clean and matched draft PR #29 before editing. Fetched main is 77af6f910935b6b12232b3e60183210c7f175e56; spatial, systems, analysis safeguards and audit are merged. PR #29 was the only open PR at the initial integration inspection and remains draft. The publication update below records the subsequent sensitivity PR; current-main files were inspected without merging main into this paper branch. The November 19 evidence registry below is retained as historical evidence, superseded where the current addendum says so.
 
@@ -448,3 +448,10 @@ Inspected main `4c1fa39320d878d34be076954e28067800c7fe89` and #29 `bf47b88bf75e3
 **Author information:** Mo's confirmed name/Carleton affiliation and verbatim contribution remain in the submission checklist. Utkarsh's confirmed name/Carleton University/Ottawa, Canada and verbatim contribution remain in A4. Diego's attached request says Asaad's name, affiliation and email were confirmed; inspected #29/#33 comments and the supplied prediction README did not expose that exact author/contact record. Proposal names/affiliation are not substituted for current confirmation, no email is invented, and the existing source should be linked rather than requesting already supplied details anew. Final roster/order, remaining member confirmations and whole-team decisions are not supplied.
 
 No top-level code license is present, but the course page does not specify a mandatory license grant. No blanket instructor approval for every deviation or missing project AI-use policy is invented. Known AI uses and Diego's report of permission are recorded in the scope register. Final submission authorization/receipt remain pending. Local preservation/check records are under `deliverable-closeout-2026-12-13/`, outside Git; no private responses or archives are published.
+
+
+## A5 - Confirmed authors and new candidate - December 13, 2026
+
+Diego reports that all six authors approved the listed order and Asaad confirmed the publication name Asaad Faris Husein. All six affiliations are Carleton University, Ottawa, Canada. This confirmation is supplied by Diego in this conversation, not independently recovered from GitHub. No emails, departments or student numbers are added to public files. This closes author-name, affiliation and order gates only; scope decisions and final-submission authorization remain pending.
+
+Approved order: Diego Fuentes, Utkarsh Kohli, Asaad Faris Husein, Ebtesam Aloubid, Mohamed Hamail, Mohammed Hassan. Existing contribution credit and all scientific numerical results remain unchanged. The rebuild is a typesetting check, not a new experiment or independent authentication of author consent. Candidate identity and layout checks are recorded in paper/BUILD-STATUS.md and the external author-finalization-2026-12-13 build receipt.

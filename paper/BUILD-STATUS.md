@@ -1,3 +1,7 @@
+# Current candidate: author-finalized, December 13, 2026
+
+The author gate is closed on Diego-supplied confirmation; older missing-author/build statuses below are historical. Scope decisions and final submission approval remain pending.
+
 # Prepared December 12 evidence-integrated candidate
 
 The local candidate `corner-scouting-reader-prediction-candidate-2026-12-12.pdf` and build-record.json are under `reader-prediction-integration-2026-12-12/` in Diego's review workspace. It has **10 pages**, with all-page visual review. No horizontal overfull boxes or unresolved citations/references remain. A nonfatal1.438pt vertical-box warning occurs at the final output boundary; no visible clipping was observed. Earlier candidates/archives are unchanged. This uncommitted update is prepared on #29's existing branch, based on905a5f9 plus current-main4c1fa39 integration and the recorded documentation diff. It is not published or approved final content.
@@ -78,3 +82,12 @@ This is a record of supplied confirmation, not an inferred author order. Other
 members' details remain unconfirmed; the manuscript author block was not edited.
 See [README.md](README.md) and [OVERLEAF.md](OVERLEAF.md) for historical context
 and build procedure. This change does not merge #43 or edit analytical results.
+
+
+## Author-finalized candidate - December 13, 2026
+
+Diego reports all six approved the order Diego Fuentes, Utkarsh Kohli, Asaad Faris Husein, Ebtesam Aloubid, Mohamed Hamail, Mohammed Hassan; Asaad confirmed his full publication name. All affiliations are Carleton University, Ottawa, Canada. Confirmation is supplied by Diego, not independently recovered or authenticated on GitHub. No email, department or student number appears in the author block.
+
+New candidate: `corner-scouting-authors-confirmed-candidate-2026-12-13.pdf`, **10 pages**, 324833 bytes; SHA-256 `0843fcc13b7f9a938399c83c48960bc9f721967824a25b89e4d5026db1e1251b`. Local preservation directory: `author-finalization-2026-12-13/` outside Git. Tectonic0.17.0/XeTeX/acmart1.83; all ten pages rendered and visually inspected. Six author blocks are readable in the approved order, references follow the main text, and no clipping/overlap was observed. Final log has no overfull boxes, undefined references/citations or missing-character diagnostics. Existing nonfatal font/class metadata diagnostics remain in the log.
+
+The initial attempt had a 1.49402pt paragraph overflow; a prose-only wrap fix removed it. Both attempts/logs are preserved separately. All seven table fragments, figure assets and bibliography remain byte-identical; scientific numeric tokens in the manuscript body are unchanged. No experiment or software suite was rerun. Earlier candidates/archives remain untouched. Final source/ZIP freeze, scope decisions and final-submission authorization remain pending; this candidate is not an authorized submission.

@@ -99,3 +99,9 @@ Joint AI-assisted internal reader feedback is complete, with deviation from inde
 Main 4c1fa39320d878d34be076954e28067800c7fe89 and draft #29 bf47b88bf75e34f3c8a14df6e18ef27d5b93b352 are the inspected refs. The latest preserved candidate is ten pages; its identity and verification distinctions are in the evidence index A4/C5. Earlier nine/eight-page build references above remain historical instructions/receipts. No rebuild or hosted-candidate verification is claimed here.
 
 The existing clean-environment receipt records 320 passed, 0 skips, 0 failures/errors at exact source ffddd09040b100a3eda7ae8562f01e13bcd0c892, including Python/SQL fixture parity and destination protection. It was not rerun for this update. Mo's separately reported 263 tests/18 CLI checks and reviewed revisions remain intact. The [current checklist](paper-completion-checklist.md) and [single scope register](scope-decision-register.md) distinguish completed handoffs from pending team decisions, author metadata and submission. Do not repeat accepted owner reviews merely for unrelated documentation changes.
+
+
+## Author confirmation - December 13, 2026
+
+Diego reports that all six authors approved the listed order and Asaad confirmed the publication name Asaad Faris Husein. All six affiliations are Carleton University, Ottawa, Canada. This confirmation is supplied by Diego in this conversation, not independently recovered from GitHub. No emails, departments or student numbers are added to public files. This closes author-name, affiliation and order gates only; scope decisions and final-submission authorization remain pending.
+Historical missing-author/order requests are superseded. The new candidate/build identity is in paper/BUILD-STATUS.md; earlier PDFs remain unchanged.

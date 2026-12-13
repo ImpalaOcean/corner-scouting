@@ -1,5 +1,7 @@
 # Submission checklist
 
+Author names, common affiliation and order are confirmed as supplied by Diego on December 13. Earlier dated missing-author statements below are historical and superseded; scope decisions and final submission approval remain pending.
+
 Original review context: December 10, 2026 main `b94be6f` and paper `3d8e433`.
 Integration status refreshed against main `ffddd09040b100a3eda7ae8562f01e13bcd0c892`
 and draft #29 `905a5f9d29282b0847e4ec890587069f2c3a3c04`. A tick requires its stated evidence; neither a PR title, compiled PDF
@@ -23,13 +25,13 @@ paper or approve outstanding scope.
 - [ ] Inspect every final page and log for clipping, float order, empty columns,
   unresolved references and overflow. Recheck the recorded small bibliography
   vertical-box warning. Confirm course page policy, including references.
-- [ ] Confirm no author placeholders or invented ACM conference metadata remain;
+- [x] Author placeholders are replaced and no invented ACM conference metadata remains;
   preserve required acmart sigconf format without padding/manipulated geometry.
 
 ## People, decisions and evidence
 
-- [ ] Obtain confirmed author names/order, affiliations and contribution statements
-  from the team. README member/role lists and Git authorship are not confirmation.
+- [x] Diego supplied all six author names and confirmed Carleton University, Ottawa, Canada for all six. Source: his December 13 conversation message, not GitHub recovery.
+- [x] Diego reports all six authors approved the order below and Asaad confirmed Asaad Faris Husein; confirmation is supplied by Diego, not inferred from Git history. Existing factual contribution records remain preserved; individual contribution statements are not a mandatory course deliverable in the inspected requirements.
 - [x] Ingestion/coverage owner review and Mo's scoped systems review are recorded
   on #29. These do not approve the whole submission or replace final section review.
 - [x] Asaad approved the current prediction sections and supplied receipts on
@@ -142,4 +144,27 @@ Confirmed December 12 author record: **Utkarsh Kohli; Carleton University; Ottaw
 
 Current main 4c1fa39320d878d34be076954e28067800c7fe89 and paper bf47b88bf75e34f3c8a14df6e18ef27d5b93b352 were inspected. The active [completion matrix](paper-completion-checklist.md) and [scope register](scope-decision-register.md) supersede historical reader/review/build statuses above. Current candidate: ten pages, preserved PDF SHA-256 4dd31b9076dd9c1d82297b81b87ea13bf88415c45221cca35b93308199d670bd; no new build. Source code/README/reproduction and scoped owner reviews are complete. No final release, owner submission authorization or submission receipt is supplied.
 
-Outstanding: confirm actual submitted proposal identity and any additional course instructions; decide the documented scope deviations; recover Asaad's existing author/contact confirmation referenced by Diego (exact record unavailable in inspected sources); confirm missing author details/contributions and final roster/order; integrate authorized metadata; perform final paper/source/ZIP/access checks and submit. No blanket instructor-approval requirement, mandatory license or missing AI-policy-document gate is assumed. Known AI uses and permitted project use are recorded without inferring seminar-paper-review rules. Existing owner sign-offs are not invalidated by unrelated edits.
+Outstanding: confirm actual submitted proposal identity and any additional course instructions; decide the documented scope deviations; retain the confirmed six-person roster, affiliation and approved order; perform final paper/source/ZIP/access checks and submit. No blanket instructor-approval requirement, mandatory license or missing AI-policy-document gate is assumed. Known AI uses and permitted project use are recorded without inferring seminar-paper-review rules. Existing owner sign-offs are not invalidated by unrelated edits.
+
+
+## Confirmed author roster and author block - December 13, 2026
+
+Diego supplied the six names below and confirmed **Carleton University, Ottawa, Canada** for every author in this conversation. This is supplied author information, not independent recovery from GitHub. Student numbers are recorded only in a private internal checklist outside the project repository; no numbers are included here or in the paper. No department or email is supplied or invented; the paper author block has no email fields.
+
+Approved order, as reported by Diego:
+
+1. Diego Fuentes
+2. Utkarsh Kohli
+3. Asaad Faris Husein
+4. Ebtesam Aloubid
+5. Mohamed Hamail
+6. Mohammed Hassan
+
+The prepared manuscript uses **Asaad Faris Husein**, matching Diego's latest full roster rather than the shortened Asaad Husein label. This supersedes earlier missing-name/affiliation/contact-recovery requests. Diego reports team order approval; final submission authorization remains pending. Factual contributions already recorded for Mo, Utkarsh and other owners are retained without fabricating statements or making individual statements an additional course requirement. Author-block finalization and a new candidate build are recorded below; this is not final submission approval.
+
+
+## Author confirmation closeout - December 13, 2026
+
+Diego reports that all six authors approved the listed order and Asaad confirmed the publication name Asaad Faris Husein. All six affiliations are Carleton University, Ottawa, Canada. This confirmation is supplied by Diego in this conversation, not independently recovered from GitHub. No emails, departments or student numbers are added to public files. This closes author-name, affiliation and order gates only; scope decisions and final-submission authorization remain pending.
+
+Historical missing-author requests above are superseded. Existing factual contribution records remain intact; individual statements are not an additional mandatory course deliverable.
