@@ -1,5 +1,7 @@
 # Submission navigation and paper handoff
 
+For a new visitor, start with the [public README](../README.md), [current evidence links](evidence-access.md) and the [paper source/build guide](https://github.com/ImpalaOcean/corner-scouting/tree/codex/paper-evidence-draft/paper). Main contains the implementation; paper sources are on draft #29. The dated revision/build statuses below are historical handoff records, not the current author or reader status.
+
 This supplements Mo's [reproduction guide](reproducibility.md) and
 [evidence-access page](evidence-access.md) at #43 head
 `42f49900b8f5e0dc4531cb414869c5b399263659`. Those pages are the authoritative
