@@ -1,3 +1,7 @@
+# Current candidate: Mohamed review clarifications, December 14, 2026
+
+New ten-page candidate below supersedes older build identities for current submission preparation; all older PDFs/receipts remain preserved. Scope decisions and final submission approval remain pending.
+
 # Current candidate: author-finalized, December 13, 2026
 
 The author gate is closed on Diego-supplied confirmation; older missing-author/build statuses below are historical. Scope decisions and final submission approval remain pending.
@@ -91,3 +95,8 @@ Diego reports all six approved the order Diego Fuentes, Utkarsh Kohli, Asaad Far
 New candidate: `corner-scouting-authors-confirmed-candidate-2026-12-13.pdf`, **10 pages**, 324833 bytes; SHA-256 `0843fcc13b7f9a938399c83c48960bc9f721967824a25b89e4d5026db1e1251b`. Local preservation directory: `author-finalization-2026-12-13/` outside Git. Tectonic0.17.0/XeTeX/acmart1.83; all ten pages rendered and visually inspected. Six author blocks are readable in the approved order, references follow the main text, and no clipping/overlap was observed. Final log has no overfull boxes, undefined references/citations or missing-character diagnostics. Existing nonfatal font/class metadata diagnostics remain in the log.
 
 The initial attempt had a 1.49402pt paragraph overflow; a prose-only wrap fix removed it. Both attempts/logs are preserved separately. All seven table fragments, figure assets and bibliography remain byte-identical; scientific numeric tokens in the manuscript body are unchanged. No experiment or software suite was rerun. Earlier candidates/archives remain untouched. Final source/ZIP freeze, scope decisions and final-submission authorization remain pending; this candidate is not an authorized submission.
+
+
+## Mohamed reader-review clarification build - December 14, 2026
+
+Candidate: `candidate-mohamed-review-final-2026-12-14.pdf`;10 pages;327014 bytes;SHA-256 `65dc2cfbb486fb15b4f56503ad71d9f4e6d0bd4495c20cc35066a2d20787701c`. External records: `mohamed-review-integration-2026-12-14/`. Tectonic0.17.0/XeTeX/acmart1.83. All-page overview and detailed pages9-10 inspected; reader scale/item structure, goal/interface disclosures and concluding references are readable. No horizontal overflow or unresolved references; nonfatal1.74199pt vertical output warning without visible clipping. An earlier attempt with4.377pt horizontal overflow was preserved and corrected by wording alone, without font/margin changes. Tables, figures, bibliography, reader ratings and dossiers remain unchanged. No scientific experiment rerun or submission approval is implied.

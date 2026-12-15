@@ -170,3 +170,23 @@ The prepared manuscript uses **Asaad Faris Husein**, matching Diego's latest ful
 Diego reports that all six authors approved the listed order and Asaad confirmed the publication name Asaad Faris Husein. All six affiliations are Carleton University, Ottawa, Canada. This confirmation is supplied by Diego in this conversation, not independently recovered from GitHub. No emails, departments or student numbers are added to public files. This closes author-name, affiliation and order gates only; scope decisions and final-submission authorization remain pending.
 
 Historical missing-author requests above are superseded. Existing factual contribution records remain intact; individual statements are not an additional mandatory course deliverable.
+
+## Mohamed Hamail review integration - December 14, 2026
+
+[Instrument/section review](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7676360455) and [explicit section approval, disclosure and scope acceptance](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7676673176) are supplied owner evidence. The first comment's phrase "independently completed" contradicts its own procedure description and his later explicit acceptance of the joint-review deviation. The manuscript uses **jointly prepared, AI-assisted internal feedback**; his comments, response bytes and evaluated dossiers remain unchanged. Individual clarity/usefulness ratings and R3/R7 findings are preserved.
+
+The frozen instrument uses five-point ordinal ratings, exact anchors **1 = Very poor, 3 = Mixed, 5 = Very good**;2 and4 have no separate verbal anchors. Each reader has six team views times17 instrument items=102 rows, not102 independent observations. Eight checklist topics:counts/denominators;historical intervals versus model uncertainty;eligibility/small-sample/grid-edge limits;cutoff;source traceability;model/observed/xG separation;unknowns/missing360/rare goals;unsupported causal/tactical/certain predictions.
+
+Read-only inspection of all three preserved dossier.json files confirms observed.goals (integer historical goals) and observed.goal_rate (goals divided by prior corners, rounded to four decimals) for all six teams. The rendered dossier.md files omit both goal counts and rates. Values: Aston Villa3/63=0.0476;Arsenal1/94=0.0106;Everton2/92=0.0217;Leicester City2/75=0.0267;Watford0/65=0.0;Liverpool3/117=0.0256. No dossier was regenerated. The fixture-oriented CLI is distinguished from proposed general filtering.
+
+Mohamed approves his section with these clarifications and personally accepts the documented dossier limitations, joint-review deviation and broader bounded-corpus/export/schema/context/spatial scope reductions. This is not whole-team or instructor acceptance or final submission authorization. His conditional author-order sentence does not reopen Diego's already supplied all-author confirmation.
+
+Contribution statement (verbatim):
+
+> Dossier methodology and requirements review, evaluation protocol review, dossier evidence and provenance verification, joint internal reader evaluation, identification and documentation of report limitations, dossier scope assessment, preservation of evaluated artifacts, and review of the dossier section of the paper.
+
+AI-use disclosure (verbatim):
+
+> I used ChatGPT to support my understanding of the dossier methodology and statistical concepts, project planning, technical documentation, preparation of evaluation files and verification scripts, artifact integrity and provenance checks, and the review of the dossier section of the paper.
+
+Existing owner approvals stay closed; remaining team scope decisions and final-submission approval remain pending. This clarification does not establish independent reader agreement, coach validation or general usefulness. Author order is unchanged.
