@@ -1,5 +1,7 @@
 # Extraction and dossier reproduction
 
+Prediction and robustness commands: see [evaluation.md](evaluation.md). Spatial clustering: see [spatial-results.md](spatial-results.md).
+
 Owner: Mohammed Hassan. First implementation: November 14, 2026.
 
 Checked against integrated main on December 10, 2026; see the [review receipt](final-reproducibility-review.md). The workflow provides an independent DuckDB SQL extractor, a field-level Python comparison, and a sample runner. Current full-corpus findings are in [systems-results.md](systems-results.md); the sample checks below have a smaller scope. [Shared evidence and checksums](evidence-access.md) are available without rerunning experiments.

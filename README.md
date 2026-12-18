@@ -13,18 +13,7 @@ causal tactical recommendations. See the [candidate paper](paper/README.md) and
 
 ## Paper and code versions
 
-The team approved the paper and accepted the documented scope deviations. The approved ten-page candidate is from source `27698a9deec28a4b7666ceb8abc163acf8880f53`; its PDF is `corner-scouting-submission-candidate.pdf`, SHA-256 `0469d862cbf9c9711e6904c1bd0d103371fd8bb47a304cba4097fb4816d48d07`. Course-form submission and its receipt remain pending. See the [paper sources](paper/README.md) and [evidence guide](docs/evidence-access.md).
-
-### Historical paper-branch snapshot
-
-All intended implementation modules are on `main` (audit baseline
-`4c1fa39320d878d34be076954e28067800c7fe89`). The following snapshot describes the earlier paper review on
-**[draft PR #29](https://github.com/ImpalaOcean/corner-scouting/pull/29)**, not yet
-merged into main. Its [source and build guide](paper/README.md) include all tables,
-figure assets and bibliography. The author-finalized manuscript snapshot is
-`82979a48a21675e1e0bf41ed0a23df3d861a6208`; the recorded candidate is ten pages. Later documentation commits
-do not imply a scientific rerun or final submission approval. The PDF is a
-separate course-submission artifact; older v4 archives are historical.
+The team approved the paper and accepted the documented scope deviations. The submitted paper is the ten-page PDF in this repository's paper folder. See the [paper sources](paper/README.md) and [evidence guide](docs/evidence-access.md).
 
 ## Install and try a download-free example
 
@@ -118,7 +107,7 @@ Historical paper snapshots inside bundles are not the current manuscript.
 Private reviewer responses, student numbers, caches and internal notes are not
 required public dependencies. No repository-wide code license is invented;
 provider terms remain separate. The team-approved scope deviations are
-documented above; course-form submission and its receipt remain pending.
+documented above; the paper was submitted on December 18, 2026.
 
 ## Team
 
