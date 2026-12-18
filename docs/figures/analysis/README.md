@@ -81,3 +81,9 @@ answers the source-version question. Do not call reproduction verified, close th
 figure execution-evidence item, or infer that the incorrect longer string was
 ever a valid commit. Asaad's original figures and reported execution remain
 credited to him; Diego's work checks the recorded identifiers and software guards.
+
+## Supplied December 12 receipts
+
+Asaad supplied `asaad-prediction-evidence-2026-12-12 (1).zip`, SHA-256 `4762dce47654223fc3b8561cf2f0f3277f4aca83c922dce575bd2dfccd322c31`. All71 inventory hashes and48 output receipts match. The40 result CSVs match frozen local artifacts byte-for-byte; three report PNGs match Git. All36 analysis-code hashes match2352b53545cf71768e3907891b10eaedc37ecac3. Four endpoint files supplied for the reported December12 execution at53b63bb reconcile with saved point estimates and rounding. Reliability PNG and CSV are supplied, with PNG hash `ac773965ca4ecff26872f7ff07af1e4d9dd3d75bc8bfd2d0b0d2b77709aba33a`.
+
+These receipts resolve the earlier absence of supplied code/input/output records. Asaad reports Python3.13.18/matplotlib3.11.2 execution in a Linux cloud workspace used by his AI assistant, not his Windows machine. We verified recorded bytes and source identities; we did not witness or rerun the historical computation, authenticate wall-clock timestamps, or independently reproduce the PNGs. No signed execution log is claimed. The earlier absence statements above are historical. See [current evidence index](../../paper-evidence-index.md).

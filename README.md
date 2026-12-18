@@ -8,15 +8,19 @@ team-history shrinkage improves delivery prediction over pooled averages; the
 primary shot comparison shows no clear improvement over pooling. Spatial
 profiles are retrospective descriptions of incomplete snapshots. The dossiers
 and joint internal feedback do not establish general scouting usefulness or
-causal tactical recommendations. See the [candidate paper](https://github.com/ImpalaOcean/corner-scouting/tree/codex/paper-evidence-draft/paper) and
+causal tactical recommendations. See the [candidate paper](paper/README.md) and
 [systems results](docs/systems-results.md) for evidence and limitations.
 
 ## Paper and code versions
 
+Diego reports that the team accepts the documented scope deviations and approves the ten-page candidate from source `27698a9deec28a4b7666ceb8abc163acf8880f53`. The approved PDF is `corner-scouting-submission-candidate.pdf`, SHA-256 `0469d862cbf9c9711e6904c1bd0d103371fd8bb47a304cba4097fb4816d48d07`. Course-form submission by Diego and its receipt remain pending. See the [paper sources](paper/README.md) and [evidence guide](docs/evidence-access.md).
+
+### Historical paper-branch snapshot
+
 All intended implementation modules are on `main` (audit baseline
-`4c1fa39320d878d34be076954e28067800c7fe89`). The paper is separately published on
+`4c1fa39320d878d34be076954e28067800c7fe89`). The following snapshot describes the earlier paper review on
 **[draft PR #29](https://github.com/ImpalaOcean/corner-scouting/pull/29)**, not yet
-merged into main. Its [source and build guide](https://github.com/ImpalaOcean/corner-scouting/tree/codex/paper-evidence-draft/paper) include all tables,
+merged into main. Its [source and build guide](paper/README.md) include all tables,
 figure assets and bibliography. The author-finalized manuscript snapshot is
 `82979a48a21675e1e0bf41ed0a23df3d861a6208`; the recorded candidate is ten pages. Later documentation commits
 do not imply a scientific rerun or final submission approval. The PDF is a
@@ -91,7 +95,7 @@ commands were inspected, not executed in this handoff check.
 | Static setups: `python -m src.setups` | [Setup entry point](src/setups/README.md), [spatial results](docs/spatial-results.md) |
 | Historical dossiers: `python -m src.dossier` | [Dossier guide](src/dossier/README.md), [reproduction commands](docs/reproducibility.md#dossier-and-timing-handoff) |
 | SQL/reference comparison: `python -m src.systems.run` | [Mo's reproduction guide](docs/reproducibility.md) |
-| ACM paper | [Public paper source/build instructions](https://github.com/ImpalaOcean/corner-scouting/tree/codex/paper-evidence-draft/paper) |
+| ACM paper | [Public paper source/build instructions](paper/README.md) |
 
 The workflows use new destinations and local manifests, not Diego's absolute
 paths. Saved historical manifests may retain old paths and exact byte/code
