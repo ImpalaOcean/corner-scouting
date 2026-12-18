@@ -1,3 +1,9 @@
+# December 17 final-review candidate
+
+The portable source ZIP compiled in a fresh directory with Tectonic 0.17.0. The ACM sigconf PDF has ten pages. All pages were visually reviewed, and the final log has no overfull boxes, missing glyphs or unresolved citations or references. The seven existing numbered table fragments and the spatial image are unchanged. The added league contrast display uses the saved competition report. No experiments were rerun.
+
+Candidate PDF SHA-256: 510b81f5b16cccba86d7cb2cdd0bcdd8bf0c3f377dd794c36fdb16c539905a28. The external final-review package contains the exact source commit, member hashes and build receipt. Earlier builds below are historical. Submission authorization is separate.
+
 # Current candidate: Mohamed review clarifications, December 14, 2026
 
 New ten-page candidate below supersedes older build identities for current submission preparation; all older PDFs/receipts remain preserved. Scope decisions and final submission approval remain pending.

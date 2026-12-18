@@ -10,7 +10,7 @@ The [scope register](scope-decision-register.md#requirements-and-source-identity
 
 | Deliverable | Evidence / implementation | Owner acceptance | Remaining action / type |
 | --- | --- | --- | --- |
-| Pinned corpus, metadata, Parquet and actual schema | D1/M2/M3; 1,632 matches, 16,565 corners; #42 actual 35-field contract | Ebtesam ingestion/coverage review complete | Corpus scale, platform/schema equivalence and omitted exports: scope decisions, not failed ingestion |
+| Pinned corpus, metadata, Parquet and actual schema | D1/M2/M3; 1,632 matches, 16,565 corners; #42 actual 35-field contract | Ebtesam ingestion/coverage and factual schema review complete (latest confirmation supplied by Diego) | Corpus scale, platform/schema equivalence and omitted exports: scope decisions, not failed ingestion |
 | Extraction and source audit | M3/A1; independent 100-corner source-consistency audit, 400 paired judgments, six confirmations | Diego/Asaad complete | Preserve enriched-sample/source-recovery limitations; no new audit needed |
 | Primary predictions and intervals | P1/P2/A4; chronological splits, train-only eligibility, validation-only selection, three methods | Asaad current prediction sections approved | Preserve floor/conditional-interval qualifications; historical execution author-reported |
 | Outcome-window and 10/20-unit short-threshold checks | S1/S2; both corps extracted, league refits and receipts | Prediction owner review supplied for current sections | Complete saved robustness evidence; no preferred threshold selected from changed-label losses |
@@ -26,7 +26,7 @@ The [scope register](scope-decision-register.md#requirements-and-source-identity
 
 ## Exact remaining owner requests
 
-- **Ebtesam:** No repeated ingestion/coverage or schema-documentation handoff. Confirm disposition of bounded corpus, provider/lab-platform mapping; team decisions remain separate.
+- **Ebtesam:** Diego reports that Ebtesam confirmed the ingestion/schema description is accurate and has no further corrections. Her factual review is closed. Disposition of the bounded corpus and provider/lab-platform differences remains a team scope question.
 - **Utkarsh Kohli:** Spatial sign-off, supplied details/contribution and personal deviations already recorded. Only final submission approval or any material new spatial issue remains; no repeat clustering/review demanded.
 - **Asaad Faris Husein:** Prediction wording, receipts, protocol approval and joint review are complete. Publication name, affiliation and order are confirmed as supplied by Diego. Only context-scope disposition and final submission authorization remain; no new endpoint run or reader response is requested.
 - **Mohamed Hamail:** Dossier section approval, contribution/AI-use disclosure and personal acceptance of the documented limitations and scope reductions are supplied in his latest review. No repeat owner review or dossier rebuild is requested. Whole-team scope decisions and final submission authorization remain separate.

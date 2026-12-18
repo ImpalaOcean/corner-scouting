@@ -1,6 +1,6 @@
 # Current candidate source and build
 
-The December 14 reader-clarified candidate supersedes the earlier author-finalized PDF below: `candidate-mohamed-review-final-2026-12-14.pdf`,10 pages,SHA-256 `65dc2cfbb486fb15b4f56503ad71d9f4e6d0bd4495c20cc35066a2d20787701c`. See [BUILD-STATUS.md](BUILD-STATUS.md) for its current build record; the82979a48 source/PDF identity below remains an earlier snapshot, not this new build. Use the current public paper branch for these clarifications. Final submission authorization remains pending.
+Use the current paper branch or the December 17 final-review source ZIP. The review manifest pins the source commit and candidate PDF. Earlier December 14 and December 13 builds are historical. See [build status](BUILD-STATUS.md).
 
 The current paper is **[draft PR #29](https://github.com/ImpalaOcean/corner-scouting/pull/29)**,
 not a paper directory on main. The public source below is sufficient to build

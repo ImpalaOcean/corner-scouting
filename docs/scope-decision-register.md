@@ -55,3 +55,7 @@ No experimental rerun, instructor approval, author consent or submission is manu
 ## Mohamed Hamail owner review - December 14, 2026
 
 Mohamed supplied section approval and personal acceptance of dossier limitations, joint AI-assisted review and broader documented scope reductions. His contribution and AI-use statements, comment links and the contradictory earlier independence phrase are preserved in the [evidence index](paper-evidence-index.md). Owner acceptance is complete; whole-team scope decisions and final submission authorization remain pending. Existing author-order confirmation remains closed. Evaluated dossiers, reader responses and individual ratings/R3/R7 findings are unchanged.
+
+## December 17 review dispositions
+
+Diego supplied Ebtesam Aloubid’s confirmation of the ingestion/schema description. Her factual review is complete. Husein approved his sections with the [documented analysis and joint-reader clarifications](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7788773263). Kohli [confirmed the conventional primary k and retrospective supplementary interpretation](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7766651517). These responses preserve Hamail’s previously recorded personal acceptance. The remaining team decision is whether to present the bounded corpus, provider-specific exports, limited context/spatial analyses, paired fixture presentation and joint reader procedure with the stated deviations. No further individual sign-off is implied by this record.

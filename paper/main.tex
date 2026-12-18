@@ -42,8 +42,7 @@ judgments in an enriched 100-corner sample; it is not independent football groun
 truth. Supplied systems evidence documents Python/SQL parity and bounded desktop
 timings. Three strictly historical fixture reports provide cutoff-safe views for
 six eligible teams. A joint, AI-assisted internal reader review identified report limitations.
-It is not independent reader agreement or coach validation; remaining scope
-and submission decisions are pending. General usefulness is not established.
+The joint procedure limits inference about independent readers, coaches and general usefulness.
 \end{abstract}
 \maketitle
 
@@ -56,7 +55,7 @@ how to report earlier tendencies before a match. The course's P6-a brief frames
 this open-data task; tracking data are optional~\cite{program2026}. Predictive
 performance and report usefulness require separate evidence~\cite{davis2024}.
 The league holdout evaluates prediction; tournament profiles are retrospective,
-and the dossier demonstrates cutoff handling. Reader feedback is a joint internal review, not independent validation.
+and the dossier demonstrates cutoff handling. Reader feedback comes from a joint, AI-assisted internal review.
 
 The source is StatsBomb open data~\cite{statsbomb}, pinned to revision
 \codehash{4b73468fc5b0f1950f9f66fada70ad3a4f9327cb}.
@@ -65,7 +64,7 @@ tournaments used for spatial analysis. The league subset has 1,517 matches and
 15,482 corners; the tournaments have 115 matches and 1,083 corners. Ligue 1 has
 377 source-listed fixtures and is not represented as a complete 380-match season.
 The configured corpus does not establish the proposal's tens-of-thousands target.
-These are scope limitations, not silently completed deliverables. The source code
+The source code
 is available at \url{https://github.com/ImpalaOcean/corner-scouting}.
 The repository's \href{https://github.com/ImpalaOcean/corner-scouting/blob/codex/paper-evidence-draft/docs/paper-evidence-index.md}{paper evidence index}
 links table and figure source identifiers to artifacts and code revisions.
@@ -111,7 +110,7 @@ separate chronological prediction, retrospective spatial description and the
 cutoff-safe report demonstration. Our match bootstrap addresses within-match
 dependence conditionally on fitted models, not every source of uncertainty.
 Held-out score improvements and a reproducible dossier do not establish reader
-usefulness. The joint internal reader review reported below is a separate form of evidence;
+usefulness. The joint, AI-assisted internal reader review reported below is a separate form of evidence;
 it does not establish independent usefulness validation.
 
 \section{Ingestion and corner extraction}
@@ -264,14 +263,35 @@ The primary shot contrast with pooling is -0.000170, with interval
 [-0.0009, 0.0006], providing no clear improvement. The contrast with raw team
 rates is -0.001102, with interval [-0.0020, -0.0002]. This Brier-score
 comparison does not involve the delivery probability floor.
-The raw shot score is 0.221370 versus pooled 0.220439. At 10 seconds the
-shrinkage--raw contrast includes zero.
+The raw shot score is 0.221370 versus pooled 0.220439. At 10 seconds, shrinkage lowers Brier score by 0.000625 relative to raw rates.
+The signed difference is -0.000625 with a 95\% interval of [-0.0018, 0.0005].
 Asaad's supplied saved-score decomposition attributes -0.0195 of the -0.0226
-shrunk--raw delivery gap to seven of 2,916 test deliveries (0.24\%) absent from
-team history; without them the gap is -0.0032. This is not a floor sensitivity
-experiment. The pooling comparison is unaffected. His supplied league contrasts are -0.057 for Premier League, -0.030 for La Liga,
--0.029 for Serie A and -0.015 for Ligue 1. Only the Ligue 1 interval includes zero.
-These reported checks do not authenticate the historical rerun.
+shrunk--raw delivery gap to seven of 2,916 test deliveries (0.24\%) whose categories had zero known occurrences in their respective teams'
+train-plus-validation fitting histories; without them the gap is -0.0032. This is not a floor sensitivity
+experiment. The pooling comparison is unaffected.
+For known deliveries, the following league results give shrunk minus pooled
+log loss and paired 95\% match-bootstrap intervals. Lower loss favors shrinkage.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+League & Difference & 95\% interval \\
+\midrule
+Premier League & $-0.056988$ & $[-0.0903,-0.0248]$ \\
+La Liga & $-0.030183$ & $[-0.0534,-0.0076]$ \\
+Serie A & $-0.028651$ & $[-0.0559,-0.0047]$ \\
+Ligue 1 & $-0.014483$ & $[-0.0384,0.0078]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the Ligue 1 delivery interval includes zero.
+For shot Brier score against pooling, all four league intervals include zero.
+
+The primary shot reliability table groups predicted probabilities into ten
+equal-width bins. Pooling places all 3,154 test corners in one bin. Shrinkage
+occupies two bins: mean predicted versus observed frequencies are 0.286 versus
+0.307 (924 corners) and 0.324 versus 0.335 (2,230). Raw team predictions are
+more extreme than observed at both ends. With few occupied bins and no bin
+intervals, these observations establish neither calibration nor discrimination.
 \input{tables/02-primary-scores}
 \input{tables/03-primary-differences}
 
@@ -286,8 +306,9 @@ Table~\ref{tab:window-sensitivity} separates event totals from shot-producing
 corners and prediction scores. Attributed shots rise from 4,951 at 10 seconds to
 6,033 uncapped; shot-producing corners rise from 4,560 to 5,401. This is increased
 attribution under longer chains, not causal evidence or a better physical boundary.
-Delivery results are identical across windows. The primary shot conclusion is not
-decisively reversed. Asaad reports a recovered 10-second shot interval of
+Windows change shot attribution while leaving delivery inputs and scores identical.
+They provide no additional test of delivery robustness. The primary shot conclusion is not
+decisively reversed. At 10 seconds, Husein reports the following shot interval for shrinkage versus pooling:
 [-0.0007528, +0.0000293], which includes zero. The saved rounded CSV alone
 cannot recover that sign. Supplied December 12 endpoint files reconcile with
 saved point estimates and rounded intervals; Asaad reports recovery at main
@@ -329,11 +350,13 @@ corners remain visible in coverage outputs.
 An eligible snapshot becomes an 18-number vector: attacking and defending outfield
 occupancy in nine penalty-box zones, excluding keepers and the taker. One pooled,
 deterministic k-means fit spans both tournaments at fixed k=4 and seed 0; teams
-share cluster IDs rather than being clustered independently. Saved stability is
+share cluster IDs. Four clusters were the documented pipeline convention. The
+original reason for choosing four is unrecorded. The later stability checks
+and retrospective selection in Section~\ref{sec:supplement} did not set this default. Saved stability is
 the mean adjusted Rand index over ten 80\% subsample refits with reassignment.
 This stability ARI measures consistency across subsample refits, not tactical
-meaning or correctness. Count-versus-normalized ARI instead compares two feature
-representations on identical corners; the two uses answer different questions.
+meaning. A second ARI compares cluster assignments on the same corners using
+counts or normalized features.
 
 Table~\ref{tab:spatial-coverage} separates matching from usable coverage: 592 of
 1,083 corners match frames and 591 are eligible; one matched frame fails visibility.
@@ -382,7 +405,7 @@ ARI 0.7074. These are saved sensitivity results, not new fits or evidence that
 clusters are real tactical routines. k=4 was fixed rather than selected for an
 attractive pattern.
 
-The merged checks keep primary k=4 at 50\% coverage.
+The primary fit uses k=4 at 50\% coverage.
 At 80\%, 581 corners remain, in groups of 233, 158, 106 and 84.
 At 90\%, 473 remain, in groups of 181, 141, 93 and 58.
 These counts are 53.65\% and 43.67\% of all 1,083 corners. Of the 592
@@ -402,13 +425,12 @@ separately from the matching-coverage rates reported above.
 The primary clusters' visible-player means range from 18.58 to 19.55, with
 eta-squared 0.044 (0.041/0.047 at 80/90\%). This association is descriptive;
 it does not control spatially selective missingness or explain why frames are
-absent. The supplementary checks below are now merged, but scope acceptance
-is still needed. This closes the threshold evidence gap. The primary threshold
-differs from the proposal, and that deviation still needs agreement. The full-tournament centres
+absent. Section~\ref{sec:supplement} examines two supplementary checks. The primary
+50\% visibility threshold differs from the proposed 80\%. The full-tournament centres
 remain strictly retrospective. A prematch view needs a separate pooled fit using
 only pre-cutoff frames; filtering after a future-inclusive fit would leak information.
 
-\subsection{Supplementary observed-total sensitivity and k selection}
+\subsection{Supplementary observed-total sensitivity and k selection}\label{sec:supplement}
 The recorded v4 protocol and supplied results are preserved separately from the
 primary analysis. On the same 581 eligible 80\%-coverage corners, each joint
 18-component occupancy vector is divided by its own sum. Zero-total cases are
@@ -432,9 +454,7 @@ silhouette 0.261042); all seven candidates are retained. No train-plus-validatio
 refit or test cluster scoring is performed. This is retrospective supplementary
 selection and does not replace primary k=4 or establish predictive setup validity.
 
-Utkarsh reports approval in Discord at 09:17 (Toronto time) on December 5.
-He also reports local output timestamps later that day. The underlying approval message and
-independently authenticated run-order logs were not supplied. The saved
+The timing of protocol approval relative to execution could not be authenticated. The saved
 selection code decoded test counts, then excluded them from fitting and selection.
 The normalized fit used all 581 eligible frames. Later guards change feature
 access and failure handling; saved results were not regenerated. The evidence
@@ -445,7 +465,7 @@ Utkarsh supplied the protocol, code and results. Diego added reconciliation and 
 
 \section{Systems validation and reproducibility}
 \subsection{Supplied corpus comparisons and clean workflow}
-Mo's supplied handoff reports Python/DuckDB agreement over all 16,565 configured
+Hassan's systems handoff reports Python/DuckDB agreement over all 16,565 configured
 corners at four outcome windows and short limit 15: eight corpus/window runs, or
 66,260 corner/configuration comparisons, not that many unique corners. The compact
 table records zero missing/extra keys, field mismatches and provenance errors.
@@ -458,9 +478,8 @@ driver and packaging revisions. A supplied separate clean checkout
 reproduced both primary pipelines and the existing cutoff-safe dossier using a
 verified offline raw cache. Captured source records agree, while manifest byte
 hashes differ because cache paths are rebased. Within each implementation, the development and clean tables have identical
-bytes. This holds for both Python and SQL. This is
-supplied workflow evidence, not an independent second download, cold-cache test or
-new reproduction by the paper assembler. The author reports 224 tests passing in the clean run and 230 in the handoff.
+bytes for both Python and SQL. The clean workflow reused the cache and was not
+independently repeated. Hassan reports 224 tests passing in the clean run and 230 in the handoff.
 These test executions were not repeated here.
 
 The newer systems league CSV is not byte-identical to the original analytical
@@ -545,21 +564,16 @@ corners over sixteen matches each. Settings remain a 15-second window,
 15-unit short threshold, 1,000 bootstrap draws and seed 5118.
 
 Saved source/code hashes, strictly earlier history IDs, eligibility counts and
-exact Markdown/structured-output agreement verify the handoff; no dossiers were
-regenerated for paper integration. In total, three fixture reports now cover six
-eligible teams, including the unchanged original. This is not five fixtures or
-five separately rendered reports. Mohamed, the dossier owner, accepts this
-packaging; broader team/instructor scope acceptance is not established. The \href{https://github.com/ImpalaOcean/corner-scouting/pull/37}{merged extension}
-and \href{https://drive.google.com/file/d/1vL5zIWj-d602XwHZG4qaDpSa7KYeKIQf/view}{verified handoff}
-are mapped in the evidence index. Timing repetitions remain repetitions of the original
+agreement between Markdown and structured outputs support verification of the
+\href{https://drive.google.com/file/d/1m0ITmJhmb_zx5xVxIB1UGofbNcb4VivV/view}{saved handoff}.
+Three reports cover six teams, with two views per fixture. Timing repetitions remain repetitions of the original
 fixture, not measurements of these additional builds.
 
 Suitable pre-cutoff league 360 evidence remains unavailable. Disabled downloads
 do not measure provider availability; retrospective tournament centres and shares
 are not loaded. Both readers approved protocol v2 and instrument v4, but the completed review
 deviates from independent completion, as described below. General usefulness
-and target-fixture accuracy are not established. These examples do not establish target-fixture
-prediction accuracy or independent replications of the season-level evaluation.
+and target-fixture accuracy are not established. The examples reuse season data and do not independently replicate the holdout evaluation.
 
 The structured results retain historical goal counts (\texttt{goals}) and
 per-corner goal rates (\texttt{goal\_rate}, goals divided by prior corners);
@@ -568,7 +582,7 @@ and builds their paired views; it does not provide the full proposed general
 team, competition, season and cutoff filtering interface. These are disclosed
 report/interface limitations, not changes to the frozen dossiers.
 
-\subsection{Joint internal reader review}
+\subsection{Joint, AI-assisted internal reader review}
 Six team views in three unchanged reports were reviewed by Asaad Faris Husein
 and Mohamed Hamail. Each record contains 102 rows: six team views times
 17 instrument items under frozen instrument v4. Rows are not independent
@@ -594,14 +608,14 @@ views. R3 is negative for Aston Villa and Arsenal: the evaluated reports do not
 flag $\alpha=\beta=1000$ as a grid-edge choice. R7 is negative for all six views:
 goal rarity is not discussed and report notes describe the completed extraction
 audit as pending. These are readers' findings about the frozen version, not new
-extractor errors. Mohamed elected to disclose them without rebuilding those
+extractor errors. Hamail elected to disclose them without rebuilding those
 reports. The paper's grid-edge warning does not repair the version read.
 
 Clarity and perceived usefulness use separate five-point ordinal ratings:
 1 = Very poor, 3 = Mixed, 5 = Very good. Values 2 and 4 have no separately
 defined verbal anchors; both ratings require written reasons.
 Clarity was rated 4 for every view by both readers. Asaad rated usefulness 3 for
-all six; Mohamed rated it 3 for five and 2 for Aston Villa. These ordinal ratings
+all six; Hamail rated it 3 for five and 2 for Aston Villa. These ordinal ratings
 are reported individually, without an agreement statistic or significance test.
 The shared drafting process, AI assistance and participants' role in building
 the system limit inference. Reader feedback does not evaluate target-fixture
@@ -617,18 +631,14 @@ success. The enriched audit checks consistency with source records rather than
 independent football truth. Its undefined kappa does not measure reliability
 across varied judgment labels.
 
-The completed distance and window checks leave proposal deviations unresolved:
-bounded corpus size, unverified equivalence with the kloppy/lab schema, missing
-evidence for duration and shot-location exports or target-zone displays, context
-analyses, and the exploratory spatial protocol. These need explicit acceptance
-or further evidence. The related-work synthesis still needs owner review.
-Author names, affiliations and order are confirmed as supplied by Diego.
-Scope decisions and final submission approval remain pending.
-The unresolved register lists the remaining gaps.
+The provider-specific export has no verified mapping to the proposed lab schema.
+The export lacks separate fields for sequence duration, shot location and pass outcome.
+The dossier lacks target-zone maps and general filtering. The reported
+context checks do not establish effects of opponent or score state.
 
 \section{Conclusion}
 In this corpus, shrinkage predicts delivery labels better than pooling.
-The label-threshold and outcome-window checks retain that result.
+The direction of the delivery comparison persists across short-distance definitions.
 For shots, shrunk probabilities show no clear primary gain over pooling.
 Partial 360 snapshots describe static patterns in past tournaments. The prematch reports
 show source traceability and cutoff handling. These results support an auditable
@@ -636,7 +646,13 @@ workflow. They do not establish causal football effects, general tactical
 routines or a validated scouting product. Three fixture reports cover six
 eligible teams. The joint AI-assisted reader review identifies limitations in
 the version read; it does not establish independent agreement or general
-usefulness. Broader scope decisions and submission approval remain pending.
+usefulness.
+
+\paragraph{AI assistance.}
+Fuentes used Codex for code and paper edits. Husein used an AI-assisted
+cloud environment to check predictions.
+Hamail used ChatGPT for technical documentation, verification and section
+review. The two dossier readers shared an AI-assisted draft.
 
 % A single final barrier keeps remaining floats before references without a forced new page.
 \FloatBarrier

@@ -479,3 +479,11 @@ AI-use disclosure (verbatim):
 > I used ChatGPT to support my understanding of the dossier methodology and statistical concepts, project planning, technical documentation, preparation of evaluation files and verification scripts, artifact integrity and provenance checks, and the review of the dossier section of the paper.
 
 Existing owner approvals stay closed; remaining team scope decisions and final-submission approval remain pending. This clarification does not establish independent reader agreement, coach validation or general usefulness. Author order is unchanged.
+
+## December 17 final-review source checks
+
+[Husein’s analysis and reader clarifications](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7788773263) were checked against the saved ten-second evaluation differences, primary reliability CSV, and the December 12 prediction bundle’s `report/results_by_competition.csv` and `unrounded_endpoints_w10.csv`. The ten-second shrunk-minus-raw shot Brier contrast is −0.000625 [−0.0018, 0.0005]. Delivery intervals in the manuscript use shrunk minus pooled log loss within league. All four shot intervals against pooling span zero. Two primary shrunk bins cover 924 and 2,230 corners. These are checks of saved measurements. Historical execution remains author-reported.
+
+[Kohli’s clarification](https://github.com/ImpalaOcean/corner-scouting/pull/29#issuecomment-7766651517) agrees with the [documented default](360-coverage.md). Primary k=4 was a convention. No original rationale or prospective selection is documented. Supplementary retrospective selection yielded k=2. Hamail’s reader and structured-field clarifications remain recorded above.
+
+Diego reports that Aloubid confirmed the ingestion/schema description and had no further corrections. This closes her factual review only. The [scope register](scope-decision-register.md) retains the team-level questions.
