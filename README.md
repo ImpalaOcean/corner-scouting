@@ -13,7 +13,7 @@ causal tactical recommendations. See the [candidate paper](paper/README.md) and
 
 ## Paper and code versions
 
-The team approved the paper and accepted the documented scope deviations. The submitted paper is the ten-page PDF in this repository's paper folder. See the [paper sources](paper/README.md) and [evidence guide](docs/evidence-access.md).
+The team approved the paper and accepted the documented scope deviations. The paper source is in the paper folder. See the [paper sources](paper/README.md) and [evidence guide](docs/evidence-access.md).
 
 ## Install and try a download-free example
 
