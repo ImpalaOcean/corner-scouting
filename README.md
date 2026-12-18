@@ -13,7 +13,7 @@ causal tactical recommendations. See the [candidate paper](paper/README.md) and
 
 ## Paper and code versions
 
-Diego reports that the team accepts the documented scope deviations and approves the ten-page candidate from source `27698a9deec28a4b7666ceb8abc163acf8880f53`. The approved PDF is `corner-scouting-submission-candidate.pdf`, SHA-256 `0469d862cbf9c9711e6904c1bd0d103371fd8bb47a304cba4097fb4816d48d07`. Course-form submission by Diego and its receipt remain pending. See the [paper sources](paper/README.md) and [evidence guide](docs/evidence-access.md).
+The team approved the paper and accepted the documented scope deviations. The approved ten-page candidate is from source `27698a9deec28a4b7666ceb8abc163acf8880f53`; its PDF is `corner-scouting-submission-candidate.pdf`, SHA-256 `0469d862cbf9c9711e6904c1bd0d103371fd8bb47a304cba4097fb4816d48d07`. Course-form submission and its receipt remain pending. See the [paper sources](paper/README.md) and [evidence guide](docs/evidence-access.md).
 
 ### Historical paper-branch snapshot
 
@@ -117,8 +117,8 @@ Historical paper snapshots inside bundles are not the current manuscript.
 
 Private reviewer responses, student numbers, caches and internal notes are not
 required public dependencies. No repository-wide code license is invented;
-provider terms remain separate. Scope decisions and final submission approval
-remain pending.
+provider terms remain separate. The team-approved scope deviations are
+documented above; course-form submission and its receipt remain pending.
 
 ## Team
 

@@ -4,7 +4,7 @@ Verified read-only on 25 November 2026. Branch `codex/finalize-independent-audit
 
 ## Preserved final artifacts
 
-Local artifact root R: `C:\Users\diego\OneDrive\Documents\CLASSES FOLDERS\Fall 26\COMP 4900H - Big Data Management\04 - Projects\corner-scouting`.
+Local artifact root R: `<local evidence root>`.
 
 The finalized report is preserved verbatim as [audit-report.md](audit-report.md). Its companion structured evidence remains gitignored, following the repository's documentation/output convention. The original Downloads files also remain unchanged.
 
