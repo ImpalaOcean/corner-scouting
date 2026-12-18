@@ -1,5 +1,7 @@
 # December 17 final-review candidate
 
+**December 17 approval.** Diego reports that the team accepts the documented scope deviations and approves the ten-page candidate from source `27698a9deec28a4b7666ceb8abc163acf8880f53`. The approved PDF is `corner-scouting-submission-candidate.pdf`, SHA-256 `0469d862cbf9c9711e6904c1bd0d103371fd8bb47a304cba4097fb4816d48d07`. Course-form submission by Diego and its receipt remain pending. Earlier pending-status entries below are historical.
+
 The portable source ZIP compiled in a fresh directory with Tectonic 0.17.0. The ACM sigconf PDF has ten pages. All pages were visually reviewed, and the final log has no overfull boxes, missing glyphs or unresolved citations or references. The seven existing numbered table fragments and the spatial image are unchanged. The added league contrast display uses the saved competition report. No experiments were rerun.
 
 Candidate PDF SHA-256: 510b81f5b16cccba86d7cb2cdd0bcdd8bf0c3f377dd794c36fdb16c539905a28. The external final-review package contains the exact source commit, member hashes and build receipt. Earlier builds below are historical. Submission authorization is separate.

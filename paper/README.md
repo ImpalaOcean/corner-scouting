@@ -1,3 +1,9 @@
+# Approved paper source
+
+Diego reports that the team accepts the documented scope deviations and approves the ten-page candidate from source `27698a9deec28a4b7666ceb8abc163acf8880f53`. The approved PDF is `corner-scouting-submission-candidate.pdf`, SHA-256 `0469d862cbf9c9711e6904c1bd0d103371fd8bb47a304cba4097fb4816d48d07`. Course-form submission by Diego and its receipt remain pending. For the exact paper, check out the approved commit. The build commands below also apply to that revision.
+
+## Historical build guidance
+
 # Current candidate source and build
 
 Use the current paper branch or the December 17 final-review source ZIP. The review manifest pins the source commit and candidate PDF. Earlier December 14 and December 13 builds are historical. See [build status](BUILD-STATUS.md).

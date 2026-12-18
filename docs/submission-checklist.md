@@ -1,5 +1,7 @@
 # Submission checklist
 
+**December 17 approval.** Diego reports that the team accepts the documented scope deviations and approves the ten-page candidate from source `27698a9deec28a4b7666ceb8abc163acf8880f53`. The approved PDF is `corner-scouting-submission-candidate.pdf`, SHA-256 `0469d862cbf9c9711e6904c1bd0d103371fd8bb47a304cba4097fb4816d48d07`. Course-form submission by Diego and its receipt remain pending. Earlier pending-status entries below are historical.
+
 Reconciliation snapshot: paper source `82979a48a21675e1e0bf41ed0a23df3d861a6208`, inspected December 13, 2026. This is a fixed review/build snapshot, not a claim about the SHA of future documentation edits or a final submission freeze. Earlier inspected SHAs below identify historical evidence; they are not overwritten. Author metadata is closed; the newer candidate receipt is in [build status](../paper/BUILD-STATUS.md).
 
 Author names, common affiliation and order are confirmed as supplied by Diego on December 13. Earlier dated missing-author statements below are historical and superseded; scope decisions and final submission approval remain pending.
